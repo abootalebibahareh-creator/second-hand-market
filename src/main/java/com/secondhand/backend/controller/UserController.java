@@ -2,8 +2,14 @@ package com.secondhand.backend.controller;
 
 import com.secondhand.backend.dto.UserResponse;
 import com.secondhand.backend.entity.User;
+import com.secondhand.backend.security.CustomUserDetails;
 import com.secondhand.backend.service.UserService;
+import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 import java.awt.desktop.OpenFilesEvent;
@@ -41,5 +47,25 @@ public class UserController {
 
     }
 
+    @GetMapping("/profile")
+    public ResponseEntity<UserResponse> showProfile(@AuthenticationPrincipal CustomUserDetails customUserDetails){
+
+        Optional<User> user = userService.findByUsername(customUserDetails.getUsername());
+
+        if(user.isEmpty()){
+            return ResponseEntity.notFound().build();
+        }
+
+        User user1 = user.get();
+        UserResponse userResponse = new UserResponse();
+        userResponse.setPhoneNumber(user1.getPhoneNumber());
+        userResponse.setUsername(user1.getUsername());
+        userResponse.setName(user1.getName());
+        userResponse.setId(user1.getId());
+        userResponse.setEmail(user1.getEmail());
+
+        return ResponseEntity.ok(userResponse);
+
+    }
 
 }
