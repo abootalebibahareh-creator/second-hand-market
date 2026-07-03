@@ -1,9 +1,12 @@
 package com.secondhand.backend.controller;
 
+import com.secondhand.backend.dto.UserResponse;
 import com.secondhand.backend.entity.User;
 import com.secondhand.backend.service.UserService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.awt.desktop.OpenFilesEvent;
 import java.util.Optional;
 
 @RestController
@@ -19,14 +22,24 @@ public class UserController {
 
     //other method
     @GetMapping("/{id}")//اگر درخواست از نوع گت بود این متد را اجبرا کن
-    public Optional<User> findById(@PathVariable Long id){
-        return userService.findById(id);
+    public ResponseEntity<UserResponse> findById(@PathVariable Long id){
+        Optional<User> users = userService.findById(id);
+        if(users.isEmpty()){
+            return ResponseEntity.notFound().build();
+        }
+
+        User user = users.get();
+
+        UserResponse userResponse = new UserResponse();
+        userResponse.setEmail(user.getEmail());
+        userResponse.setUsername(user.getUsername());
+        userResponse.setId(user.getId());
+        userResponse.setName(user.getName());
+        userResponse.setPhoneNumber(user.getPhoneNumber());
+
+        return ResponseEntity.ok(userResponse);
 
     }
 
-    @PostMapping//اگر درخواست مربوط به  پست بود این متد اجرا می شود
-    public User save(@RequestBody User user){
-        return userService.save(user);
-    }
 
 }
