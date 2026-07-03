@@ -1,10 +1,15 @@
 package com.secondhand.backend.controller;
 
+import com.secondhand.backend.dto.UpdateProfileRequest;
 import com.secondhand.backend.dto.UserResponse;
 import com.secondhand.backend.entity.User;
+import com.secondhand.backend.exception.EmailAlreadyExistsException;
+import com.secondhand.backend.exception.PhoneNumberAlreadyExistsException;
 import com.secondhand.backend.security.CustomUserDetails;
 import com.secondhand.backend.service.UserService;
+import jakarta.validation.Valid;
 import org.jspecify.annotations.Nullable;
+import org.springframework.boot.webmvc.autoconfigure.WebMvcProperties;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -47,7 +52,7 @@ public class UserController {
 
     }
 
-    @GetMapping("/profile")
+    @GetMapping("/profile") //show profile
     public ResponseEntity<UserResponse> showProfile(@AuthenticationPrincipal CustomUserDetails customUserDetails){
 
         Optional<User> user = userService.findByUsername(customUserDetails.getUsername());
@@ -67,5 +72,17 @@ public class UserController {
         return ResponseEntity.ok(userResponse);
 
     }
+
+    @PutMapping("/profile") // edit profile
+    public ResponseEntity<UserResponse> editProfile(@Valid@RequestBody UpdateProfileRequest updateProfileRequest ,@AuthenticationPrincipal CustomUserDetails customUserDetails) {
+
+       UserResponse userResponse = userService.updateProfile(customUserDetails.getUsername() ,updateProfileRequest);
+       if(userResponse == null){
+           return ResponseEntity.notFound().build();
+       }
+        return ResponseEntity.ok(userResponse);
+    }
+
+
 
 }
