@@ -1,6 +1,7 @@
 package com.secondhand.backend.config;
 
 import com.secondhand.backend.security.JwtAuthenticationFilter;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -42,6 +43,12 @@ public class SecurityConfig {
                         .requestMatchers("/auth/login", "/auth/register").permitAll()
                         .anyRequest().authenticated()
                 )
+
+                .exceptionHandling(exception ->exception
+                        .authenticationEntryPoint((request, response, authException) ->{
+                            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                            response.getWriter().write("Unauthorized");
+                        }))
 
                 // قبل از فیلتر پیش‌فرض Spring، فیلتر JWT ما اجرا شود
                 .addFilterBefore(
