@@ -2,8 +2,17 @@ package com.secondhand.backend.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.w3c.dom.stylesheets.LinkStyle;
+
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @RestControllerAdvice //همه ی خطا ها مربوط به کلیه ی کلاس های کنترلر در این کلاس مدییت می شود
 public class GlobalExceptionHandler {
@@ -37,6 +46,16 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(WrongConfirmNewPasswordException.class)
     public ResponseEntity<String> handleWrongConfirmPassword(WrongConfirmNewPasswordException ex){
         return ResponseEntity.badRequest().body(ex.getMessage());
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String , String>> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex){
+        HashMap<String , String> errors = new HashMap<>();
+        List<FieldError> fieldErrors = ex.getBindingResult().getFieldErrors();
+        for(FieldError fieldError :fieldErrors){
+            errors.put(fieldError.getField() , fieldError.getDefaultMessage());
+        }
+        return ResponseEntity.badRequest().body(errors);
     }
 }
 
