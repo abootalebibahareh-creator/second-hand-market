@@ -6,6 +6,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -35,26 +36,32 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
      */
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException  {
 
-        String authHeader = request.getHeader("Authorization");// وقتی فرانت اند درخواست می فرستد دو بخش دارد یک بادی ویکی هدر که داحل هدر اطلاعات خود پیام است
+        try {
 
-        if(authHeader == null || !authHeader.startsWith("Bearer ")){
-            filterChain.doFilter(request , response);
+            String authHeader = request.getHeader("Authorization");// وقتی فرانت اند درخواست می فرستد دو بخش دارد یک بادی ویکی هدر که داحل هدر اطلاعات خود پیام است
+
+            if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+                filterChain.doFilter(request, response);
+                return;
+            }
+
+            String jwt = authHeader.substring(7); // حذف Bearer
+            String username = jwtService.extractUsername(jwt);
+            UserDetails userDetails = customUserDetailsService.loadUserByUsername(username);
+
+            if (!jwtService.isTokenValid(jwt, userDetails)) {
+                throw new JwtException("Invalid token");
+            }
+
+            //(username , password ,Authorities)
+            UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+
+            SecurityContextHolder.getContext().setAuthentication(authenticationToken);
+
+        }catch (JwtException | IllegalArgumentException ex){
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED); //401
             return;
         }
-
-        String jwt = authHeader.substring(7); // حذف Bearer
-        String username = jwtService.extractUsername(jwt);
-        UserDetails userDetails = customUserDetailsService.loadUserByUsername(username);
-
-        if(!jwtService.isTokenValid(jwt ,userDetails)){
-            throw new JwtException("Invalid token");
-        }
-
-        //(username , password ,Authorities)
-        UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(userDetails ,null ,userDetails.getAuthorities());
-
-        SecurityContextHolder.getContext().setAuthentication(authenticationToken);
-
         filterChain.doFilter(request , response);// درخواست بره برای کنترلر ، کار من با فیلتر تمام شد درخواست را بفرست به بعدی
     }
 }
