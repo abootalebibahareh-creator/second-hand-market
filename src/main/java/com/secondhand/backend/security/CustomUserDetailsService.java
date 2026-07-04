@@ -2,6 +2,7 @@ package com.secondhand.backend.security;
 
 
 import com.secondhand.backend.entity.User;
+import com.secondhand.backend.repository.UserRepository;
 import com.secondhand.backend.service.UserService;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -13,17 +14,17 @@ import java.util.Optional;
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 
-    private final UserService userService;
+    private final UserRepository userRepository;
 
     //constructor
-    public CustomUserDetailsService(UserService userService){
-        this.userService = userService;
+    public CustomUserDetailsService(UserRepository userRepository){
+        this.userRepository = userRepository;
     }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
-        Optional<User> optionalUser = userService.findByUsername(username);
+        Optional<User> optionalUser = userRepository.findByUsername(username);
         if(optionalUser.isEmpty()){
             throw new UsernameNotFoundException("Invalid username");
         }

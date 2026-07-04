@@ -33,5 +33,10 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleInvalidUsername(InvalidUsernameException ex){
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ex.getMessage());
     }
+
+    @ExceptionHandler(WrongConfirmNewPasswordException.class)
+    public ResponseEntity<String> handleWrongConfirmPassword(WrongConfirmNewPasswordException ex){
+        return ResponseEntity.badRequest().body(ex.getMessage());
+    }
 }
 

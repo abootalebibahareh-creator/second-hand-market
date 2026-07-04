@@ -1,5 +1,6 @@
 package com.secondhand.backend.controller;
 
+import com.secondhand.backend.dto.ChangePasswordRequest;
 import com.secondhand.backend.dto.UpdateProfileRequest;
 import com.secondhand.backend.dto.UserResponse;
 import com.secondhand.backend.entity.User;
@@ -81,6 +82,12 @@ public class UserController {
            return ResponseEntity.notFound().build();
        }
         return ResponseEntity.ok(userResponse);
+    }
+
+    @PutMapping("/password")
+    public ResponseEntity<Void> editPassword(@Valid@RequestBody ChangePasswordRequest changePasswordRequest ,@AuthenticationPrincipal CustomUserDetails customUserDetails){
+        userService.editPassword(customUserDetails.getUsername() , changePasswordRequest);
+        return ResponseEntity.ok().build();
     }
 
 

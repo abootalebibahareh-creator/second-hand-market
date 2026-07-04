@@ -1,13 +1,16 @@
 package com.secondhand.backend.service.impl;
 
+import com.secondhand.backend.dto.ChangePasswordRequest;
 import com.secondhand.backend.dto.UpdateProfileRequest;
 import com.secondhand.backend.dto.UserResponse;
-import com.secondhand.backend.exception.EmailAlreadyExistsException;
-import com.secondhand.backend.exception.PhoneNumberAlreadyExistsException;
+import com.secondhand.backend.exception.*;
 import com.secondhand.backend.service.UserService;
 import com.secondhand.backend.entity.User;
 import com.secondhand.backend.repository.UserRepository;
+import org.jspecify.annotations.Nullable;
+import org.springframework.boot.webmvc.autoconfigure.WebMvcProperties;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -16,10 +19,12 @@ import java.util.Optional;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     //constructor
-    public UserServiceImpl(UserRepository userRepository){
+    public UserServiceImpl(UserRepository userRepository , PasswordEncoder passwordEncoder){
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
 
@@ -113,5 +118,29 @@ public class UserServiceImpl implements UserService {
         userResponse.setId(user.getId());
 
         return userResponse;
+    }
+
+    @Override
+    public void editPassword(String username, ChangePasswordRequest changePasswordRequest) {
+        Optional<User> optionalUser = findByUsername(username);
+
+        if(optionalUser.isEmpty()){
+            throw new InvalidUsernameException("Username not found");
+        }
+        User user = optionalUser.get();
+
+        if(!passwordEncoder.matches(changePasswordRequest.getCurrentPassword() , user.getPassword())){
+            throw new InvalidPasswordException("Invalid password");
+        }
+
+        if(!changePasswordRequest.getConfirmNewPassword().equals(changePasswordRequest.getNewPassword())){
+            throw new WrongConfirmNewPasswordException("Repeat new password dose npt match new password");
+        }
+
+        String encodedPass = passwordEncoder.encode(changePasswordRequest.getNewPassword());
+        user.setPassword(encodedPass);
+
+        save(user);
+
     }
 }
