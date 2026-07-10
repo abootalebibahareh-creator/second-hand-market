@@ -1,0 +1,62 @@
+package com.secondhand.backend.entity;
+
+
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.secondhand.backend.enums.ProductCondition;
+import com.secondhand.backend.enums.ProductStatus;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+import java.util.List;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+public class Product {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+
+    @NotBlank
+    private String title;
+
+    @NotBlank
+    private String description;
+
+    @NotNull
+    @Positive
+    private Double price;
+
+    @NotNull
+    private Boolean available;
+
+    @Enumerated(EnumType.STRING)
+    private ProductStatus status;
+
+    @Enumerated(EnumType.STRING)
+    private ProductCondition condition;
+
+    private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = "city_id")
+    private City city;
+
+    @OneToMany(mappedBy = "product")
+    private List<Image> images;
+
+
+    @JsonBackReference
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
+}
