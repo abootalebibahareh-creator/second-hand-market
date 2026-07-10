@@ -41,14 +41,23 @@ public class SecurityConfig {
                 //تعیین دسترسی URLها
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/login", "/auth/register").permitAll()
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
+
                 )
 
-                .exceptionHandling(exception ->exception
-                        .authenticationEntryPoint((request, response, authException) ->{
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint((request, response, authException) -> {
+                            System.out.println("=== AuthenticationEntryPoint ===");
                             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                             response.getWriter().write("Unauthorized");
-                        }))
+                        })
+                        .accessDeniedHandler((request, response, accessDeniedException) -> {
+                            System.out.println("=== AccessDeniedHandler ===");
+                            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                            response.getWriter().write("Forbidden");
+                        })
+                )
 
                 // قبل از فیلتر پیش‌فرض Spring، فیلتر JWT ما اجرا شود
                 .addFilterBefore(

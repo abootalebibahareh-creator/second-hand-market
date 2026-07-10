@@ -24,13 +24,13 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
-        Optional<User> optionalUser = userRepository.findByUsername(username);
-        if(optionalUser.isEmpty()){
-            throw new UsernameNotFoundException("Invalid username");
-        }
+            Optional<User> optionalUser = userRepository.findByUsername(username);
+            if (optionalUser.isEmpty()) {
+                throw new UsernameNotFoundException("Invalid username");
+            }
 
-        User user = optionalUser.get();
+            User user = optionalUser.get();
 
-        return new CustomUserDetails(user);
+            return new CustomUserDetails(user);
     }
 }

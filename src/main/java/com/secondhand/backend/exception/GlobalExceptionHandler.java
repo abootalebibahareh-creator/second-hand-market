@@ -83,5 +83,37 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.badRequest().body(errorResponse);
     }
+
+    @ExceptionHandler(CannotBlockAdminException.class)
+    public ResponseEntity<ErrorResponse> handleCanNotBlockAdminException(CannotBlockAdminException ex){
+
+        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.BAD_REQUEST.value());
+
+        return ResponseEntity.badRequest().body(error);
+    }
+
+    @ExceptionHandler(UserAlreadyBlockedException.class)
+    public ResponseEntity<ErrorResponse> handleUserAlreadyBlockException(UserAlreadyBlockedException ex){
+
+        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.BAD_REQUEST.value());
+
+        return ResponseEntity.badRequest().body(error);
+    }
+
+    @ExceptionHandler(UserAlreadyUnBlockedException.class)
+    public ResponseEntity<ErrorResponse> handleUserAlreadyUnBlockedException(UserAlreadyUnBlockedException ex){
+
+        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.BAD_REQUEST.value());
+
+        return ResponseEntity.badRequest().body(error);
+    }
+
+    @ExceptionHandler(CannotUnBlockedAdminException.class)
+    public ResponseEntity<ErrorResponse> handleCanNotUnBlockedAdminException(CannotUnBlockedAdminException ex){
+
+        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.BAD_REQUEST.value());
+
+        return ResponseEntity.badRequest().body(error);
+    }
 }
 

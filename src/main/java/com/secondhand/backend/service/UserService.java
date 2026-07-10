@@ -1,10 +1,13 @@
 package com.secondhand.backend.service;
 
+import com.secondhand.backend.dto.AdminUserResponse;
 import com.secondhand.backend.dto.ChangePasswordRequest;
 import com.secondhand.backend.dto.UpdateProfileRequest;
 import com.secondhand.backend.dto.UserResponse;
+import com.secondhand.backend.entity.Role;
 import com.secondhand.backend.entity.User;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface UserService {
@@ -20,4 +23,8 @@ public interface UserService {
     void delete(Long id);
     UserResponse updateProfile(String username , UpdateProfileRequest updateProfileRequest);
     void editPassword(String username , ChangePasswordRequest changePasswordRequest);
+    boolean existsByRole(Role role);
+    List<AdminUserResponse> getAllUsersForAdmin();
+    void blockUser(Long id);
+    void unblockUser(Long id);
 }
