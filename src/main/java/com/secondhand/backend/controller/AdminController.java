@@ -29,4 +29,11 @@ public class AdminController {
 
         return ResponseEntity.ok().build();
     }
+
+    @PutMapping("/users/{id}/unblock")
+    public ResponseEntity<Void> unblockUser(@PathVariable Long id) {
+        userService.unblockUser(id);
+
+        return ResponseEntity.ok().build();
+    }
 }

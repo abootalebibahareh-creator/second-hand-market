@@ -82,6 +82,10 @@ public class AuthenticationServiceImpl implements AuthenticationService {
             throw new InvalidPasswordException("Invalid password");
         }
 
+        if(!user.isEnabled()){
+            throw new UserAlreadyUnBlockedException("This account has been blocked");
+        }
+
         LoginResponse loginResponse = new LoginResponse();
 
         String token = jwtService.generateToken(user);

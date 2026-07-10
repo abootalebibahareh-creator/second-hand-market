@@ -115,5 +115,13 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.badRequest().body(error);
     }
+
+    @ExceptionHandler(UserBlockedException.class)
+    public ResponseEntity<ErrorResponse> handleUserBlockedException(UserBlockedException ex){
+
+        ErrorResponse error = new ErrorResponse(ex.getMessage() ,HttpStatus.BAD_REQUEST.value());
+
+        return ResponseEntity.badRequest().body(error);
+    }
 }
 
