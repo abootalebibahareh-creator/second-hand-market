@@ -1,8 +1,10 @@
 package com.secondhand.backend.service.impl;
 
+import com.secondhand.backend.dto.AdminUserResponse;
 import com.secondhand.backend.dto.ChangePasswordRequest;
 import com.secondhand.backend.dto.UpdateProfileRequest;
 import com.secondhand.backend.dto.UserResponse;
+import com.secondhand.backend.entity.Role;
 import com.secondhand.backend.exception.*;
 import com.secondhand.backend.service.UserService;
 import com.secondhand.backend.entity.User;
@@ -13,6 +15,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -143,4 +147,84 @@ public class UserServiceImpl implements UserService {
         save(user);
 
     }
+
+    @Override
+    public boolean existsByRole(Role role) {
+        return userRepository.existsByRole(role);
+    }
+
+    @Override
+    public List<AdminUserResponse> getAllUsersForAdmin() {
+
+        List<User> users = userRepository.findAll();
+        List<AdminUserResponse> userResponses = new ArrayList<>();
+
+        for(User user : users){
+
+            if (user.getRole().equals(Role.ADMIN))
+                continue;
+            AdminUserResponse adminUserResponse = new AdminUserResponse();
+            adminUserResponse.setEmail(user.getEmail());
+            adminUserResponse.setUsername(user.getUsername());
+            adminUserResponse.setName(user.getName());
+            adminUserResponse.setId(user.getId());
+            adminUserResponse.setPhoneNumber(user.getPhoneNumber());
+            adminUserResponse.setEnabled(user.isEnabled());
+            adminUserResponse.setRole(user.getRole());
+
+            userResponses.add(adminUserResponse);
+
+        }
+        return userResponses;
+    }
+
+    @Override
+    public void blockUser(Long id) {
+        Optional<User> optionalUser = userRepository.findById(id);
+
+        if(optionalUser.isEmpty()){
+            throw new InvalidUsernameException("Username not found");
+        }
+
+        User user = optionalUser.get();
+
+        if(user.getRole() == Role.ADMIN){
+            throw new CannotBlockAdminException("Can not block admin");
+        }
+
+        if(user.isEnabled() == false){
+            throw new UserAlreadyBlockedException("User id already blocked");
+        }
+
+        user.setEnabled(false);
+
+        save(user);
+
+    }
+
+    @Override
+    public void unblockUser(Long id) {
+
+        Optional<User> optionalUser = userRepository.findById(id);
+
+        if(optionalUser.isEmpty()){
+            throw new InvalidUsernameException("Username not found");
+        }
+
+        User user = optionalUser.get();
+
+        if(user.getRole() == Role.ADMIN){
+            throw new CannotUnBlockedAdminException("Can not unblock admin");
+        }
+
+        if(user.isEnabled() == true){
+            throw new UserAlreadyUnBlockedException("User is already unblocked");
+        }
+
+        user.setEnabled(true);
+
+        save(user);
+    }
+
+
 }
