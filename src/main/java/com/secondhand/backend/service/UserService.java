@@ -1,9 +1,6 @@
 package com.secondhand.backend.service;
 
-import com.secondhand.backend.dto.AdminUserResponse;
-import com.secondhand.backend.dto.ChangePasswordRequest;
-import com.secondhand.backend.dto.UpdateProfileRequest;
-import com.secondhand.backend.dto.UserResponse;
+import com.secondhand.backend.dto.*;
 import com.secondhand.backend.entity.Role;
 import com.secondhand.backend.entity.User;
 
@@ -25,6 +22,6 @@ public interface UserService {
     void editPassword(String username , ChangePasswordRequest changePasswordRequest);
     boolean existsByRole(Role role);
     List<AdminUserResponse> getAllUsersForAdmin();
-    void blockUser(Long id);
-    void unblockUser(Long id);
+    BlockOrUnBlockResponse blockUser(Long id);
+    BlockOrUnBlockResponse unblockUser(Long id);
 }
