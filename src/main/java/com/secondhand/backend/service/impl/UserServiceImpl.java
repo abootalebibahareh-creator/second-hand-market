@@ -1,9 +1,6 @@
 package com.secondhand.backend.service.impl;
 
-import com.secondhand.backend.dto.AdminUserResponse;
-import com.secondhand.backend.dto.ChangePasswordRequest;
-import com.secondhand.backend.dto.UpdateProfileRequest;
-import com.secondhand.backend.dto.UserResponse;
+import com.secondhand.backend.dto.*;
 import com.secondhand.backend.entity.Role;
 import com.secondhand.backend.exception.*;
 import com.secondhand.backend.service.UserService;
@@ -179,8 +176,9 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void blockUser(Long id) {
+    public BlockOrUnBlockResponse blockUser(Long id) {
         Optional<User> optionalUser = userRepository.findById(id);
+        BlockOrUnBlockResponse response = new BlockOrUnBlockResponse();
 
         if(optionalUser.isEmpty()){
             throw new InvalidUsernameException("Username not found");
@@ -200,12 +198,19 @@ public class UserServiceImpl implements UserService {
 
         save(user);
 
+        response.setMessage("Block is successful");
+        response.setStatus(200);
+
+        return response;
+
     }
 
     @Override
-    public void unblockUser(Long id) {
+    public BlockOrUnBlockResponse unblockUser(Long id) {
 
         Optional<User> optionalUser = userRepository.findById(id);
+        BlockOrUnBlockResponse response = new BlockOrUnBlockResponse();
+
 
         if(optionalUser.isEmpty()){
             throw new InvalidUsernameException("Username not found");
@@ -224,6 +229,11 @@ public class UserServiceImpl implements UserService {
         user.setEnabled(true);
 
         save(user);
+
+        response.setMessage("Unblock is successful");
+        response.setStatus(200);
+
+        return response;
     }
 
 
