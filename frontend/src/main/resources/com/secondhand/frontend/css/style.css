@@ -1,0 +1,29 @@
+.root {
+    -fx-background-color: #ffffff;
+}
+
+
+.button {
+    -fx-background-color: #2E7D32;
+    -fx-text-fill: white;
+    -fx-background-radius: 12;
+    -fx-padding: 10 20 10 20;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #1B5E20;
+}
+
+.text-field,
+.password-field {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.hyperlink {
+    -fx-border-color: transparent;
+}
+
