@@ -64,7 +64,7 @@ public class LoginController {
             Parent root ;
 
             if(loginResponse.getUsername().equals("admin")) {
-                root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/home.fxml"));
+                root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/admin.fxml"));
             }else {
                 root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/home.fxml"));
             }

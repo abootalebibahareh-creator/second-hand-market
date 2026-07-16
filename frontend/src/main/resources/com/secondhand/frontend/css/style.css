@@ -27,3 +27,39 @@
     -fx-border-color: transparent;
 }
 
+.admin-button {
+    -fx-background-color: #b17f00;
+    -fx-text-fill: white;
+    -fx-background-radius: 15;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.admin-button:hover {
+    -fx-background-color: #7e5800;
+}
+
+/*
+user card
+ */
+.user-card {
+    -fx-background-color: white;
+    -fx-background-radius: 1;
+    -fx-border-color: #2b7119;
+    -fx-border-width: 4;
+    -fx-border-radius: 10;
+    -fx-padding: 15;
+}
+
+.logOut-button {
+    -fx-background-color: #ff290c;
+    -fx-text-fill: white;
+    -fx-background-radius: 15;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.logOut-button:hover {
+    -fx-background-color: #bc1600;
+}
+
