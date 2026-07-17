@@ -29,15 +29,15 @@ public class Product {
     @NotBlank
     private String title;
 
+    @ManyToOne @JoinColumn(name = "owner_id")
+    private User owner;
+
     @NotBlank
     private String description;
 
     @NotNull
     @Positive
     private Double price;
-
-    @NotNull
-    private Boolean available;
 
     @Enumerated(EnumType.STRING)
     private ProductStatus status;
