@@ -24,6 +24,14 @@ public class Conversation {
     @JoinColumn(name = "product_id")
     private Product product;
 
+    @ManyToOne
+    @JoinColumn(name = "buyer_id", nullable = false)
+    private User buyer;
+
+    @ManyToOne
+    @JoinColumn(name = "seller_id", nullable = false)
+    private User seller;
+
     @OneToMany(mappedBy = "conversation")
     private List<Message> messages;
 
