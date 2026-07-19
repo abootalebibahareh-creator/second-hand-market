@@ -1,0 +1,103 @@
+package com.secondhand.frontend.controller;
+
+import com.secondhand.frontend.dto.UserResponse;
+import com.secondhand.frontend.service.UserProfileService;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+
+public class UserInfoController {
+
+    @FXML
+    private Label usernameLabel;
+    @FXML
+    private Label nameLabel;
+    @FXML
+    private Label phoneNumberLabel;
+    @FXML
+    private Label emailLabel;
+    @FXML
+    private  Button editProfileButton;
+    @FXML
+    private Button editPasswordButton;
+    @FXML
+    private Label errorField;
+
+    private UserProfileService userProfileService = new UserProfileService();
+
+    @FXML
+    public void initialize(){
+        errorField.setVisible(false);
+        UserResponse userResponse = userProfileService.showProfile();
+
+        if(userResponse.getStatus() == 200 || userResponse.getStatus() == 201){
+            usernameLabel.setText(userResponse.getUsername());
+            nameLabel.setText(userResponse.getName());
+            phoneNumberLabel.setText(userResponse.getPhoneNumber());
+            emailLabel.setText(userResponse.getEmail());
+        }else {
+            errorField.setText(userResponse.getMessage());
+            errorField.setVisible(true);
+        }
+
+    }
+
+    public void handleEditPassword(ActionEvent event){
+        Parent root = null;
+        try {
+            root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/edit-password.fxml"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.show();
+    }
+
+    public void handleEditProfile(ActionEvent event){
+        Parent root = null;
+        try {
+            root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/edit-profile.fxml"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.show();
+    }
+
+    public void handleFavorites(ActionEvent event){
+        Parent root = null;
+        try {
+            root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/user-favorite.fxml"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.show();
+    }
+
+
+    public void handleLogOut(ActionEvent event){
+
+        Parent root = null;
+        try {
+            root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/login.fxml"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.show();
+
+    }
+}
