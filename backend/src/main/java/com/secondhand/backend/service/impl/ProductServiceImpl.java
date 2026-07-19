@@ -70,6 +70,11 @@ public class ProductServiceImpl implements ProductService {
         response.setOwnerId(savedProduct.getOwner().getId());
         response.setCategoryId(savedProduct.getCategory().getId());
         response.setCityId(savedProduct.getCity().getId());
+        response.setOwnerUsername(owner.getUsername());
+        response.setOwnerName(owner.getName());
+        response.setCategoryName(category.getName());
+        response.setCityName(city.getName());
+
 
         return response;
     }
