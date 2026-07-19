@@ -1,20 +1,22 @@
 package com.secondhand.backend.service.impl;
 
-
 import com.secondhand.backend.dto.CreateProductRequest;
 import com.secondhand.backend.dto.ProductResponse;
 import com.secondhand.backend.entity.Category;
 import com.secondhand.backend.entity.City;
 import com.secondhand.backend.entity.Product;
-import com.secondhand.backend.entity.User;
 import com.secondhand.backend.enums.ProductStatus;
+import com.secondhand.backend.entity.User;
+import com.secondhand.backend.exception.CategoryNotFoundException;
+import com.secondhand.backend.exception.CityNotFoundException;
+import com.secondhand.backend.exception.UserNotFoundException;
 import com.secondhand.backend.repository.CategoryRepository;
 import com.secondhand.backend.repository.CityRepository;
 import com.secondhand.backend.repository.ProductRepository;
 import com.secondhand.backend.repository.UserRepository;
 import com.secondhand.backend.service.ProductService;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ProductServiceImpl implements ProductService {
@@ -24,11 +26,10 @@ public class ProductServiceImpl implements ProductService {
     private final CategoryRepository categoryRepository;
     private final CityRepository cityRepository;
 
-    public ProductServiceImpl(
-            ProductRepository productRepository,
-            UserRepository userRepository,
-            CategoryRepository categoryRepository,
-            CityRepository cityRepository) {
+    public ProductServiceImpl(ProductRepository productRepository,
+                              UserRepository userRepository,
+                              CategoryRepository categoryRepository,
+                              CityRepository cityRepository) {
         this.productRepository = productRepository;
         this.userRepository = userRepository;
         this.categoryRepository = categoryRepository;
@@ -38,19 +39,15 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional
     public ProductResponse createProduct(String username, CreateProductRequest request) {
-        // ۱. پیدا کردن کاربر ایجادکننده
         User owner = userRepository.findByUsername(username)
-                .orElseThrow(() -> new IllegalArgumentException("کاربر با نام کاربری " + username + " یافت نشد."));
+                .orElseThrow(() -> new UserNotFoundException(username));
 
-        // ۲. پیدا کردن دسته‌بندی
         Category category = categoryRepository.findById(request.getCategoryId())
-                .orElseThrow(() -> new IllegalArgumentException("دسته‌بندی با شناسه وارد شده یافت نشد."));
+                .orElseThrow(() -> new CategoryNotFoundException(request.getCategoryId()));
 
-        // ۳. پیدا کردن شهر
         City city = cityRepository.findById(request.getCityId())
-                .orElseThrow(() -> new IllegalArgumentException("شهر با شناسه وارد شده یافت نشد."));
+                .orElseThrow(() -> new CityNotFoundException(request.getCityId()));
 
-        // ۴. ساخت و تنظیم ویژگی‌های محصول جدید
         Product product = new Product();
         product.setTitle(request.getTitle());
         product.setDescription(request.getDescription());
@@ -61,10 +58,8 @@ public class ProductServiceImpl implements ProductService {
         product.setCategory(category);
         product.setCity(city);
 
-        // ۵. ذخیره‌سازی در پایگاه داده
         Product savedProduct = productRepository.save(product);
 
-        // ۶. نگاشت به DTO
         ProductResponse response = new ProductResponse();
         response.setId(savedProduct.getId());
         response.setTitle(savedProduct.getTitle());
@@ -72,9 +67,9 @@ public class ProductServiceImpl implements ProductService {
         response.setPrice(savedProduct.getPrice());
         response.setStatus(savedProduct.getStatus());
         response.setCondition(savedProduct.getCondition());
-        response.setOwnerId(owner.getId());
-        response.setCategoryId(category.getId());
-        response.setCityId(city.getId());
+        response.setOwnerId(savedProduct.getOwner().getId());
+        response.setCategoryId(savedProduct.getCategory().getId());
+        response.setCityId(savedProduct.getCity().getId());
 
         return response;
     }

@@ -4,6 +4,7 @@ import com.secondhand.backend.dto.CreateProductRequest;
 import com.secondhand.backend.dto.ProductResponse;
 import com.secondhand.backend.security.CustomUserDetails;
 import com.secondhand.backend.service.ProductService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,7 +26,7 @@ public class ProductController {
             //CustomUserDetails object of the person who sent the request.
             @AuthenticationPrincipal CustomUserDetails userDetails,
             //maps the incoming JSON from the client’s POST request to your CreateProductRequest DTO.
-            @RequestBody CreateProductRequest request) {
+            @Valid @RequestBody CreateProductRequest request) {
 
         // We pass the username from the authenticated principal to the service
         ProductResponse response = productService.createProduct(userDetails.getUsername(), request);
