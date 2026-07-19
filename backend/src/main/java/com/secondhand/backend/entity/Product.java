@@ -24,7 +24,7 @@ import java.util.List;
 public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-
+    private Long id;
 
     @NotBlank
     private String title;
@@ -45,7 +45,6 @@ public class Product {
     @Enumerated(EnumType.STRING)
     private ProductCondition condition;
 
-    private Long id;
 
     @ManyToOne
     @JoinColumn(name = "city_id")
