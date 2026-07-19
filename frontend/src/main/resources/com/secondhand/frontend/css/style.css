@@ -63,3 +63,26 @@ user card
     -fx-background-color: #bc1600;
 }
 
+.userInfo-button{
+    -fx-background-color: #4b8125;
+    -fx-text-fill: white;
+    -fx-background-radius: 15;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.userInfo-button:hover{
+    -fx-background-color: #3a661b;
+}
+
+.userInfo-card {
+    -fx-background-color: white;
+    -fx-background-radius: 1;
+    -fx-border-color: #2b7119;
+    -fx-border-width: 4;
+    -fx-border-radius: 10;
+    -fx-padding: 15;
+}
+
+
+
