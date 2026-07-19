@@ -1,0 +1,38 @@
+package com.secondhand.backend.controller;
+
+import com.secondhand.backend.dto.CreateProductRequest;
+import com.secondhand.backend.dto.ProductResponse;
+import com.secondhand.backend.security.CustomUserDetails;
+import com.secondhand.backend.service.ProductService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/products")
+//This Lombok annotation automatically creates a constructor for
+// private final ProductService productService, which Spring uses for Constructor Injection.
+@RequiredArgsConstructor
+public class ProductController {
+
+    private final ProductService productService;
+
+    @PostMapping
+    public ResponseEntity<ProductResponse> createProduct(
+            //Instead of manually looking up the security context, Spring directly gives us the
+            //CustomUserDetails object of the person who sent the request.
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            //maps the incoming JSON from the client’s POST request to your CreateProductRequest DTO.
+            @Valid @RequestBody CreateProductRequest request) {
+
+        // We pass the username from the authenticated principal to the service
+        ProductResponse response = productService.createProduct(userDetails.getUsername(), request);
+
+        // Return 201 Created with the created product details
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+}
+
