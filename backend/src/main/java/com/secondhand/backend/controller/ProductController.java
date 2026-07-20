@@ -1,7 +1,7 @@
 package com.secondhand.backend.controller;
 
 import com.secondhand.backend.dto.CreateProductRequest;
-import com.secondhand.backend.dto.ProductResponse;
+import com.secondhand.backend.dto.response.ProductResponse;
 import com.secondhand.backend.security.CustomUserDetails;
 import com.secondhand.backend.service.ProductService;
 import jakarta.validation.Valid;
