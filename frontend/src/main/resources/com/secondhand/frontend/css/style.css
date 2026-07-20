@@ -84,5 +84,14 @@ user card
     -fx-padding: 15;
 }
 
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 1;
+    -fx-border-color: #7e5800;
+    -fx-border-width: 4;
+    -fx-border-radius: 10;
+    -fx-padding: 15;
+}
+
 
 

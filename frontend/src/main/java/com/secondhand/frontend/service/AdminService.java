@@ -2,8 +2,7 @@ package com.secondhand.frontend.service;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import com.secondhand.frontend.dto.AdminUserResponse;
-import com.secondhand.frontend.dto.BlockOrUnBlockResponse;
+import com.secondhand.frontend.dto.*;
 import com.secondhand.frontend.session.SessionManager;
 
 import java.io.IOException;
@@ -37,6 +36,27 @@ public class AdminService {
             e.printStackTrace();
             return List.of(); // لیست خالی برگردان
         }
+    }
+
+    public List<PendingProductResponse> getAllPendingProduct(){
+
+        HttpRequest httpRequest =HttpRequest
+                .newBuilder()
+                .uri(URI.create("http://localhost:8080/admin/products/pending"))
+                .header("Authorization", "Bearer " + SessionManager.getToken())
+                .GET()
+                .build();
+
+        try {
+            HttpResponse<String> response = httpClient.send(httpRequest ,HttpResponse.BodyHandlers.ofString());
+            Type listType = new TypeToken<List<PendingProductResponse>>() {}.getType();
+
+            return gson.fromJson(response.body(),listType);
+        } catch (IOException  | InterruptedException e) {
+            e.printStackTrace();
+            return List.of(); // لیست خالی برگردان
+        }
+
     }
 
     public BlockOrUnBlockResponse blocking(Long id){
@@ -81,5 +101,91 @@ public class AdminService {
             return null;
         }
 
+    }
+
+    public ProductDetailsForAdminResponse getProductDetails(Long id) {
+
+        HttpRequest httpRequest = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:8080/admin/products/" + id))
+                .header("Authorization", "Bearer " + SessionManager.getToken())
+                .GET()
+                .build();
+
+        try {
+
+            HttpResponse<String> response = httpClient.send(httpRequest, HttpResponse.BodyHandlers.ofString());
+
+            return gson.fromJson(response.body(), ProductDetailsForAdminResponse.class);
+
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public ActiveOrRejectedProductResponse activeProduct(Long id){
+
+        HttpRequest httpRequest = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:8080/admin/products/" + id + "/active"))
+                .header("Authorization", "Bearer " + SessionManager.getToken())
+                .PUT(HttpRequest.BodyPublishers.noBody())
+                .build();
+
+        ActiveOrRejectedProductResponse activeOrRejectedProductResponse = new ActiveOrRejectedProductResponse();
+
+        try {
+            HttpResponse<String> response = httpClient.send(httpRequest , HttpResponse.BodyHandlers.ofString());
+            activeOrRejectedProductResponse = gson.fromJson(response.body() , ActiveOrRejectedProductResponse.class);
+
+            if(response.statusCode() == 200 || response.statusCode() == 201){
+                activeOrRejectedProductResponse.setMessage("Successfully");
+                activeOrRejectedProductResponse.setStatus(200);
+                return activeOrRejectedProductResponse;
+            }else {
+                return activeOrRejectedProductResponse;
+            }
+
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            activeOrRejectedProductResponse.setMessage("Error in connection");
+            activeOrRejectedProductResponse.setStatus(403);
+            return null;
+        }
+    }
+
+    public ActiveOrRejectedProductResponse rejectProduct(Long id ,String reason){
+
+        RejectProductRequest request = new RejectProductRequest();
+        request.setReason(reason);
+
+        String json = gson.toJson(request);
+
+        HttpRequest httpRequest = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:8080/admin/products/" + id + "/reject"))
+                .header("Authorization", "Bearer " + SessionManager.getToken())
+                .header("Content-Type", "application/json")
+                .PUT(HttpRequest.BodyPublishers.ofString(json))
+                .build();
+
+        ActiveOrRejectedProductResponse activeOrRejectedProductResponse = new ActiveOrRejectedProductResponse();
+
+        try {
+            HttpResponse<String> response = httpClient.send(httpRequest , HttpResponse.BodyHandlers.ofString());
+            activeOrRejectedProductResponse = gson.fromJson(response.body(), ActiveOrRejectedProductResponse.class);
+
+            if(response.statusCode() == 200 || response.statusCode() == 201){
+                activeOrRejectedProductResponse.setMessage("Successfully");
+                activeOrRejectedProductResponse.setStatus(200);
+                return activeOrRejectedProductResponse;
+            }else {
+                return activeOrRejectedProductResponse;
+            }
+
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            activeOrRejectedProductResponse.setMessage("Error in connection");
+            activeOrRejectedProductResponse.setStatus(403);
+            return null;
+        }
     }
 }
