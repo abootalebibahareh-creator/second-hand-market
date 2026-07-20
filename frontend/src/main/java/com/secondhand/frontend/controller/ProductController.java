@@ -4,6 +4,7 @@ package com.secondhand.frontend.controller;
 
 
 import com.secondhand.frontend.dto.request.CreateProductRequest;
+import com.secondhand.frontend.dto.response.CategoryOptionResponse;
 import com.secondhand.frontend.dto.response.CityOptionResponse;
 import com.secondhand.frontend.dto.response.ProductResponse;
 import com.secondhand.frontend.service.ProductService;
@@ -18,7 +19,7 @@ public class ProductController {
     @FXML private TextArea descriptionField;
     @FXML private TextField priceField;
     @FXML private ComboBox<String> conditionComboBox;
-    @FXML private ComboBox<String> categoryComboBox; // فعلا برای سادگی String، بعدا باید داینامیک شه
+    @FXML private ComboBox<CategoryOptionResponse> categoryComboBox;
     @FXML private ComboBox<CityOptionResponse> cityComboBox;
 
     private final ProductService productService = new ProductService();
@@ -28,9 +29,25 @@ public class ProductController {
         // پر کردن مقادیر وضعیت کالا مطابق با Enum بک‌اِند
         conditionComboBox.getItems().addAll("NEW", "LIKE_NEW", "GOOD", "ACCEPTABLE");
 
-        // نکته: برای category و city، فعلا به صورت تستی چندتا آیتم می‌ذاریم
-        // در ورژن نهایی باید از Service بگیریم
-        categoryComboBox.getItems().addAll("Digital", "Home", "Fashion");
+        List<CategoryOptionResponse> categories = productService.getCategories();
+        categoryComboBox.getItems().addAll(categories);
+
+        categoryComboBox.setCellFactory(param -> new ListCell<>() {
+            @Override
+            protected void updateItem(CategoryOptionResponse item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.getName());
+            }
+        });
+
+        //این تعیین می‌کند که آیتم انتخاب شده (وقتی منو بسته است) چطور روی بدنه ComboBox نمایش داده شود.
+        categoryComboBox.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(CategoryOptionResponse item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.getName());
+            }
+        });
 
 
         List<CityOptionResponse> cities = productService.getCities();
@@ -72,9 +89,12 @@ public class ProductController {
             return;
         }
 
-        // تذکر: اینجا باید آیدی‌ها رو بر اساس انتخاب کاربر پیدا کنی
-        // فعلا برای تست آیدی ۱ رو می‌فرستیم
-        Long categoryId = 1L;
+        CategoryOptionResponse selectedCategory = categoryComboBox.getValue();
+        Long categoryId = selectedCategory != null ? selectedCategory.getId() : null;
+        if (selectedCategory == null) {
+            showAlert(Alert.AlertType.ERROR, "خطا", "لطفاً دسته بندی را انتخاب کنید.");
+            return;
+        }
 
 
         CityOptionResponse selectedCity = cityComboBox.getValue();
