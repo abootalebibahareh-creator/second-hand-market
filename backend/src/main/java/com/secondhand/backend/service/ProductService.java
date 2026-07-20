@@ -2,7 +2,7 @@ package com.secondhand.backend.service;
 
 
 import com.secondhand.backend.dto.CreateProductRequest;
-import com.secondhand.backend.dto.ProductResponse;
+import com.secondhand.backend.dto.response.ProductResponse;
 
 public interface ProductService {
     /**

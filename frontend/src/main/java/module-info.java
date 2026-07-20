@@ -2,7 +2,7 @@ module com.secondhand.frontend {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.net.http;
-    requires com.google.gson;
+    requires com.google.gson; requires static lombok;
 
     opens com.secondhand.frontend to javafx.fxml;
     exports com.secondhand.frontend;
@@ -11,5 +11,8 @@ module com.secondhand.frontend {
     exports com.secondhand.frontend.controller;
 
     opens com.secondhand.frontend.dto to com.google.gson;
+    opens com.secondhand.frontend.dto.request to com.google.gson;
+    opens com.secondhand.frontend.dto.response to com.google.gson;
+
     opens com.secondhand.frontend.userRole to com.google.gson;
 }
