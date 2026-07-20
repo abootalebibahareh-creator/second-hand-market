@@ -1,7 +1,7 @@
 package com.secondhand.backend.service.impl;
 
 import com.secondhand.backend.dto.CreateProductRequest;
-import com.secondhand.backend.dto.ProductResponse;
+import com.secondhand.backend.dto.response.ProductResponse;
 import com.secondhand.backend.entity.Category;
 import com.secondhand.backend.entity.City;
 import com.secondhand.backend.entity.Product;

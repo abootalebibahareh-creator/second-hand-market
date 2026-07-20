@@ -1,4 +1,4 @@
-package com.secondhand.backend.dto;
+package com.secondhand.backend.dto.response;
 
 import com.secondhand.backend.enums.ProductCondition;
 import com.secondhand.backend.enums.ProductStatus;
