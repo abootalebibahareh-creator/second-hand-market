@@ -24,7 +24,15 @@ public class SystemDataInitializer implements CommandLineRunner {
     }
 
     private void seedCities() {
-        List<String> cities = List.of("Tehran", "Mashhad", "Isfahan", "Tabriz", "Shiraz", "Karaj", "Ahvaz", "Qom");
+        List<String> cities = List.of("Abadan", "Ahvaz", "Andimeshk", "Arak",
+                "Ardabil", "Bam", "Bandar Abbas", "Behbahan", "Birjand", "Bojnord",
+                "Bushehr", "Chabahar", "Dezful", "Gorgan", "HAMEDAN", "Ilam", "Isfahan",
+                "Jahrom", "Jiroft", "Karaj", "Kerman", "Kermanshah", "Khorramabad",
+                "Mahabad", "Maragheh", "MASHHAD", "Neyshabur", "Orumiyeh", "Qazvin",
+                "QOM", "Rasht", "Sabzevar", "Sahand", "Sanandaj", "Sari", "Semnan",
+                "Shahr-e Kord", "Shiraz","SIRJAN", "Tabriz", "Tehran","VARAMIN", "Yazd",
+                "Yasuj", "ZAHEDAN"
+        );
 
         for (String cityName : cities) {
             if (!cityRepository.findByName(cityName).isPresent()) {

@@ -4,11 +4,14 @@ package com.secondhand.frontend.controller;
 
 
 import com.secondhand.frontend.dto.request.CreateProductRequest;
+import com.secondhand.frontend.dto.response.CityOptionResponse;
 import com.secondhand.frontend.dto.response.ProductResponse;
 import com.secondhand.frontend.service.ProductService;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+
+import java.util.List;
 
 public class ProductController {
     @FXML private TextField titleField;
@@ -16,7 +19,7 @@ public class ProductController {
     @FXML private TextField priceField;
     @FXML private ComboBox<String> conditionComboBox;
     @FXML private ComboBox<String> categoryComboBox; // فعلا برای سادگی String، بعدا باید داینامیک شه
-    @FXML private ComboBox<String> cityComboBox;
+    @FXML private ComboBox<CityOptionResponse> cityComboBox;
 
     private final ProductService productService = new ProductService();
 
@@ -28,7 +31,27 @@ public class ProductController {
         // نکته: برای category و city، فعلا به صورت تستی چندتا آیتم می‌ذاریم
         // در ورژن نهایی باید از Service بگیریم
         categoryComboBox.getItems().addAll("Digital", "Home", "Fashion");
-        cityComboBox.getItems().addAll("Tehran", "Isfahan", "Shiraz");
+
+
+        List<CityOptionResponse> cities = productService.getCities();
+        cityComboBox.getItems().addAll(cities);
+
+        cityComboBox.setCellFactory(param -> new ListCell<>() {
+            @Override
+            protected void updateItem(CityOptionResponse item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.getName());
+            }
+        });
+
+        //این تعیین می‌کند که آیتم انتخاب شده (وقتی منو بسته است) چطور روی بدنه ComboBox نمایش داده شود.
+        cityComboBox.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(CityOptionResponse item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.getName());
+            }
+        });
     }
 
     @FXML
@@ -52,7 +75,15 @@ public class ProductController {
         // تذکر: اینجا باید آیدی‌ها رو بر اساس انتخاب کاربر پیدا کنی
         // فعلا برای تست آیدی ۱ رو می‌فرستیم
         Long categoryId = 1L;
-        Long cityId = 1L;
+
+
+        CityOptionResponse selectedCity = cityComboBox.getValue();
+        Long cityId = selectedCity != null ? selectedCity.getId() : null;
+        if (selectedCity == null) {
+            showAlert(Alert.AlertType.ERROR, "خطا", "لطفاً شهر را انتخاب کنید.");
+            return;
+        }
+
 
         // ۲. اعتبار سنجی ساده (Validation)
         if (title.isEmpty() || priceText.isEmpty() || condition == null) {
