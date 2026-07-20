@@ -4,9 +4,12 @@ import com.secondhand.backend.dto.response.CategoryOptionResponse;
 import com.secondhand.backend.dto.response.CityOptionResponse;
 import com.secondhand.backend.dto.response.ConditionOptionResponse;
 import com.secondhand.backend.service.OptionService;
+import com.secondhand.backend.enums.ProductCondition;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Arrays;
 import java.util.List;
 
 @RestController
@@ -26,8 +29,17 @@ public class OptionController {
         return optionService.getAllCategories();
     }
 
-    @GetMapping("/conditions")
+    /*@GetMapping("/conditions")
     public List<ConditionOptionResponse> getConditions() {
         return optionService.getAllConditions();
+    }*/
+
+    @GetMapping("/conditions")
+    public ResponseEntity<List<String>> getProductConditions() {
+        List<String> conditions = Arrays.stream(ProductCondition.values())
+                .map(Enum::name)
+                .toList();
+        return ResponseEntity.ok(conditions);
     }
+
 }

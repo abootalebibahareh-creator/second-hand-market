@@ -6,8 +6,12 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Getter
+@Setter
+@NoArgsConstructor
 public class CreateProductRequest {
 
     @NotBlank(message = "Title is required")
@@ -32,31 +36,4 @@ public class CreateProductRequest {
 
     @NotNull(message = "City id is required")
     private Long cityId;
-
-    public CreateProductRequest() {
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public void setPrice(Double price) {
-        this.price = price;
-    }
-
-    public void setCondition(ProductCondition condition) {
-        this.condition = condition;
-    }
-
-    public void setCategoryId(Long categoryId) {
-        this.categoryId = categoryId;
-    }
-
-    public void setCityId(Long cityId) {
-        this.cityId = cityId;
-    }
 }

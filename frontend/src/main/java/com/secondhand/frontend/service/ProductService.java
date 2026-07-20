@@ -1,22 +1,31 @@
 package com.secondhand.frontend.service;
 
 import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 import com.secondhand.frontend.dto.request.CreateProductRequest;
 import com.secondhand.frontend.dto.response.CategoryOptionResponse;
 import com.secondhand.frontend.dto.response.CityOptionResponse;
 import com.secondhand.frontend.dto.response.ProductResponse;
 import com.secondhand.frontend.session.SessionManager;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.lang.reflect.Type;
+import java.net.HttpURLConnection;
 import java.net.URI;
+import java.net.URL;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.Collections;
 import java.util.List;
 
 public class ProductService {
 
     private static final HttpClient httpClient = HttpClient.newHttpClient();
+    private static final String BASE_URL = "http://localhost:8080";
+
     private final Gson gson = new Gson();
 
     public ProductResponse createProduct(CreateProductRequest createProductRequest) {
@@ -108,5 +117,34 @@ public class ProductService {
 
         return List.of();
     }
+
+
+    public List<String> getProductConditions() {
+        try {
+            URL url = new URL(BASE_URL + "/conditions");
+            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+            connection.setRequestMethod("GET");
+            connection.setRequestProperty("Authorization", "Bearer " + SessionManager.getToken());
+            connection.setRequestProperty("Accept", "application/json");
+
+            if (connection.getResponseCode() == 200) {
+                BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
+                StringBuilder response = new StringBuilder();
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    response.append(line);
+                }
+                reader.close();
+
+                Gson gson = new Gson();
+                Type listType = new TypeToken<List<String>>() {}.getType();
+                return gson.fromJson(response.toString(), listType);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return Collections.emptyList();
+    }
+
 
 }

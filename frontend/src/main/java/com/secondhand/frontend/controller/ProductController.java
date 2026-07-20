@@ -7,6 +7,7 @@ import com.secondhand.frontend.dto.request.CreateProductRequest;
 import com.secondhand.frontend.dto.response.CategoryOptionResponse;
 import com.secondhand.frontend.dto.response.CityOptionResponse;
 import com.secondhand.frontend.dto.response.ProductResponse;
+import com.secondhand.frontend.enums.ProductCondition;
 import com.secondhand.frontend.service.ProductService;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -18,7 +19,7 @@ public class ProductController {
     @FXML private TextField titleField;
     @FXML private TextArea descriptionField;
     @FXML private TextField priceField;
-    @FXML private ComboBox<String> conditionComboBox;
+    @FXML private ComboBox<ProductCondition> conditionComboBox;
     @FXML private ComboBox<CategoryOptionResponse> categoryComboBox;
     @FXML private ComboBox<CityOptionResponse> cityComboBox;
 
@@ -27,7 +28,8 @@ public class ProductController {
     @FXML
     public void initialize() {
         // پر کردن مقادیر وضعیت کالا مطابق با Enum بک‌اِند
-        conditionComboBox.getItems().addAll("NEW", "LIKE_NEW", "GOOD", "ACCEPTABLE");
+        conditionComboBox.getItems().setAll(ProductCondition.values());
+
 
         List<CategoryOptionResponse> categories = productService.getCategories();
         categoryComboBox.getItems().addAll(categories);
@@ -77,7 +79,8 @@ public class ProductController {
         String title = titleField.getText().trim();
         String description = descriptionField.getText();
         String priceText = priceField.getText();
-        String condition = conditionComboBox.getValue();
+        ProductCondition condition = conditionComboBox.getValue();
+
 
 
         if (!title.matches(".*\\p{L}.*")) {
@@ -152,5 +155,7 @@ public class ProductController {
         descriptionField.clear();
         priceField.clear();
         conditionComboBox.getSelectionModel().clearSelection();
+        cityComboBox.getSelectionModel().clearSelection();
+        categoryComboBox.getSelectionModel().clearSelection();
     }
 }
