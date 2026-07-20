@@ -34,10 +34,20 @@ public class ProductController {
     @FXML
     private void handleCreateAd() {
         // ۱. جمع‌آوری داده‌ها از فرم
-        String title = titleField.getText();
+        String title = titleField.getText().trim();
         String description = descriptionField.getText();
         String priceText = priceField.getText();
         String condition = conditionComboBox.getValue();
+
+
+        if (!title.matches(".*\\p{L}.*")) {
+            showAlert(
+                    Alert.AlertType.ERROR,
+                    "Invalid title",
+                    "The title must contain at least one letter."
+            );
+            return;
+        }
 
         // تذکر: اینجا باید آیدی‌ها رو بر اساس انتخاب کاربر پیدا کنی
         // فعلا برای تست آیدی ۱ رو می‌فرستیم

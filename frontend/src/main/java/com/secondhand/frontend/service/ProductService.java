@@ -36,13 +36,10 @@ public class ProductService {
             if (productResponse == null) {
                 productResponse = new ProductResponse();
             }
-
             productResponse.setHttpStatus(response.statusCode());
 
-            if (response.statusCode() == 201) {
+            if (response.statusCode() == 201 && (productResponse.getMessage() == null || productResponse.getMessage().isBlank())) {
                 productResponse.setMessage("Product created successfully");
-            } else {
-                productResponse.setMessage("Failed to create product");
             }
 
         } catch (IOException | InterruptedException e) {
