@@ -15,7 +15,7 @@
       <TextField fx:id="titleField" />
       <Label text="description" />
       <TextArea fx:id="descriptionField" prefHeight="9.0" prefWidth="282.0" />
-      <Label text="price" />
+      <Label text="price (تومان)" />
       <TextField fx:id="priceField" />
       <Label text="condition" />
       <ComboBox fx:id="conditionComboBox" prefWidth="150.0" />

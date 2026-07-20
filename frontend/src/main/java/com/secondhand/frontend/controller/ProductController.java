@@ -4,45 +4,109 @@ package com.secondhand.frontend.controller;
 
 
 import com.secondhand.frontend.dto.request.CreateProductRequest;
+import com.secondhand.frontend.dto.response.CategoryOptionResponse;
+import com.secondhand.frontend.dto.response.CityOptionResponse;
 import com.secondhand.frontend.dto.response.ProductResponse;
+import com.secondhand.frontend.enums.ProductCondition;
 import com.secondhand.frontend.service.ProductService;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+import java.util.List;
+
 public class ProductController {
     @FXML private TextField titleField;
     @FXML private TextArea descriptionField;
     @FXML private TextField priceField;
-    @FXML private ComboBox<String> conditionComboBox;
-    @FXML private ComboBox<String> categoryComboBox; // فعلا برای سادگی String، بعدا باید داینامیک شه
-    @FXML private ComboBox<String> cityComboBox;
+    @FXML private ComboBox<ProductCondition> conditionComboBox;
+    @FXML private ComboBox<CategoryOptionResponse> categoryComboBox;
+    @FXML private ComboBox<CityOptionResponse> cityComboBox;
 
     private final ProductService productService = new ProductService();
 
     @FXML
     public void initialize() {
         // پر کردن مقادیر وضعیت کالا مطابق با Enum بک‌اِند
-        conditionComboBox.getItems().addAll("NEW", "LIKE_NEW", "GOOD", "ACCEPTABLE");
+        conditionComboBox.getItems().setAll(ProductCondition.values());
 
-        // نکته: برای category و city، فعلا به صورت تستی چندتا آیتم می‌ذاریم
-        // در ورژن نهایی باید از Service بگیریم
-        categoryComboBox.getItems().addAll("Digital", "Home", "Fashion");
-        cityComboBox.getItems().addAll("Tehran", "Isfahan", "Shiraz");
+
+        List<CategoryOptionResponse> categories = productService.getCategories();
+        categoryComboBox.getItems().addAll(categories);
+
+        categoryComboBox.setCellFactory(param -> new ListCell<>() {
+            @Override
+            protected void updateItem(CategoryOptionResponse item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.getName());
+            }
+        });
+
+        //این تعیین می‌کند که آیتم انتخاب شده (وقتی منو بسته است) چطور روی بدنه ComboBox نمایش داده شود.
+        categoryComboBox.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(CategoryOptionResponse item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.getName());
+            }
+        });
+
+
+        List<CityOptionResponse> cities = productService.getCities();
+        cityComboBox.getItems().addAll(cities);
+
+        cityComboBox.setCellFactory(param -> new ListCell<>() {
+            @Override
+            protected void updateItem(CityOptionResponse item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.getName());
+            }
+        });
+
+        //این تعیین می‌کند که آیتم انتخاب شده (وقتی منو بسته است) چطور روی بدنه ComboBox نمایش داده شود.
+        cityComboBox.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(CityOptionResponse item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.getName());
+            }
+        });
     }
 
     @FXML
     private void handleCreateAd() {
         // ۱. جمع‌آوری داده‌ها از فرم
-        String title = titleField.getText();
+        String title = titleField.getText().trim();
         String description = descriptionField.getText();
         String priceText = priceField.getText();
-        String condition = conditionComboBox.getValue();
+        ProductCondition condition = conditionComboBox.getValue();
 
-        // تذکر: اینجا باید آیدی‌ها رو بر اساس انتخاب کاربر پیدا کنی
-        // فعلا برای تست آیدی ۱ رو می‌فرستیم
-        Long categoryId = 1L;
-        Long cityId = 1L;
+
+
+        if (!title.matches(".*\\p{L}.*")) {
+            showAlert(
+                    Alert.AlertType.ERROR,
+                    "Invalid title",
+                    "The title must contain at least one letter."
+            );
+            return;
+        }
+
+        CategoryOptionResponse selectedCategory = categoryComboBox.getValue();
+        Long categoryId = selectedCategory != null ? selectedCategory.getId() : null;
+        if (selectedCategory == null) {
+            showAlert(Alert.AlertType.ERROR, "خطا", "لطفاً دسته بندی را انتخاب کنید.");
+            return;
+        }
+
+
+        CityOptionResponse selectedCity = cityComboBox.getValue();
+        Long cityId = selectedCity != null ? selectedCity.getId() : null;
+        if (selectedCity == null) {
+            showAlert(Alert.AlertType.ERROR, "خطا", "لطفاً شهر را انتخاب کنید.");
+            return;
+        }
+
 
         // ۲. اعتبار سنجی ساده (Validation)
         if (title.isEmpty() || priceText.isEmpty() || condition == null) {
@@ -91,5 +155,7 @@ public class ProductController {
         descriptionField.clear();
         priceField.clear();
         conditionComboBox.getSelectionModel().clearSelection();
+        cityComboBox.getSelectionModel().clearSelection();
+        categoryComboBox.getSelectionModel().clearSelection();
     }
 }

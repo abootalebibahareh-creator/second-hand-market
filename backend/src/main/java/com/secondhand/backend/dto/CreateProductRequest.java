@@ -3,11 +3,22 @@ package com.secondhand.backend.dto;
 import com.secondhand.backend.enums.ProductCondition;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+@Getter
+@Setter
+@NoArgsConstructor
 public class CreateProductRequest {
 
     @NotBlank(message = "Title is required")
+    @Pattern(
+            regexp = ".*\\p{L}.*",
+            message = "Product title must contain at least one letter."
+    )
     private String title;
 
     @NotBlank(message = "Description is required")
@@ -25,55 +36,4 @@ public class CreateProductRequest {
 
     @NotNull(message = "City id is required")
     private Long cityId;
-
-    public CreateProductRequest() {
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public Double getPrice() {
-        return price;
-    }
-
-    public ProductCondition getCondition() {
-        return condition;
-    }
-
-    public Long getCategoryId() {
-        return categoryId;
-    }
-
-    public Long getCityId() {
-        return cityId;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public void setPrice(Double price) {
-        this.price = price;
-    }
-
-    public void setCondition(ProductCondition condition) {
-        this.condition = condition;
-    }
-
-    public void setCategoryId(Long categoryId) {
-        this.categoryId = categoryId;
-    }
-
-    public void setCityId(Long cityId) {
-        this.cityId = cityId;
-    }
 }
