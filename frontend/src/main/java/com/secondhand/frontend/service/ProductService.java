@@ -6,6 +6,7 @@ import com.secondhand.frontend.dto.request.CreateProductRequest;
 import com.secondhand.frontend.dto.response.CategoryOptionResponse;
 import com.secondhand.frontend.dto.response.CityOptionResponse;
 import com.secondhand.frontend.dto.response.ProductResponse;
+import com.secondhand.frontend.enums.ProductStatus;
 import com.secondhand.frontend.session.SessionManager;
 
 import java.io.BufferedReader;
@@ -145,6 +146,33 @@ public class ProductService {
         }
         return Collections.emptyList();
     }
+
+    public List<ProductResponse> getProductsByStatus(ProductStatus status) {
+        try {
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(BASE_URL + "/api/products?status=" + status.name()))
+                    .header("Authorization", "Bearer " + SessionManager.getToken())
+                    .header("Content-Type", "application/json")
+                    .GET()
+                    .build();
+
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() == 200) {
+                Type listType = new TypeToken<List<ProductResponse>>() {}.getType();
+                return gson.fromJson(response.body(), listType);
+            } else {
+                System.out.println("Failed to fetch products: " + response.statusCode() + " - " + response.body());
+            }
+
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        return List.of();
+    }
+
+
 
 
 }
