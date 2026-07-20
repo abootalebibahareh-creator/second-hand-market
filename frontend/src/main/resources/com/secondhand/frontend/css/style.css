@@ -83,6 +83,50 @@ user card
     -fx-border-radius: 10;
     -fx-padding: 15;
 }
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 1;
+    -fx-border-color: #7e5800;
+    -fx-border-width: 4;
+    -fx-border-radius: 10;
+    -fx-padding: 15;
+}
+
+
+/* استایل کلی ظرف کارت آگهی */
+.product-card-container {
+    -fx-padding: 12px;
+    -fx-spacing: 15px;
+    -fx-border-color: #ecf0f1;
+    -fx-border-width: 0 0 1 0; /* فقط خط زیرین برای جدا کردن آگهی‌ها */
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* تصویر آگهی */
+.product-card-image {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 0);
+}
+
+/* عنوان آگهی */
+.product-card-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* قیمت آگهی */
+.product-card-price {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e74c3c;
+}
+
+/* جزئیات (وضعیت و شهر) */
+.product-card-details {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7f8c8d;
+}
+
 
 .card {
     -fx-background-color: white;

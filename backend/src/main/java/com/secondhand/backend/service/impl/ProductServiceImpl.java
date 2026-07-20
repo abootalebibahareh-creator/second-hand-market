@@ -16,8 +16,11 @@ import com.secondhand.backend.repository.CityRepository;
 import com.secondhand.backend.repository.ProductRepository;
 import com.secondhand.backend.repository.UserRepository;
 import com.secondhand.backend.service.ProductService;
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+
+import java.util.List;
 
 @Service
 public class ProductServiceImpl implements ProductService {
@@ -83,4 +86,50 @@ public class ProductServiceImpl implements ProductService {
 
         return response;
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getProductsByStatus(ProductStatus status) {
+        List<Product> products = productRepository.findByStatus(status);
+        return products.stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    // مپر دقیق برای تبدیل Entity به Response
+    private ProductResponse mapToResponse(Product product) {
+        ProductResponse response = new ProductResponse();
+        response.setId(product.getId());
+        response.setTitle(product.getTitle());
+        response.setDescription(product.getDescription());
+        response.setPrice(product.getPrice());
+
+        if (product.getStatus() != null) {
+            response.setStatus(product.getStatus());
+        }
+
+        if (product.getCondition() != null) {
+            response.setCondition(product.getCondition());
+        }
+
+        if (product.getOwner() != null) {
+            response.setOwnerId(product.getOwner().getId());
+            response.setOwnerUsername(product.getOwner().getUsername());
+            response.setOwnerName(product.getOwner().getName());
+        }
+
+        if (product.getCategory() != null) {
+            response.setCategoryId(product.getCategory().getId());
+            response.setCategoryName(product.getCategory().getName());
+        }
+
+        if (product.getCity() != null) {
+            response.setCityId(product.getCity().getId());
+            response.setCityName(product.getCity().getName());
+        }
+
+        return response;
+    }
+
+
 }
