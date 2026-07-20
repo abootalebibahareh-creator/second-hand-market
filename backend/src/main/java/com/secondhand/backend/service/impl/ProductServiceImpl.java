@@ -9,6 +9,7 @@ import com.secondhand.backend.enums.ProductStatus;
 import com.secondhand.backend.entity.User;
 import com.secondhand.backend.exception.CategoryNotFoundException;
 import com.secondhand.backend.exception.CityNotFoundException;
+import com.secondhand.backend.exception.DuplicateProductException;
 import com.secondhand.backend.exception.UserNotFoundException;
 import com.secondhand.backend.repository.CategoryRepository;
 import com.secondhand.backend.repository.CityRepository;
@@ -41,6 +42,10 @@ public class ProductServiceImpl implements ProductService {
     public ProductResponse createProduct(String username, CreateProductRequest request) {
         User owner = userRepository.findByUsername(username)
                 .orElseThrow(() -> new UserNotFoundException(username));
+
+        if (productRepository.existsByOwnerAndTitle(owner, request.getTitle())) {
+            throw new DuplicateProductException();
+        }
 
         Category category = categoryRepository.findById(request.getCategoryId())
                 .orElseThrow(() -> new CategoryNotFoundException(request.getCategoryId()));
