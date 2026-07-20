@@ -143,6 +143,24 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
 
+    @ExceptionHandler(ProductNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleProductNotFoundException(ProductNotFoundException ex){
+        ErrorResponse error = new ErrorResponse(ex.getMessage() ,HttpStatus.NOT_FOUND.value());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    @ExceptionHandler(CannotRateYourOwnProductException.class)
+    public ResponseEntity<ErrorResponse> handleCannotRateYourOwnProductException(CannotRateYourOwnProductException ex){
+        ErrorResponse error = new ErrorResponse(ex.getMessage(), HttpStatus.NOT_FOUND.value());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    @ExceptionHandler(DuplicateSellerRatingException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateSellerRatingException(DuplicateSellerRatingException ex){
+        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.NOT_FOUND.value());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
 
 }
 
