@@ -11,5 +11,8 @@ module com.secondhand.frontend {
     exports com.secondhand.frontend.controller;
 
     opens com.secondhand.frontend.dto to com.google.gson;
+    opens com.secondhand.frontend.dto.request to com.google.gson;
+    opens com.secondhand.frontend.dto.response to com.google.gson;
+
     opens com.secondhand.frontend.userRole to com.google.gson;
 }
