@@ -2,9 +2,14 @@ package com.secondhand.backend.repository;
 
 import com.secondhand.backend.entity.Product;
 import com.secondhand.backend.entity.User;
+import com.secondhand.backend.enums.ProductStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
     boolean existsByOwnerAndTitle(User owner, String title);
+    List<Product> findByStatus(ProductStatus status);
+
 
 }
