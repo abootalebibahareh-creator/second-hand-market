@@ -1,5 +1,6 @@
 package com.secondhand.frontend.dto.response;
 
+import com.secondhand.frontend.enums.ProductCondition;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,7 +16,7 @@ public class ProductResponse {
     private String description;
     private Double price;
     private String status;
-    private String condition;
+    private ProductCondition condition;
     private Long ownerId;
     private String ownerUsername;
     private String ownerName;
