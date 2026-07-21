@@ -198,6 +198,28 @@ user card
     -fx-background-color: #991b1b;
 }
 
+/* Sold button */
+.button.my-ad-sold-button {
+    -fx-background-color: #7c4462;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.button.my-ad-delete-button:hover {
+    -fx-background-color: #ba6492;
+}
+
+.button.my-ad-delete-button:pressed {
+    -fx-background-color: #65143f;
+}
+
 
 
 

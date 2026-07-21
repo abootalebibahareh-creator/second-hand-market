@@ -27,7 +27,8 @@ public class MyAdsController extends ShowListController {
         // اتصال کلاس سلول سفارشی به ListView
         productsView.setCellFactory(listView -> new MyAdsProductCell(
                 this::handleEditAd,
-                this::handleDeleteAd));
+                this::handleDeleteAd,
+                this::handleSoldAd));
 
         // ۲. گوش‌به‌زنگ شدن برای کلیک روی آیتم‌های لیست
         productsView.setOnMouseClicked(event -> {
@@ -110,6 +111,15 @@ public class MyAdsController extends ShowListController {
         } else {
             // هندل کردن نمایش پیغام خطا به کاربر (مثلا با یک Alert)
             System.err.println("خطا در حذف آگهی در سمت سرور رخ داده است.");
+        }
+    }
+    private void handleSoldAd(ProductResponse product) {
+        boolean success = productService.soldProduct(product.getId());
+        if (success) {
+            productsView.getItems().remove(product); // حذف فوری از لیست گرافیکی
+        } else {
+            // هندل کردن نمایش پیغام خطا به کاربر (مثلا با یک Alert)
+            System.err.println("خطا در ثبت آگهی به عنوان فروخته شده، در سمت سرور رخ داده است.");
         }
     }
 

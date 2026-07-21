@@ -113,6 +113,21 @@ public class ProductServiceImpl implements ProductService {
         product.setStatus(ProductStatus.DELETED);
         productRepository.save(product);
     }
+    @Override
+    @Transactional
+    public void soldProduct(Long productId, String username) {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new RuntimeException("آگهی مورد نظر یافت نشد."));
+
+        // بررسی امنیت: آیا این آگهی متعلق به خود کاربر هست؟
+        if (!product.getOwner().getUsername().equals(username)) {
+            throw new RuntimeException("شما اجازه فروش این آگهی را ندارید!");
+        }
+
+        // تغییر وضعیت به حذف‌شده (Soft Delete)
+        product.setStatus(ProductStatus.SOLD);
+        productRepository.save(product);
+    }
 
     // مپر دقیق برای تبدیل Entity به Response
     private ProductResponse mapToResponse(Product product) {
