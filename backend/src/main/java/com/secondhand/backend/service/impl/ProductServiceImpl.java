@@ -159,27 +159,41 @@ public class ProductServiceImpl implements ProductService {
         return mapToResponse(product);
     }
 
+
     @Override
     @Transactional
     public ProductResponse updateProduct(Long productId, String username, UpdateProductRequest request) {
-        Product product = productRepository.findByIdAndOwnerUsername(productId, username)
-                .orElseThrow(() -> new RuntimeException("آگهی پیدا نشد یا اجازه ویرایش ندارید."));
+        // پیدا کردن محصول
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new RuntimeException("Product not found"));
 
+        // احراز هویت: فقط صاحب آگهی می‌تواند آن را ویرایش کند
+        if (!product.getOwner().getUsername().equals(username)) {
+            throw new RuntimeException("Unauthorized");
+        }
+
+        // به‌روزرسانی فیلدها
         product.setTitle(request.getTitle());
-        product.setDescription(request.getDescription());
         product.setPrice(request.getPrice());
-        product.setCondition(ProductCondition.valueOf(request.getCondition()));
+        product.setDescription(request.getDescription());
+        product.setCondition(request.getCondition());
 
+        // پیدا کردن و ست کردن موجودیت‌های جدید
         Category category = categoryRepository.findById(request.getCategoryId())
-                .orElseThrow(() -> new RuntimeException("دسته‌بندی پیدا نشد."));
-        City city = cityRepository.findById(request.getCityId())
-                .orElseThrow(() -> new RuntimeException("شهر پیدا نشد."));
-
+                .orElseThrow(() -> new RuntimeException("Category not found"));
         product.setCategory(category);
+
+        City city = cityRepository.findById(request.getCityId())
+                .orElseThrow(() -> new RuntimeException("City not found"));
         product.setCity(city);
 
-        Product savedProduct = productRepository.save(product);
-        return mapToResponse(savedProduct);
+        // تغییر وضعیت به PENDING
+        product.setStatus(ProductStatus.PENDING);
+
+        productRepository.save(product);
+
+        return mapToResponse(product);
     }
+
 
 }

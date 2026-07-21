@@ -1,0 +1,19 @@
+@token = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJIYW5haGVyZSIsImlhdCI6MTc4NDYyOTIwMCwiZXhwIjoxNzg0NzE1NjAwfQ.VZb4BBgfqnVLAr5GBKVRwW2Uz3A106gzHNaKHU4cDOo
+
+GET http://localhost:8080/api/products/my-ads
+Authorization: Bearer {{token}}
+
+###
+
+POST http://localhost:8080/api/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "iPhone 13",
+  "description": "Very clean",
+  "price": 350.5,
+  "condition": "POOR",
+  "categoryId": 1,
+  "cityId": 1
+}

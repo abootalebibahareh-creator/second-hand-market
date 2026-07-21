@@ -63,12 +63,16 @@ public class ProductController {
         return ResponseEntity.ok(productService.getProductForEdit(id, userDetails.getUsername()));
     }
 
+    // در ProductController.java
     @PutMapping("/{id}")
     public ResponseEntity<ProductResponse> updateProduct(
-            @PathVariable Long id,
-            @AuthenticationPrincipal CustomUserDetails userDetails,
-            @RequestBody UpdateProductRequest request) {
-        return ResponseEntity.ok(productService.updateProduct(id, userDetails.getUsername(), request));
+            @PathVariable("id") Long id,
+            @RequestBody UpdateProductRequest request,
+            java.security.Principal principal) {
+
+        String username = principal.getName();
+        ProductResponse response = productService.updateProduct(id, username, request);
+        return ResponseEntity.ok(response);
     }
 
 }
