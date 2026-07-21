@@ -183,6 +183,24 @@ public class ProductService {
             return false;
         }
     }
+    public boolean soldProduct(Long productId) {
+        try {
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("http://localhost:8080/api/products/" + productId + "/sold"))
+                    .header("Authorization", "Bearer " + SessionManager.getToken())
+                    .header("Content-Type", "application/json")
+                    .PUT(HttpRequest.BodyPublishers.noBody()) // ارسال درخواست بدون بادی به متد PUT
+                    .build();
+
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+            // بازگرداندن وضعیت موفقیت (کد وضعیت ۲۰۰)
+            return response.statusCode() == 200;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 
     public ProductResponse updateProduct(Long productId, UpdateProductRequest request) {
         ProductResponse productResponse = new ProductResponse();
