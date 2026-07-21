@@ -23,6 +23,7 @@ public interface ProductService {
     List<ProductResponse> getMyAds(String username);
 
     void deleteProduct(Long productId, String username);
+    void soldProduct(Long productId, String username);
     ProductResponse updateProduct(Long productId, String username, UpdateProductRequest request);
     ProductResponse getProductForEdit(Long productId, String username);
 
