@@ -78,6 +78,7 @@
 
                 <!-- دکمه‌های اکشن و تعاملی پایین صفحه -->
                 <HBox alignment="CENTER_RIGHT" spacing="15" style="-fx-margin-top: 10px;">
+               <Label fx:id="labelErrorFavorite" prefHeight="48.0" prefWidth="115.0" text="Label" textFill="#f70202" />
    
                    <!-- دکمه علاقه‌مندی به صورت شیک زیر عکس -->
                     <ToggleButton fx:id="favoriteButton" onAction="#handleToggleFavorite" styleClass="favorite-heart-button" text="♡" />
