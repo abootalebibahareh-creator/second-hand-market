@@ -2,6 +2,7 @@ package com.secondhand.frontend.controller;
 
 import com.secondhand.frontend.dto.UserResponse;
 import com.secondhand.frontend.service.UserProfileService;
+import com.secondhand.frontend.session.SessionManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -88,6 +89,8 @@ public class UserInfoController {
 
 
     public void handleLogOut(ActionEvent event){
+
+        SessionManager.clearSession();
 
         Parent root = null;
         try {

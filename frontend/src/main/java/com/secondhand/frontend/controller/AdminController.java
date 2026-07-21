@@ -1,5 +1,6 @@
 package com.secondhand.frontend.controller;
 
+import com.secondhand.frontend.session.SessionManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -35,6 +36,8 @@ public class AdminController {
     }
 
     public void handleLogOut(ActionEvent event) throws IOException{
+
+        SessionManager.clearSession();
 
         Parent root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/login.fxml"));
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
