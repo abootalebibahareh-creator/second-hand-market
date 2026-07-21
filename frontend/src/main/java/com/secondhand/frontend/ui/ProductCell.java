@@ -63,7 +63,7 @@ public class ProductCell extends ListCell<ProductResponse> {
         }
     }
 
-    private String getConditionLabel(ProductCondition condition) {
+    public static String getConditionLabel(ProductCondition condition) {
         if (condition == null) return "نامشخص";
         return switch (condition) {
             case NEW -> "نو";
