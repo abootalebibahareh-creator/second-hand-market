@@ -43,5 +43,12 @@ public class ProductController {
     public ResponseEntity<List<ProductResponse>> getProductsByStatus(@RequestParam ProductStatus status) {
         return ResponseEntity.ok(productService.getProductsByStatus(status));
     }
+
+    @GetMapping("/my-ads")
+    public ResponseEntity<List<ProductResponse>> getMyAds(
+            @AuthenticationPrincipal CustomUserDetails userDetails) {
+        List<ProductResponse> myAds = productService.getMyAds(userDetails.getUsername());
+        return ResponseEntity.ok(myAds);
+    }
 }
 
