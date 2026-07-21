@@ -3,6 +3,9 @@ package com.secondhand.backend.service;
 
 import com.secondhand.backend.dto.CreateProductRequest;
 import com.secondhand.backend.dto.response.ProductResponse;
+import com.secondhand.backend.enums.ProductStatus;
+
+import java.util.List;
 
 public interface ProductService {
     /**
@@ -13,4 +16,7 @@ public interface ProductService {
      * @return اطلاعات محصول ثبت شده به همراه شناسه‌های مربوطه
      */
     ProductResponse createProduct(String username, CreateProductRequest request);
+
+    List<ProductResponse> getProductsByStatus(ProductStatus status);
+
 }

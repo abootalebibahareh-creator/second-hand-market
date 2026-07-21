@@ -2,6 +2,7 @@ package com.secondhand.backend.controller;
 
 import com.secondhand.backend.dto.CreateProductRequest;
 import com.secondhand.backend.dto.response.ProductResponse;
+import com.secondhand.backend.enums.ProductStatus;
 import com.secondhand.backend.security.CustomUserDetails;
 import com.secondhand.backend.service.ProductService;
 import jakarta.validation.Valid;
@@ -10,6 +11,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/products")
@@ -33,6 +36,12 @@ public class ProductController {
 
         // Return 201 Created with the created product details
         return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    // گرفتن محصولات بر اساس وضعیت ارسال شده در Query string
+    @GetMapping
+    public ResponseEntity<List<ProductResponse>> getProductsByStatus(@RequestParam ProductStatus status) {
+        return ResponseEntity.ok(productService.getProductsByStatus(status));
     }
 }
 
