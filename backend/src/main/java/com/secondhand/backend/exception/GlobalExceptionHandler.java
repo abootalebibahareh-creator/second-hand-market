@@ -175,6 +175,18 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
 
+    @ExceptionHandler(UnauthorizedChatAccessException.class)
+    public ResponseEntity<ErrorResponse> handleUnauthorizedChatAccessException(UnauthorizedChatAccessException ex){
+        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.NOT_FOUND.value());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    @ExceptionHandler(ConversationNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleConversationNotFoundException(ConversationNotFoundException ex){
+        ErrorResponse error = new ErrorResponse(ex.getMessage() ,HttpStatus.NOT_FOUND.value());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
 
 
 
