@@ -103,6 +103,17 @@ public class UserInfoController {
         stage.show();
 
     }
+    public void handelMyAds(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/my-ads.fxml"));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root, 1366, 700));
+            stage.show();
+        } catch (IOException e) {
+            System.err.println("خطا در بارگذاری صفحه: ");
+            e.printStackTrace();
+        }
+    }
 
     public void handleBack(ActionEvent event){
 
@@ -116,6 +127,5 @@ public class UserInfoController {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setScene(new Scene(root));
         stage.show();
-
     }
 }

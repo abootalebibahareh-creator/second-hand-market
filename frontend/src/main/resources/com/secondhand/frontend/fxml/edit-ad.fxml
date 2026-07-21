@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+    <BorderPane nodeOrientation="RIGHT_TO_LEFT" prefHeight="700.0" prefWidth="1366.0" style="-fx-background-color: #f5f6fa;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.secondhand.frontend.controller.EditAdController">
+
+    <!-- هدر -->
+    <top>
+        <HBox alignment="CENTER" spacing="20.0" style="-fx-background-color: #2c3e50; -fx-padding: 15px;">
+            <children>
+                <Label style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" text="ثبت آگهی جدید" />
+
+                <Button mnemonicParsing="false" onAction="#handleBackToMyAds" style="-fx-background-color: #34495e; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 5px; -fx-padding: 8px 16px;" text="بازگشت به خانه" />
+            </children>
+        </HBox>
+    </top>
+
+    <!-- محتوای اصلی با اسکرول -->
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: transparent; -fx-background-color: transparent;" vbarPolicy="AS_NEEDED">
+            <content>
+                <VBox alignment="TOP_CENTER" fillWidth="true" spacing="20.0" style="-fx-padding: 30px 0 30px 0;">
+
+                    <children>
+                        <!-- کارت فرم -->
+                        <VBox alignment="TOP_CENTER" maxWidth="820.0" prefWidth="820.0" spacing="18.0" style="-fx-background-color: white; -fx-background-radius: 15px; -fx-padding: 28px 30px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.10), 12, 0, 0, 4);">
+                            <children>
+                                <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="اطلاعات کالا را با دقت وارد کنید" />
+
+                                <GridPane hgap="30.0" vgap="14.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints hgrow="ALWAYS" prefWidth="370.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" prefWidth="370.0" />
+                                    </columnConstraints>
+
+                                    <rowConstraints>
+                                        <RowConstraints vgrow="NEVER" />
+                                        <RowConstraints vgrow="NEVER" />
+                                        <RowConstraints vgrow="NEVER" />
+                                    </rowConstraints>
+
+                                    <children>
+                                        <!-- ستون راست -->
+                                        <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                            <children>
+                                                <Label style="-fx-font-size: 14px; -fx-text-fill: #57606f; -fx-font-weight: bold;" text="عنوان آگهی" />
+                                                <TextField fx:id="titleField" prefHeight="40.0" promptText="مثال: آیفون ۱۳ پرو مکس ۲۵۶ گیگ" style="-fx-background-radius: 6px; -fx-border-color: #dee2e6; -fx-border-radius: 6px; -fx-font-size: 13px;" />
+                                            </children>
+                                        </VBox>
+
+                                        <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                            <children>
+                                                <Label style="-fx-font-size: 14px; -fx-text-fill: #57606f; -fx-font-weight: bold;" text="قیمت (تومان)" />
+                                                <TextField fx:id="priceField" prefHeight="40.0" promptText="مثال: ۴۵,۰۰۰,۰۰۰" style="-fx-background-radius: 6px; -fx-border-color: #dee2e6; -fx-border-radius: 6px; -fx-font-size: 13px;" />
+                                            </children>
+                                        </VBox>
+
+                                        <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                            <children>
+                                                <Label style="-fx-font-size: 14px; -fx-text-fill: #57606f; -fx-font-weight: bold;" text="وضعیت ظاهری کالا" />
+                                                <ComboBox fx:id="conditionComboBox" maxWidth="1.7976931348623157E308" prefHeight="40.0" promptText="انتخاب کنید..." style="-fx-background-radius: 6px; -fx-border-color: #dee2e6; -fx-border-radius: 6px;" />
+                                            </children>
+                                        </VBox>
+
+                                        <!-- ستون چپ -->
+                                        <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                            <children>
+                                                <Label style="-fx-font-size: 14px; -fx-text-fill: #57606f; -fx-font-weight: bold;" text="دسته‌بندی" />
+                                                <ComboBox fx:id="categoryComboBox" maxWidth="1.7976931348623157E308" prefHeight="40.0" promptText="انتخاب کنید..." style="-fx-background-radius: 6px; -fx-border-color: #dee2e6; -fx-border-radius: 6px;" />
+                                            </children>
+                                        </VBox>
+
+                                        <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                            <children>
+                                                <Label style="-fx-font-size: 14px; -fx-text-fill: #57606f; -fx-font-weight: bold;" text="شهر" />
+                                                <ComboBox fx:id="cityComboBox" maxWidth="1.7976931348623157E308" prefHeight="40.0" promptText="انتخاب شهر..." style="-fx-background-radius: 6px; -fx-border-color: #dee2e6; -fx-border-radius: 6px;" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </GridPane>
+
+                                <!-- توضیحات -->
+                                <VBox alignment="CENTER_LEFT" nodeOrientation="RIGHT_TO_LEFT" spacing="6.0">
+                                    <children>
+                                        <Label style="-fx-font-size: 14px; -fx-text-fill: #57606f; -fx-font-weight: bold;" text="توضیحات آگهی" />
+                                        <TextArea fx:id="descriptionField" prefHeight="130.0" promptText="مشخصات، جزئیات و دلیل فروش کالا را اینجا بنویسید..." style="-fx-background-radius: 6px; -fx-border-color: #dee2e6; -fx-border-radius: 6px; -fx-font-size: 13px;" wrapText="true" />
+                                    </children>
+                                </VBox>
+
+                                <!-- دکمه -->
+                                <HBox alignment="CENTER">
+                                    <children>
+                                        <Button mnemonicParsing="false" onAction="#handleUpdate" style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 12px 40px; -fx-cursor: hand; -fx-background-radius: 6px; -fx-effect: dropshadow(three-pass-box, rgba(46,204,113,0.30), 5, 0, 0, 3);" text="ذخیره تغییرات" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

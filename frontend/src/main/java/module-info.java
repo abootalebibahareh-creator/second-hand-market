@@ -19,4 +19,6 @@ module com.secondhand.frontend {
     opens com.secondhand.frontend.dto.response to com.google.gson;
 
     opens com.secondhand.frontend.userRole to com.google.gson;
+    exports com.secondhand.frontend.controller.list;
+    opens com.secondhand.frontend.controller.list to javafx.fxml;
 }
