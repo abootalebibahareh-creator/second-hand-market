@@ -67,7 +67,7 @@
                   <Button fx:id="editProfileButton" layoutX="51.0" layoutY="302.0" mnemonicParsing="false" onAction="#handleEditProfile" prefHeight="58.0" prefWidth="142.0" text="Edit profile" />
                   <Button fx:id="editPasswordButton" layoutX="319.0" layoutY="302.0" mnemonicParsing="false" onAction="#handleEditPassword" prefHeight="58.0" prefWidth="142.0" text="Edit Password" />
                   <Label fx:id="errorField" layoutX="188.0" layoutY="272.0" prefHeight="42.0" prefWidth="123.0" text="Error field" textFill="#f20404" />
-                  <Button fx:id="editMyAdsButton" layoutX="319.0" layoutY="387.0" mnemonicParsing="false" prefHeight="58.0" prefWidth="142.0" text="My ads" />
+                  <Button fx:id="editMyAdsButton" layoutX="319.0" layoutY="387.0" mnemonicParsing="false" onAction="#handelMyAds" prefHeight="58.0" prefWidth="142.0" text="My ads" />
                   <Button fx:id="editFavoriteButton" layoutX="51.0" layoutY="387.0" mnemonicParsing="false" onAction="#handleFavorites" prefHeight="58.0" prefWidth="142.0" text="Favorites" />
                   <Button fx:id="editLogOutButton" layoutX="179.0" layoutY="469.0" mnemonicParsing="false" onAction="#handleLogOut" prefHeight="58.0" prefWidth="142.0" styleClass="logOut-button" text="Log Out" />
                </children>

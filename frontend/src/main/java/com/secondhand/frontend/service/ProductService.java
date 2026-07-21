@@ -9,17 +9,12 @@ import com.secondhand.frontend.dto.response.ProductResponse;
 import com.secondhand.frontend.enums.ProductStatus;
 import com.secondhand.frontend.session.SessionManager;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.lang.reflect.Type;
-import java.net.HttpURLConnection;
 import java.net.URI;
-import java.net.URL;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.Collections;
 import java.util.List;
 
 public class ProductService {
@@ -36,7 +31,7 @@ public class ProductService {
             String json = gson.toJson(createProductRequest);
 
             HttpRequest httpRequest = HttpRequest.newBuilder()
-                    .uri(URI.create("http://localhost:8080/api/products"))
+                    .uri(URI.create(BASE_URL + "/api/products"))
                     .header("Authorization", "Bearer " + SessionManager.getToken())
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(json))
@@ -64,11 +59,36 @@ public class ProductService {
         return productResponse;
     }
 
+    // متد جدید جهت دریافت لیست آگهی‌های اختصاصی کاربر لاگین شده
+    public List<ProductResponse> getMyAds() {
+        try {
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(BASE_URL + "/api/products/my-ads"))
+                    .header("Authorization", "Bearer " + SessionManager.getToken())
+                    .header("Content-Type", "application/json")
+                    .GET()
+                    .build();
+
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() == 200) {
+                Type listType = new TypeToken<List<ProductResponse>>() {}.getType();
+                return gson.fromJson(response.body(), listType);
+            } else {
+                System.out.println("Failed to fetch my ads: " + response.statusCode() + " - " + response.body());
+            }
+
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        return List.of();
+    }
 
     public List<CityOptionResponse> getCities() {
         try {
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create("http://localhost:8080/api/options/cities"))
+                    .uri(URI.create(BASE_URL + "/api/options/cities"))
                     .header("Authorization", "Bearer " + SessionManager.getToken())
                     .header("Content-Type", "application/json")
                     .GET()
@@ -95,7 +115,7 @@ public class ProductService {
     public List<CategoryOptionResponse> getCategories() {
         try {
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create("http://localhost:8080/api/options/categories"))
+                    .uri(URI.create(BASE_URL + "/api/options/categories"))
                     .header("Authorization", "Bearer " + SessionManager.getToken())
                     .header("Content-Type", "application/json")
                     .GET()
@@ -117,34 +137,6 @@ public class ProductService {
         }
 
         return List.of();
-    }
-
-
-    public List<String> getProductConditions() {
-        try {
-            URL url = new URL(BASE_URL + "/conditions");
-            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-            connection.setRequestMethod("GET");
-            connection.setRequestProperty("Authorization", "Bearer " + SessionManager.getToken());
-            connection.setRequestProperty("Accept", "application/json");
-
-            if (connection.getResponseCode() == 200) {
-                BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
-                StringBuilder response = new StringBuilder();
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    response.append(line);
-                }
-                reader.close();
-
-                Gson gson = new Gson();
-                Type listType = new TypeToken<List<String>>() {}.getType();
-                return gson.fromJson(response.toString(), listType);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return Collections.emptyList();
     }
 
     public List<ProductResponse> getProductsByStatus(ProductStatus status) {
@@ -172,7 +164,23 @@ public class ProductService {
         return List.of();
     }
 
+    public boolean deleteProduct(Long productId) {
+        try {
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("http://localhost:8080/api/products/" + productId + "/delete"))
+                    .header("Authorization", "Bearer " + SessionManager.getToken())
+                    .header("Content-Type", "application/json")
+                    .PUT(HttpRequest.BodyPublishers.noBody()) // ارسال درخواست بدون بادی به متد PUT
+                    .build();
 
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
+            // بازگرداندن وضعیت موفقیت (کد وضعیت ۲۰۰)
+            return response.statusCode() == 200;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 
 }
