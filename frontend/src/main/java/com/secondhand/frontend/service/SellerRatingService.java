@@ -1,10 +1,9 @@
 package com.secondhand.frontend.service;
 
 import com.google.gson.Gson;
-import com.secondhand.frontend.dto.SellerRatingRequest;
-import com.secondhand.frontend.dto.SellerRatingResponse;
-import com.secondhand.frontend.dto.SellerRatingSummaryResponse;
-import com.secondhand.frontend.dto.UserResponse;
+import com.secondhand.frontend.dto.request.SellerRatingRequest;
+import com.secondhand.frontend.dto.response.SellerRatingResponse;
+import com.secondhand.frontend.dto.response.SellerRatingSummaryResponse;
 import com.secondhand.frontend.session.SessionManager;
 
 import java.io.IOException;

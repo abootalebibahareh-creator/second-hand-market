@@ -1,8 +1,8 @@
 package com.secondhand.frontend.service;
 
-import com.secondhand.frontend.dto.LoginRequest;
-import com.secondhand.frontend.dto.LoginResponse;
-import com.secondhand.frontend.dto.RegisterRequest;
+import com.secondhand.frontend.dto.request.LoginRequest;
+import com.secondhand.frontend.dto.response.LoginResponse;
+import com.secondhand.frontend.dto.request.RegisterRequest;
 
 import java.io.IOException;
 import java.net.URI;
@@ -10,7 +10,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import com.google.gson.Gson;
-import com.secondhand.frontend.dto.RegisterResponse;
+import com.secondhand.frontend.dto.response.RegisterResponse;
 
 public class AuthenticationService {
 

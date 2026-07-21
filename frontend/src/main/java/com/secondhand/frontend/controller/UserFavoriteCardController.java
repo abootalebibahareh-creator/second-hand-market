@@ -1,6 +1,6 @@
 package com.secondhand.frontend.controller;
 
-import com.secondhand.frontend.dto.AddOrRemoveFavoriteResponse;
+import com.secondhand.frontend.dto.response.AddOrRemoveFavoriteResponse;
 import com.secondhand.frontend.dto.response.ProductResponse;
 import com.secondhand.frontend.service.FavoriteService;
 import javafx.event.ActionEvent;

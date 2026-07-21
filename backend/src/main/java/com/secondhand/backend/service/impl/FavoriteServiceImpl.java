@@ -1,6 +1,6 @@
 package com.secondhand.backend.service.impl;
 
-import com.secondhand.backend.dto.AddOrRemoveFavoriteResponse;
+import com.secondhand.backend.dto.response.AddOrRemoveFavoriteResponse;
 import com.secondhand.backend.dto.response.ProductResponse;
 import com.secondhand.backend.entity.Favorite;
 import com.secondhand.backend.entity.Product;

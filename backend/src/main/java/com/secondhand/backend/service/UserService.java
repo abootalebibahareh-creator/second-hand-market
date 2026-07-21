@@ -1,6 +1,10 @@
 package com.secondhand.backend.service;
 
-import com.secondhand.backend.dto.*;
+import com.secondhand.backend.dto.request.ChangePasswordRequest;
+import com.secondhand.backend.dto.request.UpdateProfileRequest;
+import com.secondhand.backend.dto.response.AdminUserResponse;
+import com.secondhand.backend.dto.response.BlockOrUnBlockResponse;
+import com.secondhand.backend.dto.response.UserResponse;
 import com.secondhand.backend.entity.Role;
 import com.secondhand.backend.entity.User;
 

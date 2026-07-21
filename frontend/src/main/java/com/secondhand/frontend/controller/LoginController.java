@@ -1,7 +1,7 @@
 package com.secondhand.frontend.controller;
 
-import com.secondhand.frontend.dto.LoginRequest;
-import com.secondhand.frontend.dto.LoginResponse;
+import com.secondhand.frontend.dto.request.LoginRequest;
+import com.secondhand.frontend.dto.response.LoginResponse;
 import com.secondhand.frontend.service.AuthenticationService;
 import com.secondhand.frontend.session.SessionManager;
 import javafx.event.ActionEvent;

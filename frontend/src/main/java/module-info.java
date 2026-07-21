@@ -14,7 +14,6 @@ module com.secondhand.frontend {
     opens com.secondhand.frontend.enums to com.google.gson;
 
 
-    opens com.secondhand.frontend.dto to com.google.gson;
     opens com.secondhand.frontend.dto.request to com.google.gson;
     opens com.secondhand.frontend.dto.response to com.google.gson;
 

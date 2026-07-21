@@ -2,7 +2,8 @@ package com.secondhand.frontend.service;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import com.secondhand.frontend.dto.*;
+import com.secondhand.frontend.dto.request.RejectProductRequest;
+import com.secondhand.frontend.dto.response.*;
 import com.secondhand.frontend.session.SessionManager;
 
 import java.io.IOException;

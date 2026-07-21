@@ -1,8 +1,8 @@
 package com.secondhand.backend.service.impl;
 
-import com.secondhand.backend.dto.SellerRatingRequest;
-import com.secondhand.backend.dto.SellerRatingResponse;
-import com.secondhand.backend.dto.SellerRatingSummaryResponse;
+import com.secondhand.backend.dto.request.SellerRatingRequest;
+import com.secondhand.backend.dto.response.SellerRatingResponse;
+import com.secondhand.backend.dto.response.SellerRatingSummaryResponse;
 import com.secondhand.backend.entity.Product;
 import com.secondhand.backend.entity.SellerRating;
 import com.secondhand.backend.entity.User;
@@ -16,7 +16,6 @@ import com.secondhand.backend.repository.UserRepository;
 import com.secondhand.backend.service.SellerRatingService;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Optional;
 
 @Service

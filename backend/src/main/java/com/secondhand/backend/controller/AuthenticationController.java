@@ -1,15 +1,12 @@
 package com.secondhand.backend.controller;
 
 
-import com.secondhand.backend.BackendApplication;
-import com.secondhand.backend.dto.LoginRequest;
-import com.secondhand.backend.dto.LoginResponse;
-import com.secondhand.backend.dto.RegisterRequest;
-import com.secondhand.backend.dto.RegisterResponse;
+import com.secondhand.backend.dto.request.LoginRequest;
+import com.secondhand.backend.dto.response.LoginResponse;
+import com.secondhand.backend.dto.request.RegisterRequest;
+import com.secondhand.backend.dto.response.RegisterResponse;
 import com.secondhand.backend.service.AuthenticationService;
 import jakarta.validation.Valid;
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;

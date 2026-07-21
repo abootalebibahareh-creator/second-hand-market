@@ -1,8 +1,8 @@
 package com.secondhand.backend.controller;
 
-import com.secondhand.backend.dto.SellerRatingRequest;
-import com.secondhand.backend.dto.SellerRatingResponse;
-import com.secondhand.backend.dto.SellerRatingSummaryResponse;
+import com.secondhand.backend.dto.request.SellerRatingRequest;
+import com.secondhand.backend.dto.response.SellerRatingResponse;
+import com.secondhand.backend.dto.response.SellerRatingSummaryResponse;
 import com.secondhand.backend.security.CustomUserDetails;
 import com.secondhand.backend.service.SellerRatingService;
 import jakarta.validation.Valid;

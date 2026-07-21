@@ -1,9 +1,9 @@
 package com.secondhand.frontend.service;
 
 import com.google.gson.Gson;
-import com.secondhand.frontend.dto.ChangePasswordRequest;
-import com.secondhand.frontend.dto.EditProfileRequest;
-import com.secondhand.frontend.dto.UserResponse;
+import com.secondhand.frontend.dto.request.ChangePasswordRequest;
+import com.secondhand.frontend.dto.request.EditProfileRequest;
+import com.secondhand.frontend.dto.response.UserResponse;
 import com.secondhand.frontend.session.SessionManager;
 
 import java.io.IOException;
