@@ -1,28 +1,19 @@
 package com.secondhand.backend.controller;
 
-import com.secondhand.backend.dto.AddOrRemoveFavoriteResponse;
-import com.secondhand.backend.dto.ChangePasswordRequest;
-import com.secondhand.backend.dto.UpdateProfileRequest;
-import com.secondhand.backend.dto.UserResponse;
+import com.secondhand.backend.dto.response.AddOrRemoveFavoriteResponse;
+import com.secondhand.backend.dto.request.ChangePasswordRequest;
+import com.secondhand.backend.dto.request.UpdateProfileRequest;
+import com.secondhand.backend.dto.response.UserResponse;
 import com.secondhand.backend.dto.response.ProductResponse;
-import com.secondhand.backend.entity.Favorite;
 import com.secondhand.backend.entity.User;
-import com.secondhand.backend.exception.EmailAlreadyExistsException;
-import com.secondhand.backend.exception.PhoneNumberAlreadyExistsException;
 import com.secondhand.backend.security.CustomUserDetails;
 import com.secondhand.backend.service.FavoriteService;
 import com.secondhand.backend.service.UserService;
 import jakarta.validation.Valid;
-import org.jspecify.annotations.Nullable;
-import org.springframework.boot.webmvc.autoconfigure.WebMvcProperties;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
-import java.awt.desktop.OpenFilesEvent;
 import java.util.List;
 import java.util.Optional;
 

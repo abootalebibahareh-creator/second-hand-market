@@ -1,8 +1,8 @@
 package com.secondhand.backend.service;
 
-import com.secondhand.backend.dto.PendingProductResponse;
-import com.secondhand.backend.dto.ProductDetailsForAdminResponse;
-import com.secondhand.backend.dto.RejectProductRequest;
+import com.secondhand.backend.dto.response.PendingProductResponse;
+import com.secondhand.backend.dto.response.ProductDetailsForAdminResponse;
+import com.secondhand.backend.dto.request.RejectProductRequest;
 import com.secondhand.backend.dto.response.ActiveOrRejectedProductResponse;
 
 import java.util.List;

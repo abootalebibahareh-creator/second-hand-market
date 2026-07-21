@@ -1,8 +1,8 @@
 package com.secondhand.backend.service.impl;
 
-import com.secondhand.backend.dto.ConversationResponse;
-import com.secondhand.backend.dto.MessageResponse;
-import com.secondhand.backend.dto.SendMessageRequest;
+import com.secondhand.backend.dto.response.ConversationResponse;
+import com.secondhand.backend.dto.response.MessageResponse;
+import com.secondhand.backend.dto.request.SendMessageRequest;
 import com.secondhand.backend.entity.Conversation;
 import com.secondhand.backend.entity.Message;
 import com.secondhand.backend.entity.Product;

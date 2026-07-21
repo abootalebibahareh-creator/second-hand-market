@@ -1,12 +1,11 @@
 package com.secondhand.backend.service.impl;
 
-import com.secondhand.backend.dto.CreateProductRequest;
+import com.secondhand.backend.dto.request.CreateProductRequest;
 import com.secondhand.backend.dto.request.UpdateProductRequest;
 import com.secondhand.backend.dto.response.ProductResponse;
 import com.secondhand.backend.entity.Category;
 import com.secondhand.backend.entity.City;
 import com.secondhand.backend.entity.Product;
-import com.secondhand.backend.enums.ProductCondition;
 import com.secondhand.backend.enums.ProductStatus;
 import com.secondhand.backend.entity.User;
 import com.secondhand.backend.exception.CategoryNotFoundException;
@@ -23,7 +22,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @AllArgsConstructor

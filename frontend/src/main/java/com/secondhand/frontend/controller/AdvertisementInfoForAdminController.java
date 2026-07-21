@@ -1,7 +1,7 @@
 package com.secondhand.frontend.controller;
 
-import com.secondhand.frontend.dto.ActiveOrRejectedProductResponse;
-import com.secondhand.frontend.dto.ProductDetailsForAdminResponse;
+import com.secondhand.frontend.dto.response.ActiveOrRejectedProductResponse;
+import com.secondhand.frontend.dto.response.ProductDetailsForAdminResponse;
 import com.secondhand.frontend.service.AdminService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

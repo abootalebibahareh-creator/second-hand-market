@@ -1,9 +1,8 @@
 package com.secondhand.frontend.controller;
 
-import com.secondhand.frontend.dto.AddOrRemoveFavoriteResponse;
-import com.secondhand.frontend.dto.AdminUserResponse;
-import com.secondhand.frontend.dto.PendingProductResponse;
-import com.secondhand.frontend.dto.SellerRatingSummaryResponse;
+import com.secondhand.frontend.dto.response.AddOrRemoveFavoriteResponse;
+import com.secondhand.frontend.dto.response.PendingProductResponse;
+import com.secondhand.frontend.dto.response.SellerRatingSummaryResponse;
 import com.secondhand.frontend.dto.response.ProductResponse;
 import com.secondhand.frontend.service.AdminService;
 import com.secondhand.frontend.service.FavoriteService;
@@ -15,7 +14,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.ToggleButton;

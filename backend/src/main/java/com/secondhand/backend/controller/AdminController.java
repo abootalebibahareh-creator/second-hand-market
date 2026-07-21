@@ -1,7 +1,7 @@
 package com.secondhand.backend.controller;
 
-import com.secondhand.backend.dto.*;
-import com.secondhand.backend.dto.response.ActiveOrRejectedProductResponse;
+import com.secondhand.backend.dto.request.RejectProductRequest;
+import com.secondhand.backend.dto.response.*;
 import com.secondhand.backend.service.ProductForAdminService;
 import com.secondhand.backend.service.UserService;
 import org.springframework.http.ResponseEntity;
