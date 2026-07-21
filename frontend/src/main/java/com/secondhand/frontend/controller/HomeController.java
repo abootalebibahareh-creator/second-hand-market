@@ -29,6 +29,19 @@ public class HomeController {
         // اتصال کلاس سلول سفارشی به ListView
         productsListView.setCellFactory(listView -> new ProductCell());
 
+        // ۲. گوش‌به‌زنگ شدن برای کلیک روی آیتم‌های لیست
+        productsListView.setOnMouseClicked(event -> {
+            // چک می‌کنیم که اولاً روی یک آیتم معتبر کلیک شده باشد (نه فضای خالی لیست)
+            ProductResponse selectedProduct = productsListView.getSelectionModel().getSelectedItem();
+
+            if (selectedProduct != null) {
+                // برای تجربه کاربری بهتر، می‌توانیم تعیین کنیم با "دابل کلیک" وارد صفحه آگهی شود
+                if (event.getClickCount() == 2) {
+                    openProductDetails(selectedProduct);
+                }
+            }
+        });
+
         // دریافت آگهی‌ها از سرور و نمایش
         loadActiveProducts();
     }
@@ -60,4 +73,26 @@ public class HomeController {
             e.printStackTrace();
         }
     }
+
+    private void openProductDetails(ProductResponse product) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/secondhand/frontend/fxml/ad.fxml"));
+            Parent root = loader.load();
+
+            // دریافت کنترلر جدید با اسم اصلاح‌شده
+            AdvertisementCardController adController = loader.getController();
+            adController.setProduct(product);
+
+            // نمایش صفحه جدید با سایز هماهنگ شده (1366 در 700)
+            Stage stage = (Stage) productsListView.getScene().getWindow();
+            stage.setScene(new Scene(root, 1366, 700));
+            stage.show();
+
+        } catch (IOException e) {
+            System.err.println("خطا در باز کردن صفحه جزئیات آگهی!");
+            e.printStackTrace();
+        }
+    }
+
+
 }
