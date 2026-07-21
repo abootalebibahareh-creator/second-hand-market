@@ -91,10 +91,27 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(readOnly = true)
     public List<ProductResponse> getMyAds(String username) {
-        List<Product> products = productRepository.findByOwnerUsername(username);
+        List<Product> products = productRepository.findByOwnerUsernameAndStatus(username,ProductStatus.ACTIVE);
+
         return products.stream()
                 .map(this::mapToResponse)
                 .toList();
+    }
+
+    @Override
+    @Transactional
+    public void deleteProduct(Long productId, String username) {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new RuntimeException("آگهی مورد نظر یافت نشد."));
+
+        // بررسی امنیت: آیا این آگهی متعلق به خود کاربر هست؟
+        if (!product.getOwner().getUsername().equals(username)) {
+            throw new RuntimeException("شما اجازه حذف این آگهی را ندارید!");
+        }
+
+        // تغییر وضعیت به حذف‌شده (Soft Delete)
+        product.setStatus(ProductStatus.DELETED);
+        productRepository.save(product);
     }
 
     // مپر دقیق برای تبدیل Entity به Response

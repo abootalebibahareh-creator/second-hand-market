@@ -10,7 +10,7 @@ import java.util.List;
 public interface ProductRepository extends JpaRepository<Product, Long> {
     boolean existsByOwnerAndTitle(User owner, String title);
     List<Product> findByStatus(ProductStatus status);
-    List<Product> findByOwnerUsername(String username);
+    List<Product> findByOwnerUsernameAndStatus(String username, ProductStatus status);
 
 
 }

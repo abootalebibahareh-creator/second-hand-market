@@ -20,4 +20,7 @@ public interface ProductService {
     List<ProductResponse> getProductsByStatus(ProductStatus status);
 
     List<ProductResponse> getMyAds(String username);
+
+    void deleteProduct(Long productId, String username);
+
 }

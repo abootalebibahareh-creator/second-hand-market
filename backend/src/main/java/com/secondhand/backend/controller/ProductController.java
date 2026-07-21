@@ -50,5 +50,10 @@ public class ProductController {
         List<ProductResponse> myAds = productService.getMyAds(userDetails.getUsername());
         return ResponseEntity.ok(myAds);
     }
+    @PutMapping("/{id}/delete")
+    public ResponseEntity<Void> deleteProduct(@PathVariable Long id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        productService.deleteProduct(id, userDetails.getUsername());
+        return ResponseEntity.ok().build();
+    }
 }
 
