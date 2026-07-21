@@ -58,7 +58,7 @@ public class ProductController {
     }
     @PutMapping("/{id}/sold")
     public ResponseEntity<Void> soldProduct(@PathVariable Long id, @AuthenticationPrincipal CustomUserDetails userDetails) {
-        productService.deleteProduct(id, userDetails.getUsername());
+        productService.soldProduct(id, userDetails.getUsername());
         return ResponseEntity.ok().build();
     }
     @GetMapping("/{id}/edit")
