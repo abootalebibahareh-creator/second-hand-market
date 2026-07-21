@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane nodeOrientation="RIGHT_TO_LEFT"
+            prefHeight="700.0"
+            prefWidth="1366.0"
+            stylesheets="@../css/style.css"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.secondhand.frontend.controller.RatingDialogController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              prefHeight="70.0"
+              prefWidth="1366.0"
+              spacing="20.0"
+              style="-fx-background-color: #2c3e50;">
+
+            <children>
+
+                <Button mnemonicParsing="false"
+                        onAction="#handleCancel"
+                        prefHeight="40.0"
+                        prefWidth="130.0"
+                        style="-fx-background-color: #34495e; -fx-text-fill: white; -fx-font-size: 14px; -fx-cursor: hand;"
+                        text="بازگشت"/>
+
+                <Label text="امتیاز به فروشنده"
+                       textFill="WHITE">
+                    <font>
+                        <Font size="22.0"/>
+                    </font>
+                </Label>
+
+            </children>
+
+            <padding>
+                <Insets left="25.0"
+                        right="25.0"/>
+            </padding>
+
+        </HBox>
+    </top>
+
+    <center>
+
+        <HBox alignment="CENTER"
+              prefHeight="630.0"
+              prefWidth="1366.0"
+              spacing="50.0">
+
+            <children>
+
+                <AnchorPane prefHeight="500.0"
+                            prefWidth="500.0">
+
+                    <children>
+
+                        <ImageView fitHeight="450.0"
+                                   fitWidth="450.0"
+                                   layoutX="25.0"
+                                   layoutY="25.0"
+                                   pickOnBounds="true"
+                                   preserveRatio="true">
+
+                            <image>
+                                <Image url="@../images/file_000000005cbc71f4afb8a07f5cb528fa.png"/>
+                            </image>
+
+                        </ImageView>
+
+                    </children>
+
+                </AnchorPane>
+
+                <VBox alignment="TOP_RIGHT"
+                      prefHeight="500.0"
+                      prefWidth="600.0"
+                      spacing="20.0">
+
+                    <children>
+
+                        <Label text="امتیاز به فروشنده"
+                               textFill="#2c3e50">
+                            <font>
+                                <Font size="30.0"/>
+                            </font>
+                        </Label>
+
+                        <HBox alignment="CENTER_RIGHT"
+                              spacing="10.0">
+
+                            <children>
+
+                                <Label text="فروشنده:"
+                                       textFill="#57606f">
+                                    <font>
+                                        <Font size="16.0"/>
+                                    </font>
+                                </Label>
+
+                                <Label fx:id="sellerNameLabel"
+                                       textFill="#2f3542">
+                                    <font>
+                                        <Font size="17.0"/>
+                                    </font>
+                                </Label>
+
+                            </children>
+
+                        </HBox>
+
+                        <Label text="امتیاز خود را انتخاب کنید"
+                               textFill="#2c3e50">
+                            <font>
+                                <Font size="18.0"/>
+                            </font>
+                        </Label>
+
+                        <HBox alignment="CENTER_RIGHT"
+                              spacing="8.0">
+
+                            <children>
+
+                                <ToggleButton fx:id="rating5Button"
+                                              mnemonicParsing="false"
+                                              text="★"/>
+
+                                <ToggleButton fx:id="rating4Button"
+                                              mnemonicParsing="false"
+                                              text="★"/>
+
+                                <ToggleButton fx:id="rating3Button"
+                                              mnemonicParsing="false"
+                                              text="★"/>
+
+                                <ToggleButton fx:id="rating2Button"
+                                              mnemonicParsing="false"
+                                              text="★"/>
+
+                                <ToggleButton fx:id="rating1Button"
+                                              mnemonicParsing="false"
+                                              text="★"/>
+
+                            </children>
+
+                        </HBox>
+
+                        <Label text="نظر شما:"
+                               textFill="#2c3e50">
+                            <font>
+                                <Font size="18.0"/>
+                            </font>
+                        </Label>
+
+                        <TextArea fx:id="commentTextArea"
+                                  prefHeight="180.0"
+                                  prefWidth="600.0"
+                                  promptText="نظر خود را درباره فروشنده بنویسید (اختیاری)"
+                                  wrapText="true"/>
+
+                        <Label fx:id="messageLabel"
+                               prefHeight="30.0"
+                               textFill="#e74c3c"
+                               wrapText="true">
+                            <font>
+                                <Font size="14.0"/>
+                            </font>
+                        </Label>
+
+                        <HBox alignment="CENTER_RIGHT"
+                              spacing="15.0">
+
+                            <children>
+
+                                <Button mnemonicParsing="false"
+                                        onAction="#handleCancel"
+                                        prefHeight="40.0"
+                                        prefWidth="120.0"
+                                        style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand;"
+                                        text="انصراف"/>
+
+                                <Button mnemonicParsing="false"
+                                        onAction="#handleSubmitRating"
+                                        prefHeight="40.0"
+                                        prefWidth="130.0"
+                                        style="-fx-background-color: #f1c40f; -fx-text-fill: #2c3e50; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand;"
+                                        text="ثبت امتیاز"/>
+
+                            </children>
+
+                        </HBox>
+
+                    </children>
+
+                    <padding>
+                        <Insets bottom="20.0"
+                                left="20.0"
+                                right="20.0"
+                                top="20.0"/>
+                    </padding>
+
+                </VBox>
+
+            </children>
+
+            <padding>
+                <Insets bottom="30.0"
+                        left="50.0"
+                        right="50.0"
+                        top="30.0"/>
+            </padding>
+
+        </HBox>
+
+    </center>
+
+</BorderPane>

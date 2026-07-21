@@ -1,6 +1,7 @@
 package com.secondhand.backend.service.impl;
 
 import com.secondhand.backend.dto.AddOrRemoveFavoriteResponse;
+import com.secondhand.backend.dto.response.ProductResponse;
 import com.secondhand.backend.entity.Favorite;
 import com.secondhand.backend.entity.Product;
 import com.secondhand.backend.entity.User;
@@ -79,16 +80,48 @@ public class FavoriteServiceImpl implements FavoriteService {
     }
 
     @Override
-    public List<Favorite> getMyFavorites(String username) {
+    public List<ProductResponse> getMyFavorites(String username) {
 
         Optional<User> optionalUser = userRepository.findByUsername(username);
-        if(optionalUser.isEmpty()){
+
+        if (optionalUser.isEmpty()) {
             throw new UsernameNotFoundException("Username not found");
         }
 
         User user = optionalUser.get();
 
-        return favoriteRepository.findByUserId(user.getId());
+        List<Favorite> favorites =
+                favoriteRepository.findByUserId(user.getId());
+
+        List<ProductResponse> products = new java.util.ArrayList<>();
+
+        for (Favorite favorite : favorites) {
+
+            Product product = favorite.getProduct();
+
+            ProductResponse response = new ProductResponse();
+
+            response.setId(product.getId());
+            response.setTitle(product.getTitle());
+            response.setDescription(product.getDescription());
+            response.setPrice(product.getPrice());
+            response.setStatus(product.getStatus());
+            response.setCondition(product.getCondition());
+
+            response.setOwnerId(product.getOwner().getId());
+            response.setOwnerUsername(product.getOwner().getUsername());
+            response.setOwnerName(product.getOwner().getName());
+
+            response.setCategoryId(product.getCategory().getId());
+            response.setCategoryName(product.getCategory().getName());
+
+            response.setCityId(product.getCity().getId());
+            response.setCityName(product.getCity().getName());
+
+            products.add(response);
+        }
+
+        return products;
     }
 
 }
