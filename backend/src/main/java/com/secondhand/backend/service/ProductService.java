@@ -19,4 +19,5 @@ public interface ProductService {
 
     List<ProductResponse> getProductsByStatus(ProductStatus status);
 
+    List<ProductResponse> getMyAds(String username);
 }
