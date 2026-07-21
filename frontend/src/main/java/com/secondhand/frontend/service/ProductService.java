@@ -3,6 +3,7 @@ package com.secondhand.frontend.service;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.secondhand.frontend.dto.request.CreateProductRequest;
+import com.secondhand.frontend.dto.request.UpdateProductRequest;
 import com.secondhand.frontend.dto.response.CategoryOptionResponse;
 import com.secondhand.frontend.dto.response.CityOptionResponse;
 import com.secondhand.frontend.dto.response.ProductResponse;
@@ -182,5 +183,42 @@ public class ProductService {
             return false;
         }
     }
+
+    public ProductResponse updateProduct(Long productId, UpdateProductRequest request) {
+        ProductResponse productResponse = new ProductResponse();
+
+        try {
+            String json = gson.toJson(request);
+
+            HttpRequest httpRequest = HttpRequest.newBuilder()
+                    .uri(URI.create(BASE_URL + "/api/products/" + productId))
+                    .header("Authorization", "Bearer " + SessionManager.getToken()) // استفاده درست و استاتیک از SessionManager
+                    .header("Content-Type", "application/json")
+                    .PUT(HttpRequest.BodyPublishers.ofString(json))
+                    .build();
+
+            HttpResponse<String> response = httpClient.send(httpRequest, HttpResponse.BodyHandlers.ofString());
+
+            productResponse = gson.fromJson(response.body(), ProductResponse.class);
+
+            if (productResponse == null) {
+                productResponse = new ProductResponse();
+            }
+            productResponse.setHttpStatus(response.statusCode());
+
+            if (response.statusCode() == 200 && (productResponse.getMessage() == null || productResponse.getMessage().isBlank())) {
+                productResponse.setMessage("Product updated successfully");
+            }
+
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            productResponse.setHttpStatus(403); // یا هر کد خطای اتصالی که مد نظرت است
+            productResponse.setMessage("Connection Error");
+        }
+
+        return productResponse;
+    }
+
+
 
 }

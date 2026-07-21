@@ -2,6 +2,7 @@ package com.secondhand.frontend.controller.list;
 
 
 import com.secondhand.frontend.controller.AdvertisementCardController;
+import com.secondhand.frontend.controller.EditAdController;
 import com.secondhand.frontend.dto.response.ProductResponse;
 import com.secondhand.frontend.enums.ProductStatus;
 import com.secondhand.frontend.ui.MyAdsProductCell;
@@ -76,11 +77,30 @@ public class MyAdsController extends ShowListController {
         navigate(event, "/com/secondhand/frontend/fxml/user-info.fxml");
     }
 
+
     private void handleEditAd(ProductResponse product) {
-        System.out.println("Edit clicked: " + product.getId());
+        try {
+            // ۱. آدرس‌دهی دقیق و کامل از ریشه‌ی resources به پوشه fxml
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/secondhand/frontend/fxml/edit-ad.fxml"));
+            Parent root = loader.load();
 
+            // ۲. گرفتن کنترلر جدید (EditAdController) و انتقال اطلاعات محصول به آن
+            EditAdController controller = loader.getController();
+            controller.setProduct(product);
 
+            // ۳. تغییر صحنه
+            Stage stage = (Stage) productsView.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            // چاپ دقیق استک‌تریس برای دیباگ راحت‌تر در کنسول
+            System.err.println("خطا در باز کردن صفحه ویرایش: " + e.getMessage());
+        }
     }
+
+
 
 
     private void handleDeleteAd(ProductResponse product) {
