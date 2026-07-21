@@ -136,6 +136,19 @@ user card
     -fx-border-radius: 10;
     -fx-padding: 15;
 }
+.favorite-heart-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 50px;
+    -fx-cursor: hand;
+    -fx-padding: 5px;
+    -fx-border-color: transparent;
+}
+
+.favorite-heart-button:selected {
+    -fx-text-fill: #e74c3c;
+}
+
 
 
 

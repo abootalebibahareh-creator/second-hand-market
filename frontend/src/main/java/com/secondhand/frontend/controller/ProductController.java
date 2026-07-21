@@ -158,4 +158,19 @@ public class ProductController {
         cityComboBox.getSelectionModel().clearSelection();
         categoryComboBox.getSelectionModel().clearSelection();
     }
+
+    @FXML
+    public void handleBackToHome(javafx.event.ActionEvent event) {
+        try {
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/com/secondhand/frontend/fxml/home.fxml"));
+            javafx.scene.Parent root = loader.load();
+            javafx.stage.Stage stage = (javafx.stage.Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new javafx.scene.Scene(root, 1366, 700));
+            stage.show();
+        } catch (java.io.IOException e) {
+            System.err.println("خطا در بازگشت به صفحه اصلی از ثبت آگهی!");
+            e.printStackTrace();
+        }
+    }
+
 }
