@@ -1,12 +1,16 @@
 package com.secondhand.backend.controller;
 
+import com.secondhand.backend.dto.AddOrRemoveFavoriteResponse;
 import com.secondhand.backend.dto.ChangePasswordRequest;
 import com.secondhand.backend.dto.UpdateProfileRequest;
 import com.secondhand.backend.dto.UserResponse;
+import com.secondhand.backend.dto.response.ProductResponse;
+import com.secondhand.backend.entity.Favorite;
 import com.secondhand.backend.entity.User;
 import com.secondhand.backend.exception.EmailAlreadyExistsException;
 import com.secondhand.backend.exception.PhoneNumberAlreadyExistsException;
 import com.secondhand.backend.security.CustomUserDetails;
+import com.secondhand.backend.service.FavoriteService;
 import com.secondhand.backend.service.UserService;
 import jakarta.validation.Valid;
 import org.jspecify.annotations.Nullable;
@@ -19,6 +23,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 import java.awt.desktop.OpenFilesEvent;
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -26,10 +31,12 @@ import java.util.Optional;
 @RequestMapping("/users") // برای اینکه که درخواست usercontroller  به این کلاس ارسال شود
 public class UserController {
     private final UserService userService;
+    private final FavoriteService favoriteService;
 
     //constructor
-    public UserController(UserService userService){
+    public UserController(UserService userService , FavoriteService favoriteService){
         this.userService = userService;
+        this.favoriteService = favoriteService;
     }
 
     //other method
@@ -88,6 +95,21 @@ public class UserController {
     public ResponseEntity<Void> editPassword(@Valid@RequestBody ChangePasswordRequest changePasswordRequest ,@AuthenticationPrincipal CustomUserDetails customUserDetails){
         userService.editPassword(customUserDetails.getUsername() , changePasswordRequest);
         return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/favorites/{productId}")
+    public ResponseEntity<AddOrRemoveFavoriteResponse> addOrRemoveFavoriteResponse (@PathVariable @Valid@RequestBody Long productId , @AuthenticationPrincipal CustomUserDetails customUserDetails){
+        AddOrRemoveFavoriteResponse response = favoriteService.addOrRemoveFavorite(productId ,customUserDetails.getUsername());
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/favorites")
+    public ResponseEntity<List<ProductResponse>> getMyFavorites(@AuthenticationPrincipal CustomUserDetails customUserDetails) {
+
+        List<ProductResponse> favorites = favoriteService.getMyFavorites(customUserDetails.getUsername());
+
+        return ResponseEntity.ok(favorites);
     }
 
 
