@@ -104,20 +104,19 @@ public class UserInfoController {
 
     }
 
+    public void handleBack(ActionEvent event) {
 
+        Parent root = null;
+        try {
+            root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/home.fxml"));
+        } catch (IOException e) {
 
-
-
-
-
-
-
-
-
-
-
-
-
+            e.printStackTrace();
+        }
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.show();
+    }
 
 
 
