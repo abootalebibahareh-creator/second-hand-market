@@ -9,113 +9,110 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <!--<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="850.0" prefWidth="1400.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">-->
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="850.0" prefWidth="1600.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.secondhand.frontend.controller.RegisterController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1366.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.secondhand.frontend.controller.RegisterController">
     <children>
-        <HBox prefHeight="850.0" prefWidth="1600.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-            <children>
-                <AnchorPane prefHeight="800.0" prefWidth="938.0">
-                    <children>
-<!--                        <ImageView fitHeight="667.0" fitWidth="738.0" layoutX="136.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">-->
-                        <ImageView fitHeight="629.0" fitWidth="586.0" layoutX="176.0" layoutY="112.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../images/file_000000005cbc71f4afb8a07f5cb528fa.png" />
-                     </image></ImageView>
-                    </children>
-                </AnchorPane>
-                <VBox fillWidth="false" layoutY="120.0" prefHeight="770.0" prefWidth="587.0" spacing="10.0">
-                    <children>
-                        <Label prefHeight="70.0" prefWidth="178.0" text="Register" textFill="#2b7119">
-                            <font>
-                                <Font size="36.0" />
-                            </font>
-                        </Label>
-                        <Label text="Username:" textFill="#9c6705">
-                            <font>
-                                <Font size="17.0" />
-                            </font>
-                        </Label>
-                        <TextField fx:id="usernameField" prefHeight="38.0" prefWidth="284.0" promptText="Enter your username">
-                            <font>
-                                <Font size="16.0" />
-                            </font></TextField>
-                        <Label text="Password (at least 8 characters):" textFill="#9c6705">
-                            <font>
-                                <Font size="17.0" />
-                            </font>
-                        </Label>
-                        <PasswordField fx:id="passwordField" prefHeight="38.0" prefWidth="283.0" promptText="Enter your password">
-                            <font>
-                                <Font size="16.0" />
-                            </font></PasswordField>
-                  <Label text="Confirm Password:" textFill="#9c6705">
-                     <font>
-                        <Font size="17.0" />
-                     </font>
+          <VBox fillWidth="false" layoutX="808.0" layoutY="21.0" prefHeight="675.0" prefWidth="458.0" spacing="5.0">
+              <children>
+                  <Label prefHeight="70.0" prefWidth="178.0" text="Register" textFill="#2b7119">
+                      <font>
+                          <Font size="36.0" />
+                      </font>
                   </Label>
-                  <PasswordField fx:id="confirmPasswordField" prefHeight="38.0" prefWidth="281.0" promptText="Enter confirm password">
-                     <font>
-                        <Font size="16.0" />
-                     </font>
-                  </PasswordField>
-                  <Label text="Email:" textFill="#9c6705">
-                     <font>
-                        <Font size="17.0" />
-                     </font>
+                  <Label text="Username:" textFill="#9c6705">
+                      <font>
+                          <Font size="17.0" />
+                      </font>
                   </Label>
-                  <TextField fx:id="emailField" prefHeight="37.0" prefWidth="282.0" promptText="Enter your email">
-                     <font>
-                        <Font size="16.0" />
-                     </font>
-                  </TextField>
-                  <Label text="Name:" textFill="#9c6705">
-                     <font>
-                        <Font size="17.0" />
-                     </font>
+                  <TextField fx:id="usernameField" prefHeight="38.0" prefWidth="284.0" promptText="Enter your username">
+                      <font>
+                          <Font size="16.0" />
+                      </font>
+            </TextField>
+                  <Label text="Password (at least 8 characters):" textFill="#9c6705">
+                      <font>
+                          <Font size="17.0" />
+                      </font>
                   </Label>
-                  <TextField fx:id="nameField" prefHeight="37.0" prefWidth="283.0" promptText="Enter your name">
-                     <font>
-                        <Font size="16.0" />
-                     </font>
-                  </TextField>
-                  <Label text="Phone Number (Iranian phone number):" textFill="#9c6705">
-                     <font>
-                        <Font size="17.0" />
-                     </font>
+                  <PasswordField fx:id="passwordField" prefHeight="38.0" prefWidth="283.0" promptText="Enter your password">
+                      <font>
+                          <Font size="16.0" />
+                      </font>
+            </PasswordField>
+            <Label text="Confirm Password:" textFill="#9c6705">
+               <font>
+                  <Font size="17.0" />
+               </font>
+            </Label>
+            <PasswordField fx:id="confirmPasswordField" prefHeight="38.0" prefWidth="281.0" promptText="Enter confirm password">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </PasswordField>
+            <Label text="Email:" textFill="#9c6705">
+               <font>
+                  <Font size="17.0" />
+               </font>
+            </Label>
+            <TextField fx:id="emailField" prefHeight="37.0" prefWidth="282.0" promptText="Enter your email">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </TextField>
+            <Label text="Name:" textFill="#9c6705">
+               <font>
+                  <Font size="17.0" />
+               </font>
+            </Label>
+            <TextField fx:id="nameField" prefHeight="37.0" prefWidth="283.0" promptText="Enter your name">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </TextField>
+            <Label text="Phone Number (Iranian phone number):" textFill="#9c6705">
+               <font>
+                  <Font size="17.0" />
+               </font>
+            </Label>
+            <TextField fx:id="phoneNumberField" prefHeight="26.0" prefWidth="284.0" promptText="Enter your phone number">
+               <font>
+                  <Font size="17.0" />
+               </font>
+            </TextField>
+                  <Button fx:id="registerButton" mnemonicParsing="false" onAction="#handleRegister" prefHeight="35.0" prefWidth="120.0" text="Register">
+                      <font>
+                          <Font size="25.0" />
+                      </font>
+            </Button>
+                  <Label fx:id="messageLabel" text="Please fill all fields" textFill="#d91717">
+                      <font>
+                          <Font size="14.0" />
+                      </font>
                   </Label>
-                  <TextField fx:id="phoneNumberField" prefHeight="26.0" prefWidth="284.0" promptText="Enter your phone number">
-                     <font>
-                        <Font size="17.0" />
-                     </font>
-                  </TextField>
-                        <Button fx:id="registerButton" mnemonicParsing="false" onAction="#handleRegister" prefHeight="35.0" prefWidth="120.0" text="Register">
-                            <font>
-                                <Font size="25.0" />
-                            </font></Button>
-                        <Label fx:id="messageLabel" text="Please fill all fields" textFill="#d91717">
-                            <font>
-                                <Font size="14.0" />
-                            </font>
-                        </Label>
-                        <Label text="Already have an account?">
-                            <font>
-                                <Font size="14.0" />
-                            </font></Label>
-                        <Hyperlink fx:id="loginLink" onAction="#handleLogin" text="Login" />
-                    </children>
-                    <padding>
-                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                    </padding>
-                </VBox>
-            </children>
-            <padding>
-                <Insets top="40.0" />
-            </padding>
-        </HBox>
+                  <Label text="Already have an account?">
+                      <font>
+                          <Font size="14.0" />
+                      </font>
+            </Label>
+                  <Hyperlink fx:id="loginLink" onAction="#handleLogin" text="Login" />
+              </children>
+              <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+              </padding>
+          </VBox>
+          <AnchorPane layoutX="85.0" layoutY="57.0" prefHeight="547.0" prefWidth="623.0">
+         <children>
+      <!--                        <ImageView fitHeight="667.0" fitWidth="738.0" layoutX="136.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">-->
+                  <ImageView fitHeight="618.0" fitWidth="491.0" layoutX="66.0" layoutY="56.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/file_000000005cbc71f4afb8a07f5cb528fa.png" />
+               </image>
+            </ImageView>
+         </children>
+          </AnchorPane>
     </children>
 </AnchorPane>

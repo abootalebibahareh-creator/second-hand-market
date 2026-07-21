@@ -1,95 +1,88 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <!--<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="850.0" prefWidth="1400.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">-->
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="850.0" prefWidth="1600.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.secondhand.frontend.controller.UserInfoController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1366.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.secondhand.frontend.controller.UserInfoController">
     <children>
-        <HBox layoutX="-13.0" layoutY="14.0" prefHeight="850.0" prefWidth="1600.0" AnchorPane.leftAnchor="-13.0" AnchorPane.rightAnchor="14.600000000000136" AnchorPane.topAnchor="14.0">
-            <children>
-                <AnchorPane prefHeight="406.0" prefWidth="857.0">
-                    <children>
-                        <ImageView fitHeight="629.0" fitWidth="586.0" layoutX="113.0" layoutY="-13.0" pickOnBounds="true" preserveRatio="true">
-                            <image>
-                                <Image url="@../images/file_000000005cbc71f4afb8a07f5cb528fa.png" />
-                            </image></ImageView>
-                    </children>
-                </AnchorPane>
-            <AnchorPane prefHeight="700.0" prefWidth="596.0">
+      <AnchorPane layoutX="683.0" layoutY="29.0" prefHeight="642.0" prefWidth="606.0">
+         <children>
+            <AnchorPane layoutX="34.0" layoutY="39.0" prefHeight="510.0" prefWidth="458.0" styleClass="userInfo-card" AnchorPane.leftAnchor="34.0" AnchorPane.topAnchor="39.0">
                <children>
-                  <AnchorPane layoutX="30.0" layoutY="-18.0" prefHeight="474.0" prefWidth="498.0" styleClass="userInfo-card" AnchorPane.leftAnchor="30.0" AnchorPane.topAnchor="-18.0">
+                  <VBox layoutX="32.0" layoutY="42.0" prefHeight="219.0" prefWidth="162.0" spacing="10.0" AnchorPane.leftAnchor="32.0" AnchorPane.topAnchor="42.0">
                      <children>
-                        <VBox layoutX="32.0" layoutY="42.0" prefHeight="219.0" prefWidth="162.0" spacing="10.0" AnchorPane.leftAnchor="32.0" AnchorPane.topAnchor="42.0">
-                           <children>
-                              <Label prefHeight="42.0" prefWidth="115.0" text="Username :">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                              <Label prefHeight="42.0" prefWidth="115.0" text="Name :">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                              <Label prefHeight="42.0" prefWidth="142.0" text="Phone Number :">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                              <Label prefHeight="42.0" prefWidth="115.0" text="Email :">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                        </VBox>
-                        <VBox layoutX="207.0" layoutY="61.0" prefHeight="219.0" prefWidth="247.0" spacing="10.0">
-                           <children>
-                              <Label fx:id="usernameLabel" prefHeight="42.0" prefWidth="235.0" text="...">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                              <Label fx:id="nameLabel" prefHeight="42.0" prefWidth="226.0" text="...">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                              <Label fx:id="phoneNumberLabel" prefHeight="42.0" prefWidth="236.0" text="...">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                              <Label fx:id="emailLabel" prefHeight="42.0" prefWidth="236.0" text="...">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                        </VBox>
-                        <Button fx:id="editProfileButton" layoutX="51.0" layoutY="302.0" mnemonicParsing="false" onAction="#handleEditProfile" prefHeight="58.0" prefWidth="142.0" text="Edit profile" />
-                        <Button fx:id="editPasswordButton" layoutX="319.0" layoutY="302.0" mnemonicParsing="false" onAction="#handleEditPassword" prefHeight="58.0" prefWidth="142.0" text="Edit Password" />
-                        <Label fx:id="errorField" layoutX="188.0" layoutY="272.0" prefHeight="42.0" prefWidth="123.0" text="Error field" textFill="#f20404" />
-                        <Button fx:id="editMyAdsButton" layoutX="319.0" layoutY="387.0" mnemonicParsing="false" prefHeight="58.0" prefWidth="142.0" text="My ads" />
-                        <Button fx:id="editFavoriteButton" layoutX="51.0" layoutY="387.0" mnemonicParsing="false" onAction="#handleFavorites" prefHeight="58.0" prefWidth="142.0" text="Favorites" />
-                        <Button fx:id="editLogOutButton" layoutX="179.0" layoutY="469.0" mnemonicParsing="false" onAction="#handleLogOut" prefHeight="58.0" prefWidth="142.0" styleClass="logOut-button" text="Log Out" />
+                        <Label prefHeight="42.0" prefWidth="115.0" text="Username :">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <Label prefHeight="42.0" prefWidth="115.0" text="Name :">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <Label prefHeight="42.0" prefWidth="142.0" text="Phone Number :">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <Label prefHeight="42.0" prefWidth="115.0" text="Email :">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
                      </children>
-                  </AnchorPane>
-                  <Button layoutX="534.0" layoutY="586.0" mnemonicParsing="false" text="Back" />
-               </children></AnchorPane>
-            </children>
-            <padding>
-                <Insets top="150.0" />
-            </padding>
-        </HBox>
+                  </VBox>
+                  <VBox layoutX="207.0" layoutY="61.0" prefHeight="219.0" prefWidth="247.0" spacing="10.0">
+                     <children>
+                        <Label fx:id="usernameLabel" prefHeight="42.0" prefWidth="235.0" text="...">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="nameLabel" prefHeight="42.0" prefWidth="226.0" text="...">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="phoneNumberLabel" prefHeight="42.0" prefWidth="236.0" text="...">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="emailLabel" prefHeight="42.0" prefWidth="236.0" text="...">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <Button fx:id="editProfileButton" layoutX="51.0" layoutY="302.0" mnemonicParsing="false" onAction="#handleEditProfile" prefHeight="58.0" prefWidth="142.0" text="Edit profile" />
+                  <Button fx:id="editPasswordButton" layoutX="319.0" layoutY="302.0" mnemonicParsing="false" onAction="#handleEditPassword" prefHeight="58.0" prefWidth="142.0" text="Edit Password" />
+                  <Label fx:id="errorField" layoutX="188.0" layoutY="272.0" prefHeight="42.0" prefWidth="123.0" text="Error field" textFill="#f20404" />
+                  <Button fx:id="editMyAdsButton" layoutX="319.0" layoutY="387.0" mnemonicParsing="false" prefHeight="58.0" prefWidth="142.0" text="My ads" />
+                  <Button fx:id="editFavoriteButton" layoutX="51.0" layoutY="387.0" mnemonicParsing="false" onAction="#handleFavorites" prefHeight="58.0" prefWidth="142.0" text="Favorites" />
+                  <Button fx:id="editLogOutButton" layoutX="179.0" layoutY="469.0" mnemonicParsing="false" onAction="#handleLogOut" prefHeight="58.0" prefWidth="142.0" styleClass="logOut-button" text="Log Out" />
+               </children>
+            </AnchorPane>
+            <Button layoutX="565.0" layoutY="606.0" mnemonicParsing="false" text="Back" />
+         </children>
+      </AnchorPane>
+          <AnchorPane layoutX="87.0" layoutY="81.0" prefHeight="434.0" prefWidth="546.0">
+         <children>
+                  <ImageView fitHeight="526.0" fitWidth="516.0" layoutX="25.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true">
+                      <image>
+                          <Image url="@../images/file_000000005cbc71f4afb8a07f5cb528fa.png" />
+                      </image>
+            </ImageView>
+         </children>
+          </AnchorPane>
     </children>
 </AnchorPane>
