@@ -1,7 +1,7 @@
 package com.secondhand.frontend.controller;
 
-import com.secondhand.frontend.dto.SellerRatingRequest;
-import com.secondhand.frontend.dto.SellerRatingResponse;
+import com.secondhand.frontend.dto.request.SellerRatingRequest;
+import com.secondhand.frontend.dto.response.SellerRatingResponse;
 import com.secondhand.frontend.dto.response.ProductResponse;
 import com.secondhand.frontend.service.SellerRatingService;
 import javafx.event.ActionEvent;

@@ -1,8 +1,8 @@
 package com.secondhand.backend.service;
 
-import com.secondhand.backend.dto.SellerRatingRequest;
-import com.secondhand.backend.dto.SellerRatingResponse;
-import com.secondhand.backend.dto.SellerRatingSummaryResponse;
+import com.secondhand.backend.dto.request.SellerRatingRequest;
+import com.secondhand.backend.dto.response.SellerRatingResponse;
+import com.secondhand.backend.dto.response.SellerRatingSummaryResponse;
 
 public interface SellerRatingService {
 

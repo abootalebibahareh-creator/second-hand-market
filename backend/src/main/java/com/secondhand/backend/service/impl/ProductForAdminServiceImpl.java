@@ -1,16 +1,14 @@
 package com.secondhand.backend.service.impl;
 
-import com.secondhand.backend.dto.PendingProductResponse;
-import com.secondhand.backend.dto.ProductDetailsForAdminResponse;
-import com.secondhand.backend.dto.RejectProductRequest;
+import com.secondhand.backend.dto.response.PendingProductResponse;
+import com.secondhand.backend.dto.response.ProductDetailsForAdminResponse;
+import com.secondhand.backend.dto.request.RejectProductRequest;
 import com.secondhand.backend.dto.response.ActiveOrRejectedProductResponse;
-import com.secondhand.backend.entity.Image;
 import com.secondhand.backend.entity.Product;
 import com.secondhand.backend.enums.ProductStatus;
 import com.secondhand.backend.exception.ProductIsNotPendingException;
 import com.secondhand.backend.exception.ProductNotFoundException;
 import com.secondhand.backend.repository.AdminProductRepository;
-import com.secondhand.backend.repository.ProductRepository;
 import com.secondhand.backend.service.ProductForAdminService;
 import org.springframework.stereotype.Service;
 

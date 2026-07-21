@@ -1,14 +1,15 @@
 package com.secondhand.backend.service.impl;
 
-import com.secondhand.backend.dto.*;
+import com.secondhand.backend.dto.request.ChangePasswordRequest;
+import com.secondhand.backend.dto.request.UpdateProfileRequest;
+import com.secondhand.backend.dto.response.AdminUserResponse;
+import com.secondhand.backend.dto.response.BlockOrUnBlockResponse;
+import com.secondhand.backend.dto.response.UserResponse;
 import com.secondhand.backend.entity.Role;
 import com.secondhand.backend.exception.*;
 import com.secondhand.backend.service.UserService;
 import com.secondhand.backend.entity.User;
 import com.secondhand.backend.repository.UserRepository;
-import org.jspecify.annotations.Nullable;
-import org.springframework.boot.webmvc.autoconfigure.WebMvcProperties;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 

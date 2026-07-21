@@ -1,9 +1,9 @@
 package com.secondhand.backend.service;
 
-import com.secondhand.backend.dto.LoginRequest;
-import com.secondhand.backend.dto.LoginResponse;
-import com.secondhand.backend.dto.RegisterRequest;
-import com.secondhand.backend.dto.RegisterResponse;
+import com.secondhand.backend.dto.request.LoginRequest;
+import com.secondhand.backend.dto.response.LoginResponse;
+import com.secondhand.backend.dto.request.RegisterRequest;
+import com.secondhand.backend.dto.response.RegisterResponse;
 
 public interface AuthenticationService {
 

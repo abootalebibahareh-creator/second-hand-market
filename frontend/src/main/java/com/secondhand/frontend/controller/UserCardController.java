@@ -1,7 +1,7 @@
 package com.secondhand.frontend.controller;
 
-import com.secondhand.frontend.dto.AdminUserResponse;
-import com.secondhand.frontend.dto.BlockOrUnBlockResponse;
+import com.secondhand.frontend.dto.response.AdminUserResponse;
+import com.secondhand.frontend.dto.response.BlockOrUnBlockResponse;
 import com.secondhand.frontend.service.AdminService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

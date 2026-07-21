@@ -1,7 +1,7 @@
 package com.secondhand.frontend.controller;
 
-import com.secondhand.frontend.dto.ChangePasswordRequest;
-import com.secondhand.frontend.dto.UserResponse;
+import com.secondhand.frontend.dto.request.ChangePasswordRequest;
+import com.secondhand.frontend.dto.response.UserResponse;
 import com.secondhand.frontend.service.UserProfileService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

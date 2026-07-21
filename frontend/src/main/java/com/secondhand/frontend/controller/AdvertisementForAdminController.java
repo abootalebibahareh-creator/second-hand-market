@@ -1,6 +1,6 @@
 package com.secondhand.frontend.controller;
 
-import com.secondhand.frontend.dto.PendingProductResponse;
+import com.secondhand.frontend.dto.response.PendingProductResponse;
 import com.secondhand.frontend.service.AdminService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

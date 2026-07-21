@@ -1,7 +1,7 @@
 package com.secondhand.frontend.controller;
 
-import com.secondhand.frontend.dto.RegisterRequest;
-import com.secondhand.frontend.dto.RegisterResponse;
+import com.secondhand.frontend.dto.request.RegisterRequest;
+import com.secondhand.frontend.dto.response.RegisterResponse;
 import com.secondhand.frontend.service.AuthenticationService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

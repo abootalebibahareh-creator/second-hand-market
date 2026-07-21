@@ -1,6 +1,6 @@
 package com.secondhand.frontend.controller;
 
-import com.secondhand.frontend.dto.UserResponse;
+import com.secondhand.frontend.dto.response.UserResponse;
 import com.secondhand.frontend.service.UserProfileService;
 import com.secondhand.frontend.session.SessionManager;
 import javafx.event.ActionEvent;

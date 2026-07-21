@@ -1,19 +1,16 @@
 package com.secondhand.frontend.service;
 
 import com.google.gson.Gson;
-import com.secondhand.frontend.dto.AddOrRemoveFavoriteResponse;
+import com.secondhand.frontend.dto.response.AddOrRemoveFavoriteResponse;
 import com.secondhand.frontend.dto.response.ProductResponse;
 import com.secondhand.frontend.session.SessionManager;
 
 import java.io.IOException;
-import java.lang.reflect.Type;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.ArrayList;
 import java.util.List;
-import com.google.gson.reflect.TypeToken;
 
 public class FavoriteService {
 

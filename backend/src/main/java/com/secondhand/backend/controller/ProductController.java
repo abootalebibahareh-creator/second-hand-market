@@ -1,6 +1,6 @@
 package com.secondhand.backend.controller;
 
-import com.secondhand.backend.dto.CreateProductRequest;
+import com.secondhand.backend.dto.request.CreateProductRequest;
 import com.secondhand.backend.dto.request.UpdateProductRequest;
 import com.secondhand.backend.dto.response.ProductResponse;
 import com.secondhand.backend.enums.ProductStatus;

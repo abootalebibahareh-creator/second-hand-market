@@ -1,7 +1,7 @@
 package com.secondhand.frontend.controller;
 
-import com.secondhand.frontend.dto.EditProfileRequest;
-import com.secondhand.frontend.dto.UserResponse;
+import com.secondhand.frontend.dto.request.EditProfileRequest;
+import com.secondhand.frontend.dto.response.UserResponse;
 import com.secondhand.frontend.service.UserProfileService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
