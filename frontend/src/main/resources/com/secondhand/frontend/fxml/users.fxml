@@ -8,14 +8,14 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="850.0" prefWidth="1600.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.secondhand.frontend.controller.UsersController">
+<AnchorPane prefHeight="700.0" prefWidth="1366.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.secondhand.frontend.controller.UsersController">
    <children>
-      <Label layoutX="746.0" layoutY="88.0" text="Users" textFill="#2b7119">
+      <Label layoutX="629.0" layoutY="49.0" text="Users" textFill="#2b7119">
          <font>
             <Font size="45.0" />
          </font>
       </Label>
-      <ScrollPane layoutX="445.0" layoutY="172.0" prefHeight="567.0" prefWidth="709.0">
+      <ScrollPane layoutX="328.0" layoutY="115.0" prefHeight="567.0" prefWidth="709.0">
          <content>
             <VBox fx:id="usersContainer" prefHeight="572.0" prefWidth="696.0" spacing="10.0">
                <padding>
@@ -24,8 +24,7 @@
             </VBox>
          </content>
       </ScrollPane>
-      <Button fx:id="logOut" layoutX="1394.0" layoutY="709.0" mnemonicParsing="false" onAction="#handleLogOut" prefHeight="42.0" prefWidth="86.0" styleClass="logOut-button" text="Log Out" textFill="#bc1600" />
-      <Button layoutX="1306.0" layoutY="710.0" mnemonicParsing="false" onAction="#handleComeBack" prefHeight="42.0" prefWidth="74.0" text="Back">
+      <Button layoutX="1266.0" layoutY="640.0" mnemonicParsing="false" onAction="#handleComeBack" prefHeight="42.0" prefWidth="74.0" text="Back">
          <font>
             <Font size="8.0" />
          </font>
