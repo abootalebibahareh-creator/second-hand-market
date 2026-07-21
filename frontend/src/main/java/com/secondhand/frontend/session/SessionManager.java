@@ -31,4 +31,10 @@ public class SessionManager {
     public static void setUsername(String username) {
         SessionManager.username = username;
     }
+
+    public static void clearSession() {
+        id = null;
+        username = null;
+        token = null;
+    }
 }
