@@ -16,29 +16,21 @@ import com.secondhand.backend.repository.CityRepository;
 import com.secondhand.backend.repository.ProductRepository;
 import com.secondhand.backend.repository.UserRepository;
 import com.secondhand.backend.service.ProductService;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
+@AllArgsConstructor
 public class ProductServiceImpl implements ProductService {
 
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
     private final CategoryRepository categoryRepository;
     private final CityRepository cityRepository;
-
-    public ProductServiceImpl(ProductRepository productRepository,
-                              UserRepository userRepository,
-                              CategoryRepository categoryRepository,
-                              CityRepository cityRepository) {
-        this.productRepository = productRepository;
-        this.userRepository = userRepository;
-        this.categoryRepository = categoryRepository;
-        this.cityRepository = cityRepository;
-    }
 
     @Override
     @Transactional
@@ -83,7 +75,6 @@ public class ProductServiceImpl implements ProductService {
         response.setCategoryName(category.getName());
         response.setCityName(city.getName());
 
-
         return response;
     }
 
@@ -91,6 +82,16 @@ public class ProductServiceImpl implements ProductService {
     @Transactional(readOnly = true)
     public List<ProductResponse> getProductsByStatus(ProductStatus status) {
         List<Product> products = productRepository.findByStatus(status);
+        return products.stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    // متد جدید برای دریافت آگهی‌های کاربر جاری با استفاده از مپر دقیق
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getMyAds(String username) {
+        List<Product> products = productRepository.findByOwnerUsername(username);
         return products.stream()
                 .map(this::mapToResponse)
                 .toList();
@@ -130,6 +131,4 @@ public class ProductServiceImpl implements ProductService {
 
         return response;
     }
-
-
 }
