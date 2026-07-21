@@ -1,9 +1,13 @@
 package com.secondhand.frontend.controller;
 
+import com.secondhand.frontend.dto.AddOrRemoveFavoriteResponse;
 import com.secondhand.frontend.dto.AdminUserResponse;
 import com.secondhand.frontend.dto.PendingProductResponse;
+import com.secondhand.frontend.dto.SellerRatingSummaryResponse;
 import com.secondhand.frontend.dto.response.ProductResponse;
 import com.secondhand.frontend.service.AdminService;
+import com.secondhand.frontend.service.FavoriteService;
+import com.secondhand.frontend.service.SellerRatingService;
 import com.secondhand.frontend.ui.ProductCell;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -39,6 +43,8 @@ public class AdvertisementCardController {
     private Label conditionLabel;
     @FXML
     private Label statusLabel;
+    @FXML
+    private Label labelErrorFavorite;
 
     @FXML
     private ImageView productImageView;
@@ -56,14 +62,21 @@ public class AdvertisementCardController {
     private Label sellerRatingLabel;
     @FXML
     private Label sellerRatingCountLabel;
-    private boolean isFavorite = false; // وضعیت علاقه‌مندی موقت
+    private boolean isFavorite = false;
 
     private ProductResponse currentProduct;
 
 
+    private FavoriteService favoriteService = new FavoriteService();
     private AdminService adminService = new AdminService();
+    private SellerRatingService sellerRatingService = new SellerRatingService();
 
     private PendingProductResponse product;
+
+    @FXML
+    public void initialize(){
+        labelErrorFavorite.setVisible(false);
+    }
 
     public void setProduct(PendingProductResponse response){
 
@@ -121,17 +134,23 @@ public class AdvertisementCardController {
         String sellerName = (product.getOwnerName() != null) ? product.getOwnerName() : "کاربر دست‌دوم";
         sellerNameLabel.setText(sellerName);
 
-        //بهارررر اینو میذارم خودت کامل کنی
-        /*
-        double rating = (product.getOwnerRating() != null) ? product.getOwnerRating() : 4.5;
-        int ratingCount = (product.getOwnerRatingCount() != null) ? product.getOwnerRatingCount() : 12;
-*/
+        SellerRatingSummaryResponse ratingResponse = sellerRatingService.getSellerRatingSummary(product.getOwnerId());
+        if (ratingResponse.getStatus() == 200) {
 
-        double rating=4.9;
-        int ratingCount=100;
+            Double rating = ratingResponse.getAverageScore();
+            Long ratingCount = ratingResponse.getTotalRatings();
 
-        sellerRatingLabel.setText(String.format("%.1f از ۵", rating));
-        sellerRatingCountLabel.setText(String.valueOf(ratingCount));
+            sellerRatingLabel.setText(String.format("%.1f از ۵", rating));
+
+            sellerRatingCountLabel.setText(String.valueOf(ratingCount));
+
+        } else {
+
+            sellerRatingLabel.setText("نامشخص");
+            sellerRatingCountLabel.setText("0");
+        }
+
+
 
         // بارگذاری تصویر پیش‌فرض
         try {
@@ -167,12 +186,33 @@ public class AdvertisementCardController {
     //else هم به معنی اینه که امتخاب نشده الان
     @FXML
     public void handleToggleFavorite(ActionEvent event) {
-        if (favoriteButton.isSelected()) {
-            favoriteButton.setText("♥");
-            System.out.println("محصول به علاقه‌مندی‌ها اضافه شد.");
+
+        labelErrorFavorite.setVisible(false);
+
+        if (currentProduct == null) {
+            return;
+        }
+
+        AddOrRemoveFavoriteResponse response = favoriteService.addOrRemoveFavorite(currentProduct.getId());
+
+        if (response.getStatus() == 200) {
+
+            if (favoriteButton.isSelected()) {
+                favoriteButton.setText("♥");
+            } else {
+                favoriteButton.setText("♡");
+            }
+
+            System.out.println(response.getMessage());
+
         } else {
-            favoriteButton.setText("♡");
-            System.out.println("محصول از علاقه‌مندی‌ها حذف شد.");
+
+            System.out.println("Favorite Error: " + response.getMessage());
+
+            labelErrorFavorite.setText(response.getMessage());
+            labelErrorFavorite.setVisible(true);
+
+            favoriteButton.setSelected(!favoriteButton.isSelected());
         }
     }
 
@@ -184,8 +224,27 @@ public class AdvertisementCardController {
 
     @FXML
     public void handleRateSeller(ActionEvent event) {
-        System.out.println("ثبت امتیاز برای فروشنده: " + sellerNameLabel.getText());
-        // پیاده‌سازی نمایش دیالوگ ثبت امتیاز ستاره‌ای در آینده
+        if (currentProduct == null) {
+            System.out.println("اطلاعات آگهی پیدا نشد");
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/secondhand/frontend/fxml/rating-dialog.fxml"));
+
+            Parent root = loader.load();
+            RatingDialogController controller = loader.getController();
+            controller.setProduct(currentProduct);
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root, 1366, 700));
+            stage.show();
+
+        } catch (IOException e) {
+
+            System.err.println("خطا در باز کردن صفحه امتیازدهی");
+            e.printStackTrace();
+
+        }
     }
 }
 

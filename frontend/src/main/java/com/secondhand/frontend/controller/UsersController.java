@@ -43,18 +43,10 @@ public class UsersController {
 
     }
 
-    public void handleLogOut(ActionEvent event) throws IOException{
-
-        Parent root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/login.fxml"));
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.setScene(new Scene(root));
-        stage.show();
-
-    }
 
     public void handleComeBack (ActionEvent event) throws IOException{
 
-        Parent root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/admin.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/home.fxml"));
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setScene(new Scene(root));
         stage.show();

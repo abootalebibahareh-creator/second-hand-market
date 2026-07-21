@@ -4,6 +4,7 @@ import com.secondhand.backend.dto.AddOrRemoveFavoriteResponse;
 import com.secondhand.backend.dto.ChangePasswordRequest;
 import com.secondhand.backend.dto.UpdateProfileRequest;
 import com.secondhand.backend.dto.UserResponse;
+import com.secondhand.backend.dto.response.ProductResponse;
 import com.secondhand.backend.entity.Favorite;
 import com.secondhand.backend.entity.User;
 import com.secondhand.backend.exception.EmailAlreadyExistsException;
@@ -104,8 +105,9 @@ public class UserController {
     }
 
     @GetMapping("/favorites")
-    public ResponseEntity<List<Favorite>> getMyFavorites(@AuthenticationPrincipal CustomUserDetails customUserDetails) {
-        List<Favorite> favorites = favoriteService.getMyFavorites(customUserDetails.getUsername());
+    public ResponseEntity<List<ProductResponse>> getMyFavorites(@AuthenticationPrincipal CustomUserDetails customUserDetails) {
+
+        List<ProductResponse> favorites = favoriteService.getMyFavorites(customUserDetails.getUsername());
 
         return ResponseEntity.ok(favorites);
     }
