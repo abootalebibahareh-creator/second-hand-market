@@ -57,7 +57,7 @@ public class MyAdsProductCell extends ParentProductCell {
         actionsBox.getStyleClass().add("my-ad-actions");
         actionsBox.setAlignment(Pos.CENTER_RIGHT);
         actionsBox.setPadding(new Insets(8));
-        actionsBox.getChildren().addAll(editButton, deleteButton);
+        actionsBox.getChildren().addAll(editButton, deleteButton,soldButton);
     }
 
     @Override
