@@ -139,7 +139,7 @@ user card
 .favorite-heart-button {
     -fx-background-color: transparent;
     -fx-text-fill: #e74c3c;
-    -fx-font-size: 28px;
+    -fx-font-size: 50px;
     -fx-cursor: hand;
     -fx-padding: 5px;
     -fx-border-color: transparent;
