@@ -1,10 +1,12 @@
 package com.secondhand.backend.service.impl;
 
 import com.secondhand.backend.dto.CreateProductRequest;
+import com.secondhand.backend.dto.request.UpdateProductRequest;
 import com.secondhand.backend.dto.response.ProductResponse;
 import com.secondhand.backend.entity.Category;
 import com.secondhand.backend.entity.City;
 import com.secondhand.backend.entity.Product;
+import com.secondhand.backend.enums.ProductCondition;
 import com.secondhand.backend.enums.ProductStatus;
 import com.secondhand.backend.entity.User;
 import com.secondhand.backend.exception.CategoryNotFoundException;
@@ -148,4 +150,36 @@ public class ProductServiceImpl implements ProductService {
 
         return response;
     }
+
+    @Override
+    public ProductResponse getProductForEdit(Long productId, String username) {
+        Product product = productRepository.findByIdAndOwnerUsername(productId, username)
+                .orElseThrow(() -> new RuntimeException("آگهی پیدا نشد یا اجازه دسترسی ندارید."));
+
+        return mapToResponse(product);
+    }
+
+    @Override
+    @Transactional
+    public ProductResponse updateProduct(Long productId, String username, UpdateProductRequest request) {
+        Product product = productRepository.findByIdAndOwnerUsername(productId, username)
+                .orElseThrow(() -> new RuntimeException("آگهی پیدا نشد یا اجازه ویرایش ندارید."));
+
+        product.setTitle(request.getTitle());
+        product.setDescription(request.getDescription());
+        product.setPrice(request.getPrice());
+        product.setCondition(ProductCondition.valueOf(request.getCondition()));
+
+        Category category = categoryRepository.findById(request.getCategoryId())
+                .orElseThrow(() -> new RuntimeException("دسته‌بندی پیدا نشد."));
+        City city = cityRepository.findById(request.getCityId())
+                .orElseThrow(() -> new RuntimeException("شهر پیدا نشد."));
+
+        product.setCategory(category);
+        product.setCity(city);
+
+        Product savedProduct = productRepository.save(product);
+        return mapToResponse(savedProduct);
+    }
+
 }

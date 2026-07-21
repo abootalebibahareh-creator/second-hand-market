@@ -2,6 +2,7 @@ package com.secondhand.backend.service;
 
 
 import com.secondhand.backend.dto.CreateProductRequest;
+import com.secondhand.backend.dto.request.UpdateProductRequest;
 import com.secondhand.backend.dto.response.ProductResponse;
 import com.secondhand.backend.enums.ProductStatus;
 
@@ -22,5 +23,7 @@ public interface ProductService {
     List<ProductResponse> getMyAds(String username);
 
     void deleteProduct(Long productId, String username);
+    ProductResponse updateProduct(Long productId, String username, UpdateProductRequest request);
+    ProductResponse getProductForEdit(Long productId, String username);
 
 }

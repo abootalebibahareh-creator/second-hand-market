@@ -1,6 +1,7 @@
 package com.secondhand.backend.controller;
 
 import com.secondhand.backend.dto.CreateProductRequest;
+import com.secondhand.backend.dto.request.UpdateProductRequest;
 import com.secondhand.backend.dto.response.ProductResponse;
 import com.secondhand.backend.enums.ProductStatus;
 import com.secondhand.backend.security.CustomUserDetails;
@@ -55,5 +56,20 @@ public class ProductController {
         productService.deleteProduct(id, userDetails.getUsername());
         return ResponseEntity.ok().build();
     }
+    @GetMapping("/{id}/edit")
+    public ResponseEntity<ProductResponse> getProductForEdit(
+            @PathVariable Long id,
+            @AuthenticationPrincipal CustomUserDetails userDetails) {
+        return ResponseEntity.ok(productService.getProductForEdit(id, userDetails.getUsername()));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ProductResponse> updateProduct(
+            @PathVariable Long id,
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @RequestBody UpdateProductRequest request) {
+        return ResponseEntity.ok(productService.updateProduct(id, userDetails.getUsername(), request));
+    }
+
 }
 
