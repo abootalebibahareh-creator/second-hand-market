@@ -66,7 +66,7 @@ public class HomeController {
         try {
             Parent root = FXMLLoader.load(getClass().getResource(fxmlPath));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root, 1600, 900));
+            stage.setScene(new Scene(root, 1366, 700));
             stage.show();
         } catch (IOException e) {
             System.err.println("خطا در بارگذاری صفحه: " + fxmlPath);

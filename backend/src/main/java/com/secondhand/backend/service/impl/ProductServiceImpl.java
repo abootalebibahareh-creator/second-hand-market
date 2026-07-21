@@ -1,10 +1,12 @@
 package com.secondhand.backend.service.impl;
 
 import com.secondhand.backend.dto.CreateProductRequest;
+import com.secondhand.backend.dto.request.UpdateProductRequest;
 import com.secondhand.backend.dto.response.ProductResponse;
 import com.secondhand.backend.entity.Category;
 import com.secondhand.backend.entity.City;
 import com.secondhand.backend.entity.Product;
+import com.secondhand.backend.enums.ProductCondition;
 import com.secondhand.backend.enums.ProductStatus;
 import com.secondhand.backend.entity.User;
 import com.secondhand.backend.exception.CategoryNotFoundException;
@@ -91,10 +93,27 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(readOnly = true)
     public List<ProductResponse> getMyAds(String username) {
-        List<Product> products = productRepository.findByOwnerUsername(username);
+        List<Product> products = productRepository.findByOwnerUsernameAndStatus(username,ProductStatus.ACTIVE);
+
         return products.stream()
                 .map(this::mapToResponse)
                 .toList();
+    }
+
+    @Override
+    @Transactional
+    public void deleteProduct(Long productId, String username) {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new RuntimeException("آگهی مورد نظر یافت نشد."));
+
+        // بررسی امنیت: آیا این آگهی متعلق به خود کاربر هست؟
+        if (!product.getOwner().getUsername().equals(username)) {
+            throw new RuntimeException("شما اجازه حذف این آگهی را ندارید!");
+        }
+
+        // تغییر وضعیت به حذف‌شده (Soft Delete)
+        product.setStatus(ProductStatus.DELETED);
+        productRepository.save(product);
     }
 
     // مپر دقیق برای تبدیل Entity به Response
@@ -131,4 +150,50 @@ public class ProductServiceImpl implements ProductService {
 
         return response;
     }
+
+    @Override
+    public ProductResponse getProductForEdit(Long productId, String username) {
+        Product product = productRepository.findByIdAndOwnerUsername(productId, username)
+                .orElseThrow(() -> new RuntimeException("آگهی پیدا نشد یا اجازه دسترسی ندارید."));
+
+        return mapToResponse(product);
+    }
+
+
+    @Override
+    @Transactional
+    public ProductResponse updateProduct(Long productId, String username, UpdateProductRequest request) {
+        // پیدا کردن محصول
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new RuntimeException("Product not found"));
+
+        // احراز هویت: فقط صاحب آگهی می‌تواند آن را ویرایش کند
+        if (!product.getOwner().getUsername().equals(username)) {
+            throw new RuntimeException("Unauthorized");
+        }
+
+        // به‌روزرسانی فیلدها
+        product.setTitle(request.getTitle());
+        product.setPrice(request.getPrice());
+        product.setDescription(request.getDescription());
+        product.setCondition(request.getCondition());
+
+        // پیدا کردن و ست کردن موجودیت‌های جدید
+        Category category = categoryRepository.findById(request.getCategoryId())
+                .orElseThrow(() -> new RuntimeException("Category not found"));
+        product.setCategory(category);
+
+        City city = cityRepository.findById(request.getCityId())
+                .orElseThrow(() -> new RuntimeException("City not found"));
+        product.setCity(city);
+
+        // تغییر وضعیت به PENDING
+        product.setStatus(ProductStatus.PENDING);
+
+        productRepository.save(product);
+
+        return mapToResponse(product);
+    }
+
+
 }

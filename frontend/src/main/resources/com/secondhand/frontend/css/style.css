@@ -149,6 +149,56 @@ user card
     -fx-text-fill: #e74c3c;
 }
 
+.my-ad-actions {
+    -fx-spacing: 10px;
+    -fx-alignment: center-right;
+}
+
+/* Edit button */
+.button.my-ad-edit-button {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.button.my-ad-edit-button:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.button.my-ad-edit-button:pressed {
+    -fx-background-color: #1e40af;
+}
+
+/* Delete button */
+.button.my-ad-delete-button {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.button.my-ad-delete-button:hover {
+    -fx-background-color: #b91c1c;
+}
+
+.button.my-ad-delete-button:pressed {
+    -fx-background-color: #991b1b;
+}
+
+
 
 
 
