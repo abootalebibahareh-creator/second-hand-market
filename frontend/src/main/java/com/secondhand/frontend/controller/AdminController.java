@@ -19,30 +19,61 @@ public class AdminController {
     @FXML
     private Button advertisementButton;
 
-    public void handleUsers(ActionEvent event) throws IOException{
+    public void handleUsers(ActionEvent event){
 
-        Parent root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/users.fxml"));
+        Parent root = null;
+        try {
+            root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/users.fxml"));
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
+        }
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setScene(new Scene(root));
         stage.show();
     }
 
-    public void handleAdvertisement(ActionEvent event) throws IOException{
+    public void handleAdvertisement(ActionEvent event){
 
-        Parent root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/advertisementForAdmin.fxml"));
+        Parent root = null;
+        try {
+            root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/advertisementForAdmin.fxml"));
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
+        }
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setScene(new Scene(root));
         stage.show();
     }
 
-    public void handleLogOut(ActionEvent event) throws IOException{
+    public void handleLogOut(ActionEvent event){
 
         SessionManager.clearSession();
 
-        Parent root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/login.fxml"));
+        Parent root = null;
+        try {
+            root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/login.fxml"));
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
+        }
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setScene(new Scene(root));
         stage.show();
 
+    }
+
+    public void handleCategoryButton(ActionEvent event){
+        Parent root = null;
+        try {
+            root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/category-list-for-admin.fxml"));
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
+        }
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.show();
     }
 }
