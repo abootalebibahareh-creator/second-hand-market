@@ -44,11 +44,18 @@ public class ProductController {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    // گرفتن محصولات بر اساس وضعیت ارسال شده در Query string
+
     @GetMapping
     public ResponseEntity<List<ProductResponse>> getProductsByStatus(@RequestParam ProductStatus status) {
         return ResponseEntity.ok(productService.getProductsByStatus(status));
     }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<ProductResponse>> getProductsByTitleOrDescription(
+            @RequestParam String text) {
+        return ResponseEntity.ok(productService.getProductsByTitleOrDescription(text));
+    }
+
 
     @GetMapping("/my-ads")
     public ResponseEntity<List<ProductResponse>> getMyAds(

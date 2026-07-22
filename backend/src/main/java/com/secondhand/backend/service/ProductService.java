@@ -22,6 +22,8 @@ public interface ProductService {
     ProductResponse createProduct(String username, CreateProductRequest request);
 
     List<ProductResponse> getProductsByStatus(ProductStatus status);
+    List<ProductResponse> getProductsByTitleOrDescription(String text);
+
 
     List<ProductResponse> getMyAds(String username);
 
