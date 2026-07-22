@@ -44,7 +44,7 @@ public class UsersController {
 
     public void handleComeBack (ActionEvent event) throws IOException{
 
-        Parent root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/home.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/admin.fxml"));
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setScene(new Scene(root));
         stage.show();

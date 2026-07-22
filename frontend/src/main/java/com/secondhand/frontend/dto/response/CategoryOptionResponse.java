@@ -8,4 +8,6 @@ import lombok.Setter;
 public class CategoryOptionResponse {
     private Long id;
     private String name;
+    private String message;
+    private int status;
 }

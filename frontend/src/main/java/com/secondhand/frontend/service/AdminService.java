@@ -13,6 +13,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.List;
+import java.util.Map;
 
 public class AdminService {
 
@@ -188,5 +189,55 @@ public class AdminService {
             activeOrRejectedProductResponse.setStatus(403);
             return null;
         }
+    }
+
+    public List<CategoryOptionResponse> getAllCategory(){
+        HttpRequest httpRequest = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:8080/admin/categories"))
+                .header("Authorization", "Bearer " + SessionManager.getToken())
+                .GET()
+                .build();
+
+        try {
+            HttpResponse<String> response = httpClient.send(httpRequest ,HttpResponse.BodyHandlers.ofString());
+            Type listType = new TypeToken<List<CategoryOptionResponse>>() {}.getType();
+
+            return gson.fromJson(response.body(),listType);
+        } catch (IOException  | InterruptedException e) {
+            e.printStackTrace();
+            return List.of(); // لیست خالی برگردان
+        }
+    }
+
+    public CategoryOptionResponse addCategory(String name){
+        HttpRequest httpRequest = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:8080/admin/categories"))
+                .header("Authorization", "Bearer " + SessionManager.getToken())
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(gson.toJson(Map.of("name", name))))
+                .build();
+
+        CategoryOptionResponse categoryOptionResponse =null;
+        try {
+            HttpResponse<String> response = httpClient.send(httpRequest, HttpResponse.BodyHandlers.ofString());
+            categoryOptionResponse = gson.fromJson(response.body(), CategoryOptionResponse.class);
+
+            if(response.statusCode() == 200 || response.statusCode() ==201){
+                categoryOptionResponse.setStatus(200);
+                categoryOptionResponse.setMessage("Added Successfully");
+                return categoryOptionResponse;
+            }else {
+                return categoryOptionResponse;
+            }
+
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            categoryOptionResponse.setStatus(403);
+            categoryOptionResponse.setMessage("Error in connection");
+
+            return categoryOptionResponse;
+        }
+
+
     }
 }
