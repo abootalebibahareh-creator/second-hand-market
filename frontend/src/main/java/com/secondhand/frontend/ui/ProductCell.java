@@ -1,7 +1,7 @@
 package com.secondhand.frontend.ui;
 
 import com.secondhand.frontend.dto.response.ProductResponse;
-import com.secondhand.frontend.enums.ProductCondition;
+import com.secondhand.frontend.util.Translation;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.image.Image;
@@ -51,7 +51,7 @@ public class ProductCell extends ListCell<ProductResponse> {
             titleLabel.setText(item.getTitle());
             priceLabel.setText(String.format("%,.0f تومان", item.getPrice()));
 
-            String conditionPersian = getConditionLabel(item.getCondition());
+            String conditionPersian = Translation.getConditionLabel(item.getCondition());
             String city = item.getCityName() != null ? item.getCityName() : "نامشخص";
             detailsLabel.setText("وضعیت: " + conditionPersian + " | شهر: " + city);
 
@@ -85,17 +85,5 @@ public class ProductCell extends ListCell<ProductResponse> {
         } else {
             loadPlaceholderImage();
         }
-    }
-
-    public static String getConditionLabel(ProductCondition condition) {
-        if (condition == null) return "نامشخص";
-        return switch (condition) {
-            case NEW -> "نو";
-            case LIKE_NEW -> "در حد نو";
-            case GOOD -> "خوب";
-            case FAIR -> "کارکرده";
-            case POOR -> "خراب / نیازمند تعمیر";
-            default -> condition.name();
-        };
     }
 }

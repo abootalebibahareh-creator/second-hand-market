@@ -89,60 +89,6 @@ public class ProductService {
         return List.of();
     }
 
-    public List<CityOptionResponse> getCities() {
-        try {
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(BASE_URL + "/api/options/cities"))
-                    .header("Authorization", "Bearer " + SessionManager.getToken())
-                    .header("Content-Type", "application/json")
-                    .GET()
-                    .build();
-
-            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-
-            if (response.statusCode() == 200) {
-                return gson.fromJson(
-                        response.body(),
-                        new com.google.gson.reflect.TypeToken<List<CityOptionResponse>>() {}.getType()
-                );
-            } else {
-                System.out.println("Failed to fetch cities: " + response.body());
-            }
-
-        } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
-        }
-
-        return List.of();
-    }
-
-    public List<CategoryOptionResponse> getCategories() {
-        try {
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(BASE_URL + "/api/options/categories"))
-                    .header("Authorization", "Bearer " + SessionManager.getToken())
-                    .header("Content-Type", "application/json")
-                    .GET()
-                    .build();
-
-            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-
-            if (response.statusCode() == 200) {
-                return gson.fromJson(
-                        response.body(),
-                        new com.google.gson.reflect.TypeToken<List<CategoryOptionResponse>>() {}.getType()
-                );
-            } else {
-                System.out.println("Failed to fetch categories: " + response.body());
-            }
-
-        } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
-        }
-
-        return List.of();
-    }
-
     public List<ProductResponse> getProductsByStatus(ProductStatus status) {
         try {
             HttpRequest request = HttpRequest.newBuilder()
