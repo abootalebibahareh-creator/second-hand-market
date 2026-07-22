@@ -5,8 +5,10 @@ import com.secondhand.frontend.enums.ProductStatus;
 import lombok.Getter;
 import lombok.Setter;
 
-@Setter
+import java.util.List;
+
 @Getter
+@Setter
 public class ProductDetailsForAdminResponse {
 
     private Long id;
@@ -18,11 +20,10 @@ public class ProductDetailsForAdminResponse {
     private String ownerUsername;
     private String categoryName;
     private String cityName;
-//    private List<String> imagePaths;
+    private List<String> imagePaths;
 
     //constructor
     public ProductDetailsForAdminResponse(){
 
     }
-
 }

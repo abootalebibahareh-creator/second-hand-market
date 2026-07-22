@@ -7,6 +7,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -29,4 +31,7 @@ public class ProductResponse {
     // فقط برای UI داخلی frontend
     private Integer httpStatus;
     private String message;
+
+    // آدرس تصاویر محصول
+    private List<String> imageUrls;
 }

@@ -9,6 +9,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+import java.io.IOException;
+
 public class ProductCell extends ListCell<ProductResponse> {
 
     private final HBox cardLayout = new HBox();
@@ -43,6 +45,8 @@ public class ProductCell extends ListCell<ProductResponse> {
         if (empty || item == null) {
             setText(null);
             setGraphic(null);
+            //هانا این کار رو کردم تا عکس قبلی باقی نمونه
+            imageView.setImage(null);
         } else {
             titleLabel.setText(item.getTitle());
             priceLabel.setText(String.format("%,.0f تومان", item.getPrice()));
@@ -51,15 +55,35 @@ public class ProductCell extends ListCell<ProductResponse> {
             String city = item.getCityName() != null ? item.getCityName() : "نامشخص";
             detailsLabel.setText("وضعیت: " + conditionPersian + " | شهر: " + city);
 
-            // بارگذاری تصویر پیش‌فرض
-            try {
-                Image placeholder = new Image(getClass().getResourceAsStream("/com/secondhand/frontend/images/placeholder.png"));
-                imageView.setImage(placeholder);
-            } catch (Exception e) {
-                imageView.setImage(null);
-            }
+            loadProductImage(item);
 
             setGraphic(cardLayout);
+        }
+    }
+
+    private void loadPlaceholderImage() {
+        try {
+            Image placeholder = new Image(getClass().getResourceAsStream("/com/secondhand/frontend/images/placeholder.png"));
+            imageView.setImage(placeholder);
+        } catch (Exception e) {
+            imageView.setImage(null);
+        }
+    }
+
+    private void loadProductImage(ProductResponse item) {
+
+        if (item.getImageUrls() == null || item.getImageUrls().isEmpty()) {
+            loadPlaceholderImage();
+            return;
+        }
+
+        String imageUrl = item.getImageUrls().get(0);
+        Image image = ImageLoader.loadImage(imageUrl, 100, 100);
+
+        if (image != null) {
+            imageView.setImage(image);
+        } else {
+            loadPlaceholderImage();
         }
     }
 

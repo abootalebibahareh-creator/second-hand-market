@@ -13,6 +13,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
+<?import javafx.scene.image.ImageView?>
 <BorderPane nodeOrientation="RIGHT_TO_LEFT" prefHeight="700.0" prefWidth="1366.0" style="-fx-background-color: #f5f6fa;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.secondhand.frontend.controller.ProductController">
 
    <!-- هدر -->
@@ -96,6 +97,63 @@
                               <Label style="-fx-font-size: 14px; -fx-text-fill: #57606f; -fx-font-weight: bold;" text="توضیحات آگهی" />
                               <TextArea fx:id="descriptionField" prefHeight="130.0" promptText="مشخصات، جزئیات و دلیل فروش کالا را اینجا بنویسید..." style="-fx-background-radius: 6px; -fx-border-color: #dee2e6; -fx-border-radius: 6px; -fx-font-size: 13px;" wrapText="true" />
                            </children>
+                        </VBox>
+
+                        <!-- انتخاب و نمایش تصویر -->
+                        <VBox
+                                alignment="CENTER_LEFT"
+                                spacing="10.0"
+                                nodeOrientation="RIGHT_TO_LEFT">
+
+                           <children>
+
+                              <Label
+                                      style="-fx-font-size: 14px; -fx-text-fill: #57606f; -fx-font-weight: bold;"
+                                      text="تصویر آگهی" />
+
+                              <!-- دکمه انتخاب تصویر -->
+                              <Button
+                                      mnemonicParsing="false"
+                                      onAction="#handleChooseImage"
+                                      text="انتخاب تصویر"
+                                      style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10px 25px; -fx-cursor: hand;" />
+
+                              <!-- نوار نمایش تصویر انتخاب شده -->
+                              <HBox
+                                      alignment="CENTER_LEFT"
+                                      spacing="15.0"
+                                      style="-fx-background-color: #f8f9fa; -fx-border-color: #dee2e6; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 10px;"
+                                      maxWidth="600.0">
+
+                                 <children>
+
+                                    <!-- Preview تصویر -->
+                                    <ImageView
+                                            fx:id="imagePreview"
+                                            fitHeight="80.0"
+                                            fitWidth="80.0"
+                                            preserveRatio="true" />
+
+                                    <!-- نام فایل -->
+                                    <Label
+                                            fx:id="imageNameLabel"
+                                            text=""
+                                            style="-fx-font-size: 13px; -fx-text-fill: #2c3e50;"
+                                            HBox.hgrow="ALWAYS" />
+
+                                    <!-- دکمه حذف -->
+                                    <Button
+                                            mnemonicParsing="false"
+                                            onAction="#handleRemoveImage"
+                                            text="حذف تصویر"
+                                            style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 8px 15px; -fx-cursor: hand; -fx-background-radius: 5px;" />
+
+                                 </children>
+
+                              </HBox>
+
+                           </children>
+
                         </VBox>
 
                         <!-- دکمه -->
