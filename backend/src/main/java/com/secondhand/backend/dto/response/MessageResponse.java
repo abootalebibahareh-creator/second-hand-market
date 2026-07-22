@@ -14,14 +14,14 @@ import java.time.LocalDateTime;
 public class MessageResponse {
 
     private Long messageId;
-    private Long senderId;
+    private Long currentUserId;
     private Long chatId;
-    private String senderName;
+    private String currentUserName;
     private String content;
     private LocalDateTime sentAt;
     private LocalDateTime readAt;
     private LocalDateTime editedAt;
-    private LocalDateTime deletedBySenderAt;
+    private LocalDateTime deletedAt;
 
 
 }

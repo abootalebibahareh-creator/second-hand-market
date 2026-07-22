@@ -23,8 +23,8 @@ public class ChatController {
     @PostMapping("/products/{productId}/messages")
     public ResponseEntity<MessageResponse> sendMessage(@PathVariable Long productId, @Valid @RequestBody SendMessageRequest request, @AuthenticationPrincipal CustomUserDetails customUserDetails) {
 
-        String sender = customUserDetails.getUsername();
-        MessageResponse response = chatService.sendMessage(productId,sender, request);
+        String currentUser = customUserDetails.getUsername();
+        MessageResponse response = chatService.sendMessage(productId,currentUser, request);
 
         return ResponseEntity.ok(response);
     }

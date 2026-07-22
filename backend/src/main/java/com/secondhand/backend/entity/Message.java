@@ -22,7 +22,7 @@ public class Message {
 
     @JoinColumn(name = "sender_id", nullable = false)
     @ManyToOne(fetch = FetchType.LAZY)
-    private User sender;
+    private User currentUser;
 
     @Column(nullable = false, length = 1000)
     private String content;
@@ -31,7 +31,7 @@ public class Message {
     private LocalDateTime readAt ;
     private LocalDateTime editedAt;
 
-    private LocalDateTime deletedBySenderAt;
+    private LocalDateTime deletedAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "conversation_id", nullable = false)

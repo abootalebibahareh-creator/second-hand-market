@@ -16,8 +16,8 @@ public class ConversationResponse {
     private Long chatId;
     private Long productId;
     private String productTitle;
-    private Long receiverId;
-    private String receiverName;
+    private Long otherUserId;
+    private String otherUsername;
     private String lastMessage;
     private LocalDateTime lastMessageAt;
 

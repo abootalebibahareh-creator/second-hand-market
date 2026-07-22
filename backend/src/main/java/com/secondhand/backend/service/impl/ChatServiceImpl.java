@@ -37,33 +37,33 @@ public class ChatServiceImpl implements ChatService {
 
 
     @Override
-    public MessageResponse sendMessage(Long productId, String username, SendMessageRequest request) {
+    public MessageResponse sendMessage(Long productId, String currentUser, SendMessageRequest request) {
 
 
         Product product = productRepository.findById(productId)
                 .orElseThrow(() -> new ProductNotFoundException("Product not found"));
 
 
-        User sender = product.getOwner();
-        if (!sender.isEnabled()){
-            throw new UserAlreadyBlockedException("sender is blocked");
-        }
-
-
-        User receiver = userRepository.findByUsername(username)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
-        if(!receiver.isEnabled()){
+        User owner = product.getOwner();
+        if (!owner.isEnabled()){
             throw new UserAlreadyBlockedException("User is blocked");
         }
 
-        if(receiver.getId().equals(sender.getId())){
+
+        User otherUser  = userRepository.findByUsername(currentUser)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        if(!otherUser.isEnabled()){
+            throw new UserAlreadyBlockedException("User is blocked");
+        }
+
+        if(otherUser.getId().equals(owner.getId())){
             throw new UnauthorizedChatAccessException("You cannot start a conversation for your own product");
         }
 
 
 
-        Conversation conversation = createConversation(receiver,sender,product);
-        Message message=createMessage(conversation,receiver,request);
+        Conversation conversation = createConversation(otherUser,owner,product);
+        Message message=createMessage(conversation,otherUser,request);
         //this line might be redundent,
         // however we are getthing the last message, we can get the tme of it too
         conversation.setLastMessageAt(message.getSentAt());
@@ -82,25 +82,25 @@ public class ChatServiceImpl implements ChatService {
         MessageResponse response = new MessageResponse();
 
         response.setMessageId(message.getId());
-        response.setSenderId(message.getSender().getId());
+        response.setCurrentUserId(message.getCurrentUser().getId());
         response.setChatId(message.getConversation().getChatId());
-        response.setSenderName(message.getSender().getName());
+        response.setCurrentUserName(message.getCurrentUser().getName());
         response.setContent(message.getContent());
         response.setSentAt(message.getSentAt());
         response.setReadAt(message.getReadAt());
         response.setEditedAt(message.getEditedAt());
-        response.setDeletedBySenderAt(message.getDeletedBySenderAt());
+        response.setDeletedAt(message.getDeletedAt());
         return response;
     }
-    private Conversation createConversation(User receiver,User sender, Product product){
-        Optional<Conversation> optionalConversation = conversationRepository.findByReceiverAndSenderAndProduct(receiver ,sender ,product);
+    private Conversation createConversation(User otherUser,User currentUser, Product product){
+        Optional<Conversation> optionalConversation = conversationRepository.findByOtherUserAndCurrentUserAndProduct(otherUser ,currentUser ,product);
         Conversation conversation;
         if(optionalConversation.isPresent()){
             conversation = optionalConversation.get();
         }else {
             conversation = new Conversation();
-            conversation.setReceiver(receiver);
-            conversation.setSender(sender);
+            conversation.setOtherUser(otherUser);
+            conversation.setCurrentUser(currentUser);
             conversation.setProduct(product);
             conversation.setCreatedAt(LocalDateTime.now());
 
@@ -113,14 +113,14 @@ public class ChatServiceImpl implements ChatService {
     /**
      * this methode takes the raw into and returns a filled message entity
      * @param conversation
-     * @param receiver
+     * @param otherUser
      * @param request
      * @return filled message entity
      */
-    private Message createMessage (Conversation conversation, User receiver,SendMessageRequest request ){
+    private Message createMessage (Conversation conversation, User otherUser,SendMessageRequest request ){
         Message message = new Message();
         message.setConversation(conversation);
-        message.setSender(receiver);
+        message.setCurrentUser(otherUser);
         message.setContent(request.getContent());
         message.setSentAt(LocalDateTime.now());
 
@@ -139,7 +139,7 @@ public class ChatServiceImpl implements ChatService {
 
         User user = optionalUser.get();
 
-        List<Conversation> conversations = conversationRepository.findByReceiverOrSender(user ,user);
+        List<Conversation> conversations = conversationRepository.findByOtherUserOrCurrentUser(user ,user);
 
         List<ConversationResponse> conversationResponses = new ArrayList<>();
 
@@ -147,10 +147,10 @@ public class ChatServiceImpl implements ChatService {
 
             User otherUser;
 
-            if(conversation.getReceiver().getId().equals(user.getId())){
-                otherUser = conversation.getSender();
+            if(conversation.getOtherUser().getId().equals(user.getId())){
+                otherUser = conversation.getCurrentUser();
             }else {
-                otherUser = conversation.getReceiver();
+                otherUser = conversation.getOtherUser();
             }
 
             List<Message> messages = messageRepository.findByConversationOrderBySentAtAsc(conversation);
@@ -166,8 +166,8 @@ public class ChatServiceImpl implements ChatService {
 
             response.setProductId(conversation.getProduct().getId());
             response.setProductTitle(conversation.getProduct().getTitle());
-            response.setReceiverId(otherUser.getId());
-            response.setReceiverName(otherUser.getName());
+            response.setOtherUserId(otherUser.getId());
+            response.setOtherUsername(otherUser.getName());
             response.setLastMessage(lastMessage);
             response.setLastMessageAt(conversation.getLastMessageAt());
 
@@ -197,10 +197,10 @@ public class ChatServiceImpl implements ChatService {
 
         Conversation conversation = optionalConversation.get();
 
-        boolean isReceiver = conversation.getReceiver().getId().equals(currentUser.getId());
-        boolean isSender = conversation.getSender().getId().equals(currentUser.getId());
+        boolean isOtherUser = conversation.getOtherUser().getId().equals(currentUser.getId());
+        boolean isCurrentUser = conversation.getCurrentUser().getId().equals(currentUser.getId());
 
-        if (!isReceiver && !isSender) {
+        if (!isOtherUser && !isCurrentUser) {
             throw new UnauthorizedChatAccessException("You do not have access to this conversation");
         }
 
@@ -212,8 +212,8 @@ public class ChatServiceImpl implements ChatService {
             MessageResponse messageResponse = new MessageResponse();
 
             messageResponse.setMessageId(message.getId());
-            messageResponse.setSenderId(message.getSender().getId());
-            messageResponse.setSenderName(message.getSender().getName());
+            messageResponse.setCurrentUserId(message.getCurrentUser().getId());
+            messageResponse.setCurrentUserName(message.getCurrentUser().getName());
             messageResponse.setContent(message.getContent());
             messageResponse.setSentAt(message.getSentAt());
 
@@ -242,18 +242,18 @@ public class ChatServiceImpl implements ChatService {
 
         Conversation conversation = optionalConversation.get();
 
-        boolean isReceiver = conversation.getReceiver().getId().equals(currentUser.getId());
-        boolean isSender = conversation.getSender().getId().equals(currentUser.getId());
+        boolean isOtherUser = conversation.getOtherUser().getId().equals(currentUser.getId());
+        boolean isCurrentUser = conversation.getCurrentUser().getId().equals(currentUser.getId());
 
-        if (!isReceiver && !isSender) {
+        if (!isOtherUser && !isCurrentUser) {
             throw new UnauthorizedChatAccessException("You do not have access to this conversation");
         }
 
         User otherUser;
-        if (isReceiver) {
-            otherUser = conversation.getSender();
+        if (isOtherUser) {
+            otherUser = conversation.getCurrentUser();
         } else {
-            otherUser = conversation.getReceiver();
+            otherUser = conversation.getOtherUser();
         }
 
         if (!currentUser.isEnabled()) {
@@ -266,7 +266,7 @@ public class ChatServiceImpl implements ChatService {
 
         Message message = new Message();
         message.setConversation(conversation);
-        message.setSender(currentUser);
+        message.setCurrentUser(currentUser);
         message.setContent(request.getContent());
         message.setSentAt(LocalDateTime.now());
         Message savedMessage = messageRepository.save(message);
@@ -277,8 +277,8 @@ public class ChatServiceImpl implements ChatService {
 
         MessageResponse response = new MessageResponse();
         response.setMessageId(savedMessage.getId());
-        response.setSenderId(savedMessage.getSender().getId());
-        response.setSenderName(savedMessage.getSender().getName());
+        response.setCurrentUserId(savedMessage.getCurrentUser().getId());
+        response.setCurrentUserName(savedMessage.getCurrentUser().getName());
         response.setContent(savedMessage.getContent());
         response.setSentAt(savedMessage.getSentAt());
 

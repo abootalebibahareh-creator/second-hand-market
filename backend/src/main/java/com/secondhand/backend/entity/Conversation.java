@@ -25,12 +25,12 @@ public class Conversation {
     private Product product;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "receiver", nullable = false)
-    private User receiver;
+    @JoinColumn(name = "otherUser", nullable = false)
+    private User otherUser;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "sender", nullable = false)
-    private User sender;
+    @JoinColumn(name = "currentUser", nullable = false)
+    private User currentUser;
 
     @OneToMany(mappedBy = "conversation")
     private List<Message> messages;
