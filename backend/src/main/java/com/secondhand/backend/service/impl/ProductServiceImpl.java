@@ -86,6 +86,14 @@ public class ProductServiceImpl implements ProductService {
                 .map(this::mapToResponse)
                 .toList();
     }
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getProductsByTitleOrDescription(String text) {
+        List<Product> products = productRepository.findActiveProductsByTitleOrDescription(text);
+        return products.stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
 
     // متد جدید برای دریافت آگهی‌های کاربر جاری با استفاده از مپر دقیق
     @Override
