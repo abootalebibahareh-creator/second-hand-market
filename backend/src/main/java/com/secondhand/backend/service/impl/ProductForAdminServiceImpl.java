@@ -4,6 +4,7 @@ import com.secondhand.backend.dto.response.PendingProductResponse;
 import com.secondhand.backend.dto.response.ProductDetailsForAdminResponse;
 import com.secondhand.backend.dto.request.RejectProductRequest;
 import com.secondhand.backend.dto.response.ActiveOrRejectedProductResponse;
+import com.secondhand.backend.entity.Image;
 import com.secondhand.backend.entity.Product;
 import com.secondhand.backend.enums.ProductStatus;
 import com.secondhand.backend.exception.ProductIsNotPendingException;
@@ -97,6 +98,16 @@ public class ProductForAdminServiceImpl implements ProductForAdminService {
             response.setCityName(product.getCity().getName());
             response.setCondition(product.getCondition());
 
+            List<String> imageUrls = new ArrayList<>();
+            if (product.getImages() != null) {
+                for (Image image : product.getImages()) {
+                    String imageUrl = "/uploads/products/" + image.getFileName();
+                    imageUrls.add(imageUrl);
+                }
+            }
+            response.setImageUrls(imageUrls);
+
+
             pendingProductResponses.add(response);
         }
 
@@ -126,13 +137,14 @@ public class ProductForAdminServiceImpl implements ProductForAdminService {
         response.setCategoryName(product.getCategory().getName());
         response.setCityName(product.getCity().getName());
 
-//        List<String> imagePaths = new ArrayList<>();
-//
-//        for (Image image : product.getImages()) {
-//            imagePaths.add(image.getFilePath());
-//        }
-//
-//        response.setImagePaths(imagePaths);
+        List<String> imageUrls = new ArrayList<>();
+        if (product.getImages() != null) {
+            for (Image image : product.getImages()) {
+                String imageUrl = "/uploads/products/" + image.getFileName();
+                imageUrls.add(imageUrl);
+            }
+        }
+        response.setImagePaths(imageUrls);
 
         return response;
     }

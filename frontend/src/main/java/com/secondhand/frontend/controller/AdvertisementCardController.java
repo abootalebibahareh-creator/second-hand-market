@@ -7,6 +7,7 @@ import com.secondhand.frontend.dto.response.ProductResponse;
 import com.secondhand.frontend.service.AdminService;
 import com.secondhand.frontend.service.FavoriteService;
 import com.secondhand.frontend.service.SellerRatingService;
+import com.secondhand.frontend.ui.ImageLoader;
 import com.secondhand.frontend.ui.ProductCell;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -155,12 +156,35 @@ public class AdvertisementCardController {
 
 
 
-        // بارگذاری تصویر پیش‌فرض
+        //بارگذاری تصویر آگهی
+        loadProductImage(product);
+    }
+
+    private void loadPlaceholderImage() {
+
         try {
             Image placeholder = new Image(getClass().getResourceAsStream("/com/secondhand/frontend/images/placeholder.png"));
             productImageView.setImage(placeholder);
+
         } catch (Exception e) {
             productImageView.setImage(null);
+        }
+    }
+
+    private void loadProductImage(ProductResponse product) {
+
+        if (product.getImageUrls() == null || product.getImageUrls().isEmpty()) {
+            loadPlaceholderImage();
+            return;
+        }
+
+        String imageUrl = product.getImageUrls().get(0);
+        Image image = ImageLoader.loadImage(imageUrl, 350, 350);
+
+        if (image != null) {
+            productImageView.setImage(image);
+        } else {
+            loadPlaceholderImage();
         }
     }
 

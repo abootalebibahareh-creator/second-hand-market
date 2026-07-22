@@ -1,8 +1,11 @@
 package com.secondhand.backend.controller;
 
 import com.secondhand.backend.dto.request.CreateProductRequest;
+import com.secondhand.backend.dto.request.DeleteImageRequest;
 import com.secondhand.backend.dto.request.UpdateProductRequest;
+import com.secondhand.backend.dto.response.DeleteImageResponse;
 import com.secondhand.backend.dto.response.ProductResponse;
+import com.secondhand.backend.dto.response.UploadImagesResponse;
 import com.secondhand.backend.enums.ProductStatus;
 import com.secondhand.backend.security.CustomUserDetails;
 import com.secondhand.backend.service.ProductService;
@@ -12,7 +15,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -79,6 +84,30 @@ public class ProductController {
         ProductResponse response = productService.updateProduct(id, username, request);
         return ResponseEntity.ok(response);
     }
+
+    @PostMapping("/{id}/images")
+    public ResponseEntity<UploadImagesResponse> uploadImages(
+            @PathVariable Long id,
+            @RequestParam("files") List<MultipartFile> files,
+            @AuthenticationPrincipal CustomUserDetails userDetails) throws IOException {
+
+        List<String> imageUrls = productService.uploadImages(id, userDetails.getUsername(), files);
+        UploadImagesResponse response = new UploadImagesResponse(200, "Images uploaded successfully", imageUrls);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{productId}/images")
+    public ResponseEntity<DeleteImageResponse> deleteImage(
+            @PathVariable Long productId,
+            @RequestBody DeleteImageRequest request,
+            @AuthenticationPrincipal CustomUserDetails userDetails) {
+
+        DeleteImageResponse response =productService.deleteImage(productId, userDetails.getUsername(), request.getImageUrl());
+
+        return ResponseEntity.ok(response);
+    }
+
 
 }
 

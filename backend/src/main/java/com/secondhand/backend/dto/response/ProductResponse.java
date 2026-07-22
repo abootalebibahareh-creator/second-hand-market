@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -27,4 +29,6 @@ public class ProductResponse {
 
     private Long cityId;
     private String cityName;
+
+    private List<String> imageUrls;
 }

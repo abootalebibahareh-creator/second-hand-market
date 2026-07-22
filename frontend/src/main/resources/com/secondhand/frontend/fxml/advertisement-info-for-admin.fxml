@@ -15,11 +15,8 @@
     <children>
           <AnchorPane layoutX="14.0" layoutY="67.0" prefHeight="564.0" prefWidth="722.0">
               <children>
-                  <ImageView fitHeight="551.0" fitWidth="543.0" layoutX="97.0" pickOnBounds="true" preserveRatio="true">
-                      <image>
-                          <Image url="@../images/file_000000005cbc71f4afb8a07f5cb528fa.png" />
-                      </image>
-            </ImageView>
+                  <ImageView
+                          fx:id="productImageView" fitHeight="551.0" fitWidth="543.0" layoutX="97.0" pickOnBounds="true" preserveRatio="true" />
               </children>
           </AnchorPane>
           <AnchorPane layoutX="730.0" layoutY="67.0" prefHeight="604.0" prefWidth="606.0">

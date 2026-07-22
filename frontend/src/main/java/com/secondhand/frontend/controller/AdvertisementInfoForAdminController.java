@@ -11,6 +11,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -52,6 +54,9 @@ public class AdvertisementInfoForAdminController {
     @FXML
     private Label errorLabel2;
 
+    @FXML
+    private ImageView productImageView;
+
     private ProductDetailsForAdminResponse product;
 
     private final AdminService adminService = new AdminService();
@@ -75,6 +80,38 @@ public class AdvertisementInfoForAdminController {
         ownerUsernameLabel.setText(product.getOwnerUsername());
         categoryLabel.setText(product.getCategoryName());
         cityLabel.setText(product.getCityName());
+
+        loadProductImage(product);
+    }
+
+    private void loadProductImage(ProductDetailsForAdminResponse product) {
+
+        if (product.getImagePaths() == null || product.getImagePaths().isEmpty()) {
+            loadPlaceholderImage();
+            return;
+        }
+
+        String imageUrl = product.getImagePaths().get(0);
+        Image image = com.secondhand.frontend.ui.ImageLoader.loadImage(imageUrl, 540, 550);
+
+        if (image != null) {
+            productImageView.setImage(image);
+        } else {
+            loadPlaceholderImage();
+        }
+    }
+
+
+
+    private void loadPlaceholderImage() {
+
+        try {
+            Image placeholder = new Image(getClass().getResourceAsStream("/com/secondhand/frontend/images/placeholder.png"));
+            productImageView.setImage(placeholder);
+
+        } catch (Exception e) {
+            productImageView.setImage(null);
+        }
     }
 
     public void loadProduct(Long id){
