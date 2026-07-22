@@ -12,23 +12,24 @@
     <children>
           <AnchorPane prefHeight="786.0" prefWidth="779.0">
               <children>
-                  <ImageView fitHeight="525.0" fitWidth="561.0" layoutX="158.0" layoutY="95.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="525.0" fitWidth="561.0" layoutX="73.0" layoutY="80.0" pickOnBounds="true" preserveRatio="true">
                       <image>
                           <Image url="@../images/file_000000005cbc71f4afb8a07f5cb528fa.png" />
                       </image>
             </ImageView>
               </children>
           </AnchorPane>
-      <AnchorPane layoutX="795.0" layoutY="88.0" prefHeight="586.0" prefWidth="427.0">
+      <AnchorPane layoutX="710.0" layoutY="100.0" prefHeight="586.0" prefWidth="565.0">
          <children>
-            <Button fx:id="usersButton" layoutX="92.0" layoutY="42.0" mnemonicParsing="false" onAction="#handleUsers" prefHeight="90.0" prefWidth="262.0" styleClass="admin-button" text="Users" textFill="#817a00cf" />
-            <Button fx:id="advertisementButton" layoutX="92.0" layoutY="154.0" mnemonicParsing="false" onAction="#handleAdvertisement" prefHeight="90.0" prefWidth="262.0" styleClass="admin-button" text="Pending Advertisement">
+            <Button fx:id="usersButton" layoutX="344.0" layoutY="37.0" mnemonicParsing="false" onAction="#handleUsers" prefHeight="90.0" prefWidth="244.0" styleClass="admin-button" text="Users" textFill="#817a00cf" />
+            <Button fx:id="advertisementButton" layoutX="57.0" layoutY="37.0" mnemonicParsing="false" onAction="#handleAdvertisement" prefHeight="90.0" prefWidth="244.0" styleClass="admin-button" text="Pending Advertisement">
                <font>
                   <Font size="36.0" />
                </font>
             </Button>
-            <Button fx:id="logOut" layoutX="92.0" layoutY="386.0" mnemonicParsing="false" onAction="#handleLogOut" prefHeight="90.0" prefWidth="262.0" styleClass="admin-button" text="Log Out" textFill="#bc1600" />
-            <Button fx:id="categoryButton" layoutX="92.0" layoutY="268.0" mnemonicParsing="false" onAction="#handleCategoryButton" prefHeight="90.0" prefWidth="262.0" styleClass="admin-button" text="Category" textFill="#7e5800cf" />
+            <Button fx:id="logOut" layoutX="179.0" layoutY="293.0" mnemonicParsing="false" onAction="#handleLogOut" prefHeight="90.0" prefWidth="244.0" styleClass="admin-button" text="Log Out" textFill="#bc1600" />
+            <Button fx:id="categoryButton" layoutX="344.0" layoutY="160.0" mnemonicParsing="false" onAction="#handleCategoryButton" prefHeight="90.0" prefWidth="244.0" styleClass="admin-button" text="Category" textFill="#7e5800cf" />
+            <Button fx:id="reportButtin" layoutX="57.0" layoutY="160.0" mnemonicParsing="false" onAction="#handleReportButton" prefHeight="90.0" prefWidth="244.0" styleClass="admin-button" text="Report" textFill="#7e5800cf" />
          </children>
       </AnchorPane>
     </children>

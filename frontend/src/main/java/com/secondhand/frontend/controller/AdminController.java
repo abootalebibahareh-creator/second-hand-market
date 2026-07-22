@@ -76,4 +76,17 @@ public class AdminController {
         stage.setScene(new Scene(root));
         stage.show();
     }
+
+    public void handleReportButton(ActionEvent event){
+        Parent root = null;
+        try {
+            root = FXMLLoader.load(getClass().getResource("/com/secondhand/frontend/fxml/report-for-admin.fxml"));
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
+        }
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.show();
+    }
 }
