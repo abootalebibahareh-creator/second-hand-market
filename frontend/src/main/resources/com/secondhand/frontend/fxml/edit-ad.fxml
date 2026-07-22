@@ -7,7 +7,8 @@
 <?import javafx.scene.layout.*?>
 
 
-    <BorderPane nodeOrientation="RIGHT_TO_LEFT" prefHeight="700.0" prefWidth="1366.0" style="-fx-background-color: #f5f6fa;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.secondhand.frontend.controller.EditAdController">
+<?import javafx.scene.image.ImageView?>
+<BorderPane nodeOrientation="RIGHT_TO_LEFT" prefHeight="700.0" prefWidth="1366.0" style="-fx-background-color: #f5f6fa;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.secondhand.frontend.controller.EditAdController">
 
     <!-- هدر -->
     <top>
@@ -90,6 +91,66 @@
                                         <Label style="-fx-font-size: 14px; -fx-text-fill: #57606f; -fx-font-weight: bold;" text="توضیحات آگهی" />
                                         <TextArea fx:id="descriptionField" prefHeight="130.0" promptText="مشخصات، جزئیات و دلیل فروش کالا را اینجا بنویسید..." style="-fx-background-radius: 6px; -fx-border-color: #dee2e6; -fx-border-radius: 6px; -fx-font-size: 13px;" wrapText="true" />
                                     </children>
+                                </VBox>
+
+                                <!-- تصویر آگهی -->
+                                <VBox
+                                        alignment="CENTER"
+                                        spacing="10.0"
+                                        nodeOrientation="RIGHT_TO_LEFT">
+
+                                    <children>
+
+                                        <Label
+                                                style="-fx-font-size: 14px; -fx-text-fill: #57606f; -fx-font-weight: bold;"
+                                                text="تصویر آگهی" />
+
+                                        <!-- نمایش تصویر -->
+                                        <HBox
+                                                alignment="CENTER"
+                                                prefHeight="220.0"
+                                                prefWidth="760.0"
+                                                style="-fx-background-color: #f8f9fa; -fx-background-radius: 8px; -fx-border-color: #dee2e6; -fx-border-radius: 8px;">
+
+                                            <children>
+
+                                                <ImageView
+                                                        fx:id="productImageView"
+                                                        fitHeight="200.0"
+                                                        fitWidth="300.0"
+                                                        preserveRatio="true" />
+
+                                            </children>
+
+                                        </HBox>
+
+                                        <!-- دکمه های تصویر -->
+                                        <HBox
+                                                alignment="CENTER"
+                                                spacing="10.0">
+
+                                            <children>
+
+                                                <Button
+                                                        fx:id="chooseImageButton"
+                                                        mnemonicParsing="false"
+                                                        onAction="#handleChooseImage"
+                                                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10px 25px; -fx-cursor: hand;"
+                                                        text="انتخاب تصویر" />
+
+                                                <Button
+                                                        fx:id="deleteImageButton"
+                                                        mnemonicParsing="false"
+                                                        onAction="#handleDeleteImage"
+                                                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10px 25px; -fx-cursor: hand;"
+                                                        text="حذف تصویر" />
+
+                                            </children>
+
+                                        </HBox>
+
+                                    </children>
+
                                 </VBox>
 
                                 <!-- دکمه -->

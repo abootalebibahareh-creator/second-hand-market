@@ -9,10 +9,15 @@ import com.secondhand.frontend.dto.response.CityOptionResponse;
 import com.secondhand.frontend.dto.response.ProductResponse;
 import com.secondhand.frontend.enums.ProductCondition;
 import com.secondhand.frontend.service.ProductService;
+import com.secondhand.frontend.session.SessionManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.util.List;
 
 public class ProductController {
@@ -22,6 +27,11 @@ public class ProductController {
     @FXML private ComboBox<ProductCondition> conditionComboBox;
     @FXML private ComboBox<CategoryOptionResponse> categoryComboBox;
     @FXML private ComboBox<CityOptionResponse> cityComboBox;
+    @FXML private ImageView imagePreview;
+    @FXML private Label imageNameLabel;
+
+    private File selectedImage;
+
 
     private final ProductService productService = new ProductService();
 
@@ -126,13 +136,23 @@ public class ProductController {
             request.setCategoryId(categoryId);
             request.setCityId(cityId);
 
-            // ۴. ارسال به سرویس
             ProductResponse response = productService.createProduct(request);
 
-            // ۵. مدیریت پاسخ
             if (response.getHttpStatus() == 201) {
-                showAlert(Alert.AlertType.INFORMATION, "موفقیت", "آگهی شما با موفقیت ثبت شد و در انتظار تایید است.");
+                // اگر کاربر عکس انتخاب کرده باشد
+                if (selectedImage != null) {
+
+                    boolean imageUploaded = productService.uploadImage(response.getId(), selectedImage);
+
+                    if (!imageUploaded) {
+                        showAlert(Alert.AlertType.WARNING, "هشدار", "آگهی ثبت شد اما آپلود تصویر با مشکل مواجه شد.");
+                        return;
+                    }
+                }
+
+                showAlert(Alert.AlertType.INFORMATION, "موفقیت", "آگهی و تصویر با موفقیت ثبت شدند و آگهی در انتظار تایید است.");
                 clearFields();
+
             } else {
                 showAlert(Alert.AlertType.ERROR, "خطا در ثبت", response.getMessage());
             }
@@ -157,6 +177,9 @@ public class ProductController {
         conditionComboBox.getSelectionModel().clearSelection();
         cityComboBox.getSelectionModel().clearSelection();
         categoryComboBox.getSelectionModel().clearSelection();
+        selectedImage = null;
+        imagePreview.setImage(null);
+        imageNameLabel.setText("");
     }
 
     @FXML
@@ -172,5 +195,51 @@ public class ProductController {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    private void handleChooseImage() {
+
+        // فقط اجازه انتخاب یک تصویر را می‌دهیم
+        if (selectedImage != null) {
+            showAlert(Alert.AlertType.WARNING, "تصویر انتخاب شده", "برای هر آگهی فقط یک تصویر می‌توانید انتخاب کنید. ابتدا تصویر فعلی را حذف کنید.");
+            return;
+        }
+
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("انتخاب تصویر آگهی");
+
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg"));
+
+        Stage stage = (Stage) titleField.getScene().getWindow();
+
+        File image = fileChooser.showOpenDialog(stage);
+
+        if (image != null) {
+            selectedImage = image;
+
+            // نمایش عکس
+            Image previewImage = new Image(image.toURI().toString(), 150, 150, true, true);
+
+            imagePreview.setImage(previewImage);
+
+            // نمایش نام فایل
+            imageNameLabel.setText(image.getName());
+
+            System.out.println("Selected image: " + image.getAbsolutePath());
+        }
+    }
+
+    @FXML
+    private void handleRemoveImage() {
+        selectedImage = null;
+        // حذف عکس از Preview
+        imagePreview.setImage(null);
+        // پاک کردن نام فایل
+        imageNameLabel.setText("");
+
+        System.out.println("Selected image removed.");
+    }
+
+
 
 }

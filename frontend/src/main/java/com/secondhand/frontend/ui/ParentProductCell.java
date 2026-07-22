@@ -2,6 +2,7 @@ package com.secondhand.frontend.ui;
 
 import com.secondhand.frontend.dto.response.ProductResponse;
 import com.secondhand.frontend.enums.ProductCondition;
+import com.secondhand.frontend.session.SessionManager;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.image.Image;
@@ -10,6 +11,13 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.io.ByteArrayInputStream;
 
 public class ParentProductCell extends ListCell<ProductResponse> {
 
@@ -64,8 +72,37 @@ public class ParentProductCell extends ListCell<ProductResponse> {
             imageView.setImage(null);
         }
 
+        loadProductImage(item);
         updateExtraContent(item);
         setGraphic(cardLayout);
+    }
+
+    private void loadPlaceholderImage() {
+
+        try {
+
+            Image placeholder = new Image(getClass().getResourceAsStream("/com/secondhand/frontend/images/placeholder.png"));
+            imageView.setImage(placeholder);
+        } catch (Exception e) {
+            imageView.setImage(null);
+        }
+    }
+
+    private void loadProductImage(ProductResponse item) {
+
+        if (item.getImageUrls() == null || item.getImageUrls().isEmpty()) {
+            loadPlaceholderImage();
+            return;
+        }
+
+        String imageUrl = item.getImageUrls().get(0);
+        Image image = ImageLoader.loadImage(imageUrl , 100 ,100);
+
+        if (image != null) {
+            imageView.setImage(image);
+        } else {
+            loadPlaceholderImage();
+        }
     }
 
     protected void updateExtraContent(ProductResponse item) {

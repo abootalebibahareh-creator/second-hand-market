@@ -2,26 +2,28 @@ package com.secondhand.backend.service.impl;
 
 import com.secondhand.backend.dto.request.CreateProductRequest;
 import com.secondhand.backend.dto.request.UpdateProductRequest;
+import com.secondhand.backend.dto.response.DeleteImageResponse;
 import com.secondhand.backend.dto.response.ProductResponse;
-import com.secondhand.backend.entity.Category;
-import com.secondhand.backend.entity.City;
-import com.secondhand.backend.entity.Product;
+import com.secondhand.backend.entity.*;
 import com.secondhand.backend.enums.ProductStatus;
-import com.secondhand.backend.entity.User;
-import com.secondhand.backend.exception.CategoryNotFoundException;
-import com.secondhand.backend.exception.CityNotFoundException;
-import com.secondhand.backend.exception.DuplicateProductException;
-import com.secondhand.backend.exception.UserNotFoundException;
-import com.secondhand.backend.repository.CategoryRepository;
-import com.secondhand.backend.repository.CityRepository;
-import com.secondhand.backend.repository.ProductRepository;
-import com.secondhand.backend.repository.UserRepository;
+import com.secondhand.backend.exception.*;
+import com.secondhand.backend.repository.*;
+import com.secondhand.backend.service.FileStorageService;
 import com.secondhand.backend.service.ProductService;
 import lombok.AllArgsConstructor;
+import org.springframework.security.core.parameters.P;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @AllArgsConstructor
@@ -31,6 +33,8 @@ public class ProductServiceImpl implements ProductService {
     private final UserRepository userRepository;
     private final CategoryRepository categoryRepository;
     private final CityRepository cityRepository;
+    private final ImageRepository imageRepository;
+    private final FileStorageService fileStorageService;
 
     @Override
     @Transactional
@@ -161,6 +165,15 @@ public class ProductServiceImpl implements ProductService {
             response.setCityName(product.getCity().getName());
         }
 
+        List<String> imageUrls = new ArrayList<>();
+        if (product.getImages() != null) {
+            for (Image image : product.getImages()) {
+                String imageUrl = "/uploads/products/" + image.getFileName();
+                imageUrls.add(imageUrl);
+            }
+        }
+        response.setImageUrls(imageUrls);
+
         return response;
     }
 
@@ -172,6 +185,92 @@ public class ProductServiceImpl implements ProductService {
         return mapToResponse(product);
     }
 
+    @Override
+    public List<String> uploadImages(Long productId, String username, List<MultipartFile> files) throws IOException {
+        Product product = productRepository.findById(productId).orElse(null);
+
+        if (product == null) {
+            throw new ProductNotFoundException("Product not found");
+        }
+
+        String ownerUsername = product.getOwner().getUsername();
+
+        if (!ownerUsername.equals(username)) {
+            throw new CannotAccessThisAdException("You are not allowed to upload images for this product");
+        }
+
+        List<String> imageUrls = new ArrayList<>();
+        for (MultipartFile file : files) {
+
+            //فایل داخل پوشه ی مربوطه ذخیره میشه و اسم فایل برگردونده میشه که البته یک اسم رندوم هست
+            String fileName = fileStorageService.saveFile(file);
+
+            Image image = new Image();
+            image.setFileName(fileName);
+            image.setFilePath("uploads/products/" + fileName);
+            image.setContentType(file.getContentType());//نوع فایل
+            image.setFileSize(file.getSize());
+            image.setProduct(product);
+
+            imageRepository.save(image);
+
+            String imageUrl = "/uploads/products/" + fileName;
+            imageUrls.add(imageUrl);
+        }
+
+        return imageUrls;
+    }
+
+    @Override
+    public DeleteImageResponse deleteImage(Long productId, String username, String imageUrl) {
+
+        Optional<Product> optionalProduct = productRepository.findById(productId);
+        if(optionalProduct.isEmpty()){
+            throw new ProductNotFoundException("Product not found");
+        }
+
+        Product product = optionalProduct.get();
+
+        Optional<User> optionalUser = userRepository.findByUsername(username);
+        if(optionalProduct.isEmpty()){
+            throw new UsernameNotFoundException("Username not found");
+        }
+
+        User user = optionalUser.get();
+
+        if(!product.getOwner().getId().equals(user.getId())){
+            throw new CannotAccessThisAdException("You can not access this Ad");
+        }
+
+        String fileName = imageUrl.substring(imageUrl.lastIndexOf("/") + 1);
+
+        Optional<Image> optionalImage = imageRepository.findByFileName(fileName);
+        if(optionalImage.isEmpty()){
+            throw new ImageNotFoundException("Image not found");
+        }
+
+        Image image = optionalImage.get();
+
+        if (!image.getProduct().getId().equals(productId)) {
+            throw new CannotAccessThisAdException("This image does not belong to this product");
+        }
+
+        Path filePath = Paths.get("uploads/products").resolve(fileName);
+
+        try {
+            Files.deleteIfExists(filePath);
+        } catch (IOException e) {
+            throw new CannotRemoveFileException("Can not remove file");
+        }
+
+        imageRepository.delete(image);
+
+        DeleteImageResponse response = new DeleteImageResponse();
+        response.setStatus(200);
+        response.setMessage("Image deleted successfully");
+
+        return response;
+    }
 
     @Override
     @Transactional
