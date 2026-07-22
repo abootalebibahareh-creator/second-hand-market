@@ -1,9 +1,11 @@
-# Minimall project
+حتماً. ترجمه‌ی دقیق همان نسخه‌ی ویرایش‌شده، با حفظ ساختار و جزئیات:
+
+# Minimall Project
 
 ## Team Members
 
-- **Bahareh Aboutalebi**
-- **Hana Puya**
+* **Bahareh Aboutalebi**
+* **Hana Puya**
 
 ---
 
@@ -11,12 +13,12 @@
 
 **Second-Hand Market (MiniMall)** is a platform for creating, managing, and browsing second-hand product listings.
 
-The goal of this project is to provide a simple and practical marketplace where users can list their items for sale, while other users can browse, search, filter, and interact with available listings.
+The goal of this project is to provide a simple and practical online marketplace where users can list their items for sale, while other users can browse, search, filter, and interact with available listings.
 
 The project consists of two main parts:
 
-- **Backend** — Responsible for business logic, data management, authentication, authorization, and API services.
-- **Frontend** — A JavaFX desktop application that provides the graphical user interface.
+* **Backend** — Responsible for business logic, data management, authentication, authorization, and providing API services.
+* **Frontend** — A JavaFX desktop application that provides the graphical user interface.
 
 The Backend and Frontend are developed separately and communicate with each other through APIs.
 
@@ -25,20 +27,20 @@ The Backend and Frontend are developed separately and communicate with each othe
 ## Technologies Used
 
 | Part                 | Technology           |
-|----------------------|----------------------|
+| -------------------- | -------------------- |
 | Programming Language | Java 17              |
-| Backend Framework    | Spring Boot         |
+| Backend Framework    | Spring Boot          |
 | Security             | Spring Security      |
 | Authentication       | JWT (JSON Web Token) |
 | ORM                  | Hibernate / JPA      |
 | Database             | SQLite               |
-| Backend Build Tool   | Maven Wrapper         |
+| Backend Build Tool   | Maven Wrapper        |
 | Frontend Framework   | JavaFX               |
 | UI Design            | FXML                 |
-| UI Styling           | CSS                   |
-| UI Design Tool       | Scene Builder           |
-| Frontend Build Tool  | Maven                 |
-| IDE                  | IntelliJ IDEA          |
+| UI Styling           | CSS                  |
+| UI Design Tool       | Scene Builder        |
+| Frontend Build Tool  | Maven                |
+| IDE                  | IntelliJ IDEA        |
 
 ---
 
@@ -46,13 +48,13 @@ The Backend and Frontend are developed separately and communicate with each othe
 
 The following tools are required to run the project:
 
-- **Java 17 (JDK 17 recommended)**
-- **IntelliJ IDEA**
-- **Maven 3.9.16** for running the Frontend
+* **Java 17 (JDK 17 is recommended)**
+* **IntelliJ IDEA**
+* **Maven 3.9.16** for running the Frontend
 
 ### Maven Requirements
 
-The Backend project includes a **Maven Wrapper**, so Maven does not need to be installed separately to build and run the Backend.
+The Backend project includes a **Maven Wrapper**; therefore, Maven does not need to be installed separately to build and run the Backend.
 
 The Frontend project does not include a Maven Wrapper. Therefore, **Maven 3.9.16** must be installed on the system to build and run the Frontend.
 
@@ -60,7 +62,7 @@ The Frontend project does not include a Maven Wrapper. Therefore, **Maven 3.9.16
 
 ---
 
-# Installation and Run
+# Installation and Running the Project
 
 ## 1. Run the Backend
 
@@ -72,11 +74,11 @@ Follow these steps to run the Backend:
 4. Run the Spring Boot application.
 5. Wait until the Backend starts successfully.
 
-Once the Backend is running, the required APIs will be available for the Frontend.
+Once the Backend is running, the APIs required by the Frontend will be available.
 
 ### Using Maven Wrapper
 
-The Backend can be built using the included Maven Wrapper.
+The Backend can be built using the Maven Wrapper included in the project.
 
 On Windows:
 
@@ -90,9 +92,9 @@ On Linux or macOS:
 ./mvnw clean install
 ```
 
-The Backend application can then be run from IntelliJ IDEA.
+The Backend application can then be run through IntelliJ IDEA.
 
-> **Note:** The Backend project includes a Maven Wrapper, so installing Maven separately is not required for the Backend.
+> **Note:** The Backend project includes a Maven Wrapper; therefore, Maven does not need to be installed separately to run the Backend.
 
 ---
 
@@ -102,7 +104,7 @@ The project uses **SQLite** as its database management system.
 
 When the Backend is started for the first time, the SQLite database is automatically created and initialized.
 
-No separate database server is required.
+No separate database server needs to be installed or run.
 
 This makes the project easier to set up and run because users do not need to install or configure an external database server.
 
@@ -130,9 +132,9 @@ After the Frontend starts successfully, users can interact with the system throu
 
 ---
 
-## Complete Project Execution Flow
+# Complete Project Execution Flow
 
-The complete system should be executed in the following order:
+The system should be executed in the following order:
 
 ```text
 1. Run the Backend
@@ -162,86 +164,102 @@ Users can create a new account through the **Register** feature after running th
 
 ## User Management and Authentication
 
-- User registration
-- User login
-- User authentication
-- JWT-based authentication
-- User profile management
-- Editing personal information
-- Password change functionality
-- Password encryption
-- Input data validation
-- Exception handling
-- Global exception handling
-- Support for different user roles, including regular users and system administrators
+* User registration
+* User login
+* User authentication
+* JWT-based authentication
+* User profile management
+* Editing personal information
+* Password change functionality
+* Password encryption
+* Input data validation
+* Exception handling
+* Global exception handling
+* Support for different user roles, including regular users and system administrators
 
 ---
 
 ## Product Listing Management
 
-- Creating product listings
-- Viewing product listings
-- Editing product listings
-- Deleting product listings
-- Marking products as "Sold".
-- Managing product information
-- Displaying listing details
-- Managing listing availability status
-- Approving product listings by the system administrator
-- Rejecting product listings by the system administrator
+* Creating product listings
+* Viewing product listings
+* Editing product listings
+* Deleting product listings
+* Marking products as "Sold"
+* Managing product information
+* Displaying listing details
+* Managing listing status
+* Approving product listings by the system administrator
+* Rejecting product listings by the system administrator
+* Viewing listing details by the system administrator
+* Creating images for listings
+* Adding images to listings
+* Deleting images from listings when editing a listing
 
 ---
 
 ## Product Categories
 
-- Creating product categories
-- Associating listings with their corresponding categories
-- Viewing products by category
+* Creating product categories
+* Associating listings with their corresponding categories
+* Viewing products by category
+* Adding different types of categories by the system administrator
+* Managing categories by the system administrator
 
 ---
 
 ## Search and Filtering
 
-- Searching for product listings
-- Filtering listings based on different criteria
-- Advanced search and filtering for finding desired products
+* Searching for product listings
+* Filtering listings based on different criteria
+* Advanced search and filtering for finding desired products
 
 ---
 
 ## Favorites
 
-- Adding listings to the favorites list
-- Removing listings from the favorites list
-- Viewing the user's favorite listings
+* Adding listings to the favorites list
+* Removing listings from the favorites list
+* Viewing the user's favorite listings
 
 ---
 
 ## Seller Rating
 
-- Rating sellers
-- Assigning ratings from 1 to 5
-- Validating rating values
-- Preventing duplicate ratings from the same user for the same listing
+* Rating sellers
+* Assigning ratings from 1 to 5
+* Validating rating values
+* Preventing duplicate ratings from the same user for the same listing
 
 ---
 
 ## Administrator Management
 
-- Supporting the `ADMIN` role
-- Viewing and managing users
-- Blocking users
-- Unblocking users
-- Approving product listings
-- Rejecting product listings
+* Supporting the `ADMIN` role
+* Viewing and managing users
+* Blocking users
+* Unblocking users
+* Approving product listings
+* Rejecting product listings
+* Viewing listing details
+* Adding and managing categories
+
+---
+
+## Conversations
+
+* Implementing the Conversation section
+* Implementing the Backend for the Conversation section
+* Providing the infrastructure for communication and conversations between users
 
 ---
 
 ## User Interface
 
-- Graphical user interface built with JavaFX
-- Application pages designed using FXML
-- CSS-based user interface styling
-- Communication between Frontend and Backend through APIs
+* Graphical user interface built with JavaFX
+* Application pages designed using FXML
+* CSS-based user interface styling
+* Communication between the Frontend and Backend through APIs
 
 ---
 
@@ -251,49 +269,56 @@ Users can create a new account through the **Register** feature after running th
 
 ### Completed Responsibilities
 
-- Implemented the User section
-- Implemented user registration and login
-- Implemented authentication and Spring Security
-- Implemented JWT-based authentication
-- Implemented user profile management
-- Implemented password change functionality
-- Implemented input data validation
-- Implemented exception handling and `GlobalExceptionHandler`
-- Managed user roles (`USER` and `ADMIN`)
-- Implemented administrator management features, including:
-  - Viewing users
-  - Blocking users
-  - Unblocking users
-- Implemented product listing approval and rejection functionality
-- Implemented seller rating functionality
-- Implemented the functionality to add and remove listings from the favorites list
+* Implemented the User section
+* Implemented user registration and login
+* Implemented authentication and Spring Security
+* Implemented JWT-based authentication
+* Implemented user profile management
+* Implemented password change functionality
+* Implemented input data validation
+* Implemented exception handling and `GlobalExceptionHandler`
+* Managed user roles (`USER` and `ADMIN`)
+* Implemented administrator user management features, including:
+
+  * Viewing users
+  * Blocking users
+  * Unblocking users
+* Implemented product listing approval and rejection functionality
+* Implemented the functionality for the system administrator to view listing details
+* Implemented the functionality for creating images for listings
+* Implemented the functionality for adding and deleting listing images when editing a listing
+* Implemented the functionality for adding different types of categories and managing them by the system administrator
+* Implemented the Backend for the Conversation section
+* Implemented seller rating functionality
+* Implemented the functionality to add and remove listings from the favorites list
 
 ---
 
-## 👩🏻‍💻 Hana Pouya / Product
+## 👩🏻‍💻 Hana Puya / Product
 
 ### Completed Responsibilities
 
-- Implemented the Product section
-- Implemented the `Product` Entity
-- Implemented the `Category` Entity
-- Implemented the `Conversation` Entity
-- Implemented the relationship between products and categories
-- Implemented the relationship between products and cities
-- Implemented the relationship between products and product status and condition
-- Implemented features related to product listings and product categories
-- Implemented Create Listing functionality
-- Implemented Edit Listing functionality
-- Implemented Delete Listing functionality
-- Implemented mard Listing as Sold functionality
-- Implemented functionality for other users to view product listings
-- Implemented functionality for other users to view product details
-- Implemented listing search functionality
-
+* Implemented the Product section
+* Implemented the `Product` Entity
+* Implemented the `Category` Entity
+* Implemented the relationship between products and categories
+* Implemented the relationship between products and cities
+* Implemented the relationship between products and product status and condition
+* Implemented features related to product listings and product categories
+* Implemented Create Listing functionality
+* Implemented Edit Listing functionality
+* Implemented Delete Listing functionality
+* Implemented Mark Listing as Sold functionality
+* Implemented functionality for other users to view product listings
+* Implemented functionality for other users to view product details
+* Implemented listing search functionality
 
 ---
+
 ### Shared Responsibilities
-- Implemented the conversation section
+
+* Implemented the Conversation section
+
 ---
 
 # Repository Structure
@@ -312,28 +337,25 @@ second-hand-market/
 ├── frontend/
 │   ├── src/
 │   └── pom.xml
-│   
 │
 └── README.md
 ```
 
-### Directory Description
+### Directory and File Description
 
-| Directory / File | Description |
-|---|---|
-| `backend/` | Contains the Spring Boot Backend application |
-| `frontend/` | Contains the JavaFX Frontend application |
-| `docs/` | Contains project documentation and UI screenshots |
-| `project-report.pdf` | Project report |
-| `README.md` | Project documentation and setup instructions |
+| Directory / File | Description                                  |
+| ---------------- | -------------------------------------------- |
+| `backend/`       | Contains the Spring Boot Backend application |
+| `frontend/`      | Contains the JavaFX Frontend application     |
+| `README.md`      | Project documentation and setup instructions |
 
-This is the project's documentation. user interface screenshots of different sections of the application are placed in the image folder.
+This README contains the project documentation.
 
 ---
 
 # System Architecture
 
-The project follows a Client-Server architecture:
+The project follows a **Client-Server** architecture:
 
 ```text
 ┌─────────────────────┐
@@ -360,15 +382,15 @@ The project follows a Client-Server architecture:
 └─────────────────────┘
 ```
 
-The Frontend sends requests to the Backend through APIs. The Backend processes requests, applies business logic and security rules, and communicates with the SQLite database using Hibernate/JPA.
+The Frontend sends requests to the Backend through APIs. The Backend processes the requests, applies business logic and security rules, and communicates with the SQLite database through Hibernate/JPA.
 
 ---
 
 # Notes
 
-- The Backend must be running before starting the Frontend.
-- JDK 17 is required for the project.
-- Maven is required for the Frontend because the Frontend project does not include a Maven Wrapper.
-- The Backend includes a Maven Wrapper and does not require a separate Maven installation.
-- The SQLite database is automatically created when the Backend is started.
-- Users can create their own accounts using the Register feature.
+* The Backend must be running before starting the Frontend.
+* JDK 17 is required to run the project.
+* Maven is required for the Frontend because the Frontend project does not include a Maven Wrapper.
+* The Backend project includes a Maven Wrapper and does not require Maven to be installed separately.
+* The SQLite database is automatically created when the Backend is started.
+* Users can create their own accounts using the Register feature.
