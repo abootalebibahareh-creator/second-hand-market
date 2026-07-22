@@ -61,6 +61,11 @@ public class HomeController {
         navigate(event, "/com/secondhand/frontend/fxml/create-ad.fxml");
     }
 
+    @FXML
+    public void handleChatButton(ActionEvent event) {
+        navigate(event, "/com/secondhand/frontend/fxml/chat-room.fxml");
+    }
+
     // متد کمکی برای جابه‌جایی بین صفحات جهت جلوگیری از تکرار کد (DRY Principle)
     private void navigate(ActionEvent event, String fxmlPath) {
         try {

@@ -19,17 +19,23 @@ public class Message {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+
     @JoinColumn(name = "sender_id", nullable = false)
-    private User sender;
+    @ManyToOne(fetch = FetchType.LAZY)
+    private User currentUser;
 
     @Column(nullable = false, length = 1000)
     private String content;
 
-    private LocalDateTime sentAt;
+    private LocalDateTime sentAt ;
+    private LocalDateTime readAt ;
+    private LocalDateTime editedAt;
+
+    private LocalDateTime deletedAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "conversation_id")
+    @JoinColumn(name = "conversation_id", nullable = false)
     private Conversation conversation;
+
 
 }

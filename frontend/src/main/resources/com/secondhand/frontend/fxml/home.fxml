@@ -32,7 +32,7 @@
 
             <Button fx:id="createAdButton" mnemonicParsing="false" onAction="#handleCreateAd" text="ثبت آگهی" />
 
-            <Button fx:id="chatButton" mnemonicParsing="false" text="Chat" />
+            <Button fx:id="chatButton" mnemonicParsing="false" onAction="#handleChatButton" text="Chat" />
 
             <Button fx:id="contactButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="91.0" text="Contact" />
             <Button fx:id="userInfo" mnemonicParsing="false" onAction="#handleUserInfo" prefHeight="40.0" prefWidth="99.0" text="مای مینی" />
