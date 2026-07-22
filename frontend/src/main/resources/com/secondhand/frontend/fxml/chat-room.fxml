@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="rootPane"
+            nodeOrientation="RIGHT_TO_LEFT"
+            prefHeight="700.0"
+            prefWidth="1366.0"
+            styleClass="chat-root"
+            stylesheets="@../css/style.css"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.secondhand.frontend.controller.list.ChatRoomController">
+
+    <top>
+        <BorderPane styleClass="chat-page-header">
+            <padding>
+                <Insets bottom="13.0" left="20.0" right="20.0" top="13.0"/>
+            </padding>
+
+            <center>
+                <VBox alignment="CENTER" spacing="3.0">
+                    <Label styleClass="chat-page-title" text="پیام‌ها و گفتگوها"/>
+                    <Label styleClass="chat-page-description" text="گفتگو با فروشندگان و خریداران"/>
+                </VBox>
+            </center>
+
+            <right>
+                <Button mnemonicParsing="false"
+                        onAction="#handleBackToHome"
+                        styleClass="chat-back-button"
+                        text="بازگشت به خانه"/>
+            </right>
+        </BorderPane>
+    </top>
+
+    <left>
+        <VBox prefWidth="340.0"
+              spacing="12.0"
+              styleClass="chat-sidebar-card"
+              BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0"/>
+            </padding>
+
+            <BorderPane.margin>
+                <Insets bottom="20.0" left="10.0" right="20.0" top="20.0"/>
+            </BorderPane.margin>
+
+            <HBox alignment="CENTER_RIGHT" spacing="8.0">
+                <Label styleClass="conversation-section-title" text="گفتگوها"/>
+                <Label styleClass="conversation-count-label" text="چت‌های شما"/>
+            </HBox>
+
+            <ListView fx:id="conversationsListView"
+                      focusTraversable="false"
+                      styleClass="conversations-list"
+                      VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane styleClass="chat-content-card">
+            <BorderPane.margin>
+                <Insets bottom="20.0" left="20.0" right="10.0" top="20.0"/>
+            </BorderPane.margin>
+
+            <VBox fx:id="emptyStatePane"
+                  alignment="CENTER"
+                  spacing="12.0"
+                  styleClass="chat-empty-state">
+                <Label styleClass="empty-chat-icon" text="پیام"/>
+                <Label styleClass="empty-title" text="یک گفتگو را انتخاب کنید"/>
+                <Label maxWidth="390.0"
+                       styleClass="empty-subtitle"
+                       text="برای مشاهده پیام‌ها، یکی از گفتگوهای موجود در فهرست را انتخاب کنید."
+                       textAlignment="CENTER"
+                       wrapText="true"/>
+            </VBox>
+
+            <BorderPane fx:id="chatPane"
+                        managed="false"
+                        styleClass="selected-chat-pane"
+                        visible="false">
+
+                <top>
+                    <VBox spacing="5.0" styleClass="selected-chat-header">
+                        <padding>
+                            <Insets bottom="13.0" left="20.0" right="20.0" top="13.0"/>
+                        </padding>
+
+                        <Label fx:id="chatTitleLabel"
+                               styleClass="chat-title"
+                               text="گفتگو"/>
+
+                        <Label fx:id="chatSubtitleLabel"
+                               styleClass="chat-subtitle"
+                               text=""/>
+                    </VBox>
+                </top>
+
+                <center>
+                    <ListView fx:id="messagesListView"
+                              focusTraversable="false"
+                              styleClass="messages-list"/>
+                </center>
+
+                <bottom>
+                    <HBox alignment="CENTER"
+                          spacing="12.0"
+                          styleClass="message-composer">
+                        <padding>
+                            <Insets bottom="14.0" left="16.0" right="16.0" top="14.0"/>
+                        </padding>
+
+                        <TextArea fx:id="messageTextArea"
+                                  maxHeight="85.0"
+                                  minHeight="48.0"
+                                  prefHeight="52.0"
+                                  prefRowCount="2"
+                                  promptText="پیام خود را بنویسید..."
+                                  styleClass="message-input"
+                                  wrapText="true"
+                                  HBox.hgrow="ALWAYS"/>
+
+                        <Button mnemonicParsing="false"
+                                onAction="#handleSendMessage"
+                                prefHeight="48.0"
+                                prefWidth="95.0"
+                                styleClass="send-button"
+                                text="ارسال"/>
+                    </HBox>
+                </bottom>
+            </BorderPane>
+        </StackPane>
+    </center>
+
+</BorderPane>

@@ -1,30 +1,27 @@
 package com.secondhand.backend.dto.response;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class MessageResponse {
 
-    private Long id;
+    private Long messageId;
     private Long senderId;
+    private Long chatId;
     private String senderName;
     private String content;
     private LocalDateTime sentAt;
+    private LocalDateTime readAt;
+    private LocalDateTime editedAt;
+    private LocalDateTime deletedAt;
 
-    //constructor
-    public MessageResponse() {
-    }
-
-    public MessageResponse(Long id, Long senderId, String senderName, String content, LocalDateTime sentAt) {
-        this.id = id;
-        this.senderId = senderId;
-        this.senderName = senderName;
-        this.content = content;
-        this.sentAt = sentAt;
-    }
 
 }

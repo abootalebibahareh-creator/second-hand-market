@@ -3,13 +3,13 @@
 ## Team Members
 
 - **Bahareh Aboutalebi**
-- **Hana Pouya**
+- **Hana Puya**
 
 ---
 
 ## Project Introduction
 
-**Second-Hand Market (SellIt)** is a platform for creating, managing, and browsing second-hand product listings.
+**Second-Hand Market (MiniMall)** is a platform for creating, managing, and browsing second-hand product listings.
 
 The goal of this project is to provide a simple and practical marketplace where users can list their items for sale, while other users can browse, search, filter, and interact with available listings.
 
@@ -24,21 +24,21 @@ The Backend and Frontend are developed separately and communicate with each othe
 
 ## Technologies Used
 
-| Part | Technology |
-|---|---|
-| Programming Language | Java 17 |
-| Backend Framework | Spring Boot |
-| Security | Spring Security |
-| Authentication | JWT (JSON Web Token) |
-| ORM | Hibernate / JPA |
-| Database | SQLite |
-| Backend Build Tool | Maven Wrapper |
-| Frontend Framework | JavaFX |
-| UI Design | FXML |
-| UI Styling | CSS |
-| UI Design Tool | Scene Builder |
-| Frontend Build Tool | Maven |
-| IDE | IntelliJ IDEA |
+| Part                 | Technology           |
+|----------------------|----------------------|
+| Programming Language | Java 17              |
+| Backend Framework    | Spring Boot         |
+| Security             | Spring Security      |
+| Authentication       | JWT (JSON Web Token) |
+| ORM                  | Hibernate / JPA      |
+| Database             | SQLite               |
+| Backend Build Tool   | Maven Wrapper         |
+| Frontend Framework   | JavaFX               |
+| UI Design            | FXML                 |
+| UI Styling           | CSS                   |
+| UI Design Tool       | Scene Builder           |
+| Frontend Build Tool  | Maven                 |
+| IDE                  | IntelliJ IDEA          |
 
 ---
 
@@ -183,6 +183,7 @@ Users can create a new account through the **Register** feature after running th
 - Viewing product listings
 - Editing product listings
 - Deleting product listings
+- Marking products as "Sold".
 - Managing product information
 - Displaying listing details
 - Managing listing availability status
@@ -276,14 +277,23 @@ Users can create a new account through the **Register** feature after running th
 - Implemented the Product section
 - Implemented the `Product` Entity
 - Implemented the `Category` Entity
+- Implemented the `Conversation` Entity
 - Implemented the relationship between products and categories
+- Implemented the relationship between products and cities
+- Implemented the relationship between products and product status and condition
 - Implemented features related to product listings and product categories
 - Implemented Create Listing functionality
 - Implemented Edit Listing functionality
 - Implemented Delete Listing functionality
+- Implemented mard Listing as Sold functionality
 - Implemented functionality for other users to view product listings
+- Implemented functionality for other users to view product details
 - Implemented listing search functionality
 
+
+---
+### Shared Responsibilities
+- Implemented the conversation section
 ---
 
 # Repository Structure
@@ -317,7 +327,7 @@ second-hand-market/
 | `project-report.pdf` | Project report |
 | `README.md` | Project documentation and setup instructions |
 
-The `docs/` folder contains the project's documentation and user interface screenshots. The project report is stored in `project-report.pdf`, while the image files contain screenshots of different sections of the application.
+This is the project's documentation. user interface screenshots of different sections of the application are placed in the image folder.
 
 ---
 
