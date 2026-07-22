@@ -13,9 +13,11 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.List;
 
@@ -154,6 +156,34 @@ public class ProductService {
 
             if (response.statusCode() == 200) {
                 Type listType = new TypeToken<List<ProductResponse>>() {}.getType();
+                return gson.fromJson(response.body(), listType);
+            } else {
+                System.out.println("Failed to fetch products: " + response.statusCode() + " - " + response.body());
+            }
+
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        return List.of();
+    }
+
+    public List<ProductResponse> getProductsByTitleOrDescription(String text) {
+        try {
+            String encodedText = URLEncoder.encode(text, StandardCharsets.UTF_8);
+
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("http://localhost:8080/api/products/search?text=" + encodedText))
+                    .header("Authorization", "Bearer " + SessionManager.getToken())
+                    .header("Content-Type", "application/json")
+                    .GET()
+                    .build();
+
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() == 200) {
+                Type listType = new TypeToken<List<ProductResponse>>() {
+                }.getType();
                 return gson.fromJson(response.body(), listType);
             } else {
                 System.out.println("Failed to fetch products: " + response.statusCode() + " - " + response.body());
