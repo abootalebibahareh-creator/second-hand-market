@@ -63,7 +63,7 @@ public class HomeController {
 
     @FXML
     public void handleChatButton(ActionEvent event) {
-        navigate(event, "/com/secondhand/frontend/fxml/chat-list.fxml");
+        navigate(event, "/com/secondhand/frontend/fxml/chat-room.fxml");
     }
 
     // متد کمکی برای جابه‌جایی بین صفحات جهت جلوگیری از تکرار کد (DRY Principle)
