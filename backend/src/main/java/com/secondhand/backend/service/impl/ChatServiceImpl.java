@@ -82,9 +82,9 @@ public class ChatServiceImpl implements ChatService {
         MessageResponse response = new MessageResponse();
 
         response.setMessageId(message.getId());
-        response.setCurrentUserId(message.getCurrentUser().getId());
+        response.setSenderId(message.getCurrentUser().getId());
         response.setChatId(message.getConversation().getChatId());
-        response.setCurrentUserName(message.getCurrentUser().getName());
+        response.setSenderName(message.getCurrentUser().getName());
         response.setContent(message.getContent());
         response.setSentAt(message.getSentAt());
         response.setReadAt(message.getReadAt());
@@ -212,8 +212,8 @@ public class ChatServiceImpl implements ChatService {
             MessageResponse messageResponse = new MessageResponse();
 
             messageResponse.setMessageId(message.getId());
-            messageResponse.setCurrentUserId(message.getCurrentUser().getId());
-            messageResponse.setCurrentUserName(message.getCurrentUser().getName());
+            messageResponse.setSenderId(message.getCurrentUser().getId());
+            messageResponse.setSenderName(message.getCurrentUser().getName());
             messageResponse.setContent(message.getContent());
             messageResponse.setSentAt(message.getSentAt());
 
@@ -277,8 +277,8 @@ public class ChatServiceImpl implements ChatService {
 
         MessageResponse response = new MessageResponse();
         response.setMessageId(savedMessage.getId());
-        response.setCurrentUserId(savedMessage.getCurrentUser().getId());
-        response.setCurrentUserName(savedMessage.getCurrentUser().getName());
+        response.setSenderId(savedMessage.getCurrentUser().getId());
+        response.setSenderName(savedMessage.getCurrentUser().getName());
         response.setContent(savedMessage.getContent());
         response.setSentAt(savedMessage.getSentAt());
 

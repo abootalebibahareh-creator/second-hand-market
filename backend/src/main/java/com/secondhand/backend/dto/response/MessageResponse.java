@@ -14,9 +14,9 @@ import java.time.LocalDateTime;
 public class MessageResponse {
 
     private Long messageId;
-    private Long currentUserId;
+    private Long senderId;
     private Long chatId;
-    private String currentUserName;
+    private String senderName;
     private String content;
     private LocalDateTime sentAt;
     private LocalDateTime readAt;
