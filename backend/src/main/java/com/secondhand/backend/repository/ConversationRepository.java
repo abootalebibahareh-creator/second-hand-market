@@ -10,8 +10,8 @@ import java.util.Optional;
 
 public interface ConversationRepository extends JpaRepository<Conversation, Long> {
 
-    Optional<Conversation> findByBuyerAndSellerAndProduct(User buyer, User seller, Product product);
+    Optional<Conversation> findByReceiverAndSenderAndProduct(User receiver, User sender, Product product);
 
-    List<Conversation> findByBuyerOrSeller(User buyer, User seller);
+    List<Conversation> findByReceiverOrSender(User receiver, User sender);
 
 }
