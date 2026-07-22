@@ -16,6 +16,7 @@ import com.secondhand.backend.repository.MessageRepository;
 import com.secondhand.backend.repository.ProductRepository;
 import com.secondhand.backend.repository.UserRepository;
 import com.secondhand.backend.service.ChatService;
+import lombok.AllArgsConstructor;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
@@ -25,6 +26,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@AllArgsConstructor
 public class ChatServiceImpl implements ChatService {
 
     private final UserRepository userRepository;
@@ -32,50 +34,66 @@ public class ChatServiceImpl implements ChatService {
     private final MessageRepository messageRepository;
     private final ConversationRepository conversationRepository;
 
-    //constructor
-    public ChatServiceImpl(UserRepository userRepository , ProductRepository productRepository ,MessageRepository messageRepository ,ConversationRepository conversationRepository){
-        this.userRepository = userRepository;
-        this.conversationRepository = conversationRepository;
-        this.messageRepository = messageRepository;
-        this.productRepository = productRepository;
-    }
 
 
     @Override
     public MessageResponse sendMessage(Long productId, String username, SendMessageRequest request) {
 
-        Optional<User> optionalUser = userRepository.findByUsername(username);
 
-        if(optionalUser.isEmpty()){
-            throw new  UsernameNotFoundException("Username not found");
-        }
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new ProductNotFoundException("Product not found"));
 
-        User buyer = optionalUser.get();
-
-        Optional<Product> optionalProduct = productRepository.findById(productId);
-
-        if(optionalProduct.isEmpty()){
-            throw new ProductNotFoundException("Product not found");
-        }
-
-        Product product = optionalProduct.get();
 
         User seller = product.getOwner();
+        if (!seller.isEnabled()){
+            throw new UserAlreadyBlockedException("seller is blocked");
+        }
+
+
+        User buyer = userRepository.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        if(!buyer.isEnabled()){
+            throw new UserAlreadyBlockedException("Buyer is blocked");
+        }
 
         if(buyer.getId().equals(seller.getId())){
             throw new UnauthorizedChatAccessException("You cannot start a conversation for your own product");
         }
 
-        if(!buyer.isEnabled()){
-            throw new UserAlreadyBlockedException("Buyer is blocked");
-        }
 
-        if (!seller.isEnabled()){
-            throw new UserAlreadyBlockedException("You are blocked");
-        }
 
+        Conversation conversation = createConversation(buyer,seller,product);
+        Message message=createMessage(conversation,buyer,request);
+        //this line might be redundent,
+        // however we are getthing the last message, we can get the tme of it too
+        conversation.setLastMessageAt(message.getSentAt());
+        conversationRepository.save(conversation);
+
+        return toResponse(message);
+    }
+
+    /**
+     * this methode takes the filled message entity, and wraps it into a dto
+     * @param message
+     * @return response DTO
+     */
+    private MessageResponse toResponse (Message message){
+        //creating the dto
+        MessageResponse response = new MessageResponse();
+
+        response.setMessageId(message.getId());
+        response.setSenderId(message.getSender().getId());
+        response.setChatId(message.getConversation().getChatId());
+        response.setSenderName(message.getSender().getName());
+        response.setContent(message.getContent());
+        response.setSentAt(message.getSentAt());
+        response.setReadAt(message.getReadAt());
+        response.setEditedAt(message.getEditedAt());
+        response.setDeletedBySenderAt(message.getDeletedBySenderAt());
+        return response;
+    }
+    private Conversation createConversation(User buyer,User seller, Product product){
         Optional<Conversation> optionalConversation = conversationRepository.findByBuyerAndSellerAndProduct(buyer ,seller ,product);
-
         Conversation conversation;
         if(optionalConversation.isPresent()){
             conversation = optionalConversation.get();
@@ -89,27 +107,25 @@ public class ChatServiceImpl implements ChatService {
             conversation = conversationRepository.save(conversation);
 
         }
+        return conversation;
+    }
 
+    /**
+     * this methode takes the raw into and returns a filled message entity
+     * @param conversation
+     * @param buyer
+     * @param request
+     * @return filled message entity
+     */
+    private Message createMessage (Conversation conversation, User buyer,SendMessageRequest request ){
         Message message = new Message();
         message.setConversation(conversation);
         message.setSender(buyer);
         message.setContent(request.getContent());
         message.setSentAt(LocalDateTime.now());
 
-        Message savedMessage = messageRepository.save(message);
-
-        conversation.setLastMessageAt(savedMessage.getSentAt());
-        conversationRepository.save(conversation);
-
-        MessageResponse response = new MessageResponse();
-
-        response.setId(savedMessage.getId());
-        response.setSenderId(savedMessage.getSender().getId());
-        response.setSenderName(savedMessage.getSender().getName());
-        response.setContent(savedMessage.getContent());
-        response.setSentAt(savedMessage.getSentAt());
-
-        return response;
+        messageRepository.save(message);
+        return message;
     }
 
     @Override
@@ -146,12 +162,12 @@ public class ChatServiceImpl implements ChatService {
 
             ConversationResponse response =new ConversationResponse();
 
-            response.setId(conversation.getId());
+            response.setChatId(conversation.getChatId());
 
             response.setProductId(conversation.getProduct().getId());
             response.setProductTitle(conversation.getProduct().getTitle());
-            response.setOtherUserId(otherUser.getId());
-            response.setOtherUserName(otherUser.getName());
+            response.setReceiverId(otherUser.getId());
+            response.setReceiverName(otherUser.getName());
             response.setLastMessage(lastMessage);
             response.setLastMessageAt(conversation.getLastMessageAt());
 
@@ -195,7 +211,7 @@ public class ChatServiceImpl implements ChatService {
         for(Message message :messages){
             MessageResponse messageResponse = new MessageResponse();
 
-            messageResponse.setId(message.getId());
+            messageResponse.setMessageId(message.getId());
             messageResponse.setSenderId(message.getSender().getId());
             messageResponse.setSenderName(message.getSender().getName());
             messageResponse.setContent(message.getContent());
@@ -260,7 +276,7 @@ public class ChatServiceImpl implements ChatService {
 
 
         MessageResponse response = new MessageResponse();
-        response.setId(savedMessage.getId());
+        response.setMessageId(savedMessage.getId());
         response.setSenderId(savedMessage.getSender().getId());
         response.setSenderName(savedMessage.getSender().getName());
         response.setContent(savedMessage.getContent());

@@ -10,4 +10,5 @@ public interface MessageRepository extends JpaRepository<Message, Long> {
 
     //پیام ها رو بر اساس زمان ارسال مرتب کن
     List<Message> findByConversationOrderBySentAtAsc(Conversation conversation);
+
 }

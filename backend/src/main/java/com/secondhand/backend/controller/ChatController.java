@@ -6,6 +6,7 @@ import com.secondhand.backend.dto.request.SendMessageRequest;
 import com.secondhand.backend.security.CustomUserDetails;
 import com.secondhand.backend.service.ChatService;
 import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -13,20 +14,17 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@AllArgsConstructor
 @RequestMapping("/chat")
 public class ChatController {
 
     private final ChatService chatService;
 
-    public ChatController(ChatService chatService) {
-        this.chatService = chatService;
-    }
-
     @PostMapping("/products/{productId}/messages")
     public ResponseEntity<MessageResponse> sendMessage(@PathVariable Long productId, @Valid @RequestBody SendMessageRequest request, @AuthenticationPrincipal CustomUserDetails customUserDetails) {
 
-        String username = customUserDetails.getUsername();
-        MessageResponse response = chatService.sendMessage(productId,username, request);
+        String sender = customUserDetails.getUsername();
+        MessageResponse response = chatService.sendMessage(productId,sender, request);
 
         return ResponseEntity.ok(response);
     }

@@ -13,4 +13,5 @@ public interface ConversationRepository extends JpaRepository<Conversation, Long
     Optional<Conversation> findByBuyerAndSellerAndProduct(User buyer, User seller, Product product);
 
     List<Conversation> findByBuyerOrSeller(User buyer, User seller);
+
 }
