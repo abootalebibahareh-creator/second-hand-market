@@ -13,17 +13,21 @@ public class MyAdsProductCell extends ParentProductCell {
 
     private final Button editButton = new Button("ویرایش");
     private final Button deleteButton = new Button("حذف");
+    private final Button soldButton = new Button("فروخته شد");
     private final VBox actionsBox = new VBox(10);
 
     private final Consumer<ProductResponse> onEdit;
     private final Consumer<ProductResponse> onDelete;
+    private final Consumer<ProductResponse> onSold;
 
     public MyAdsProductCell(
             Consumer<ProductResponse> onEdit,
-            Consumer<ProductResponse> onDelete
+            Consumer<ProductResponse> onDelete,
+            Consumer<ProductResponse> onSold
     ) {
         this.onEdit = onEdit;
         this.onDelete = onDelete;
+        this.onSold = onSold;
 
         configureButtons();
         configureActionsBox();
@@ -34,22 +38,26 @@ public class MyAdsProductCell extends ParentProductCell {
     private void configureButtons() {
         editButton.getStyleClass().add("my-ad-edit-button");
         deleteButton.getStyleClass().add("my-ad-delete-button");
+        soldButton.getStyleClass().add("my-ad-sold-button");
 
         editButton.setPrefWidth(100);
         deleteButton.setPrefWidth(100);
+        soldButton.setPrefWidth(100);
 
         editButton.setMaxWidth(Double.MAX_VALUE);
         deleteButton.setMaxWidth(Double.MAX_VALUE);
+        soldButton.setMaxWidth(Double.MAX_VALUE);
 
         editButton.setTooltip(new Tooltip("ویرایش اطلاعات آگهی"));
         deleteButton.setTooltip(new Tooltip("حذف این آگهی"));
+        soldButton.setTooltip(new Tooltip("ثبت این آگهی به عنوان فروخته شده"));
     }
 
     private void configureActionsBox() {
         actionsBox.getStyleClass().add("my-ad-actions");
         actionsBox.setAlignment(Pos.CENTER_RIGHT);
         actionsBox.setPadding(new Insets(8));
-        actionsBox.getChildren().addAll(editButton, deleteButton);
+        actionsBox.getChildren().addAll(editButton, deleteButton,soldButton);
     }
 
     @Override
@@ -67,6 +75,13 @@ public class MyAdsProductCell extends ParentProductCell {
 
             if (onDelete != null) {
                 onDelete.accept(item);
+            }
+        });
+        soldButton.setOnAction(event -> {
+            event.consume();
+
+            if (onSold != null) {
+                onSold.accept(item);
             }
         });
     }
