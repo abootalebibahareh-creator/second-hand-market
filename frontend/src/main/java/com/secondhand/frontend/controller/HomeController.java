@@ -11,10 +11,14 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class HomeController {
@@ -22,12 +26,23 @@ public class HomeController {
     @FXML
     private ListView<ProductResponse> productsListView;
 
+    @FXML
+    private TextField searchField;
+
+    @FXML
+    private Button cancelButton;
+
+    @FXML
+    private Button searchButton;
+
+    private List<ProductResponse> allActiveProducts = new ArrayList<>();
+
     private final ProductService productService = new ProductService();
 
     @FXML
     public void initialize() {
-        // اتصال کلاس سلول سفارشی به ListView
         productsListView.setCellFactory(listView -> new ProductCell());
+
 
         // ۲. گوش‌به‌زنگ شدن برای کلیک روی آیتم‌های لیست
         productsListView.setOnMouseClicked(event -> {
@@ -44,10 +59,31 @@ public class HomeController {
 
         // دریافت آگهی‌ها از سرور و نمایش
         loadActiveProducts();
+
+    }
+    @FXML
+    public void handleSearchButton(){
+        if (searchField.getText() == null || searchField.getText().trim().isEmpty()) {
+            loadActiveProducts();
+            return;
+        }
+        loadSearchedProducts();
+    }
+
+    @FXML void handleCancelButton(){
+        searchField.clear();
+        loadActiveProducts();
+
     }
 
     private void loadActiveProducts() {
         List<ProductResponse> products = productService.getProductsByStatus(ProductStatus.ACTIVE);
+        productsListView.setItems(FXCollections.observableArrayList(products));
+    }
+    private void loadSearchedProducts() {
+
+        String text = searchField.getText().trim();
+        List<ProductResponse> products = productService.getProductsByTitleOrDescription(text);
         productsListView.setItems(FXCollections.observableArrayList(products));
     }
 
@@ -97,6 +133,14 @@ public class HomeController {
             System.err.println("خطا در باز کردن صفحه جزئیات آگهی!");
             e.printStackTrace();
         }
+    }
+
+    private void showAlert(Alert.AlertType type, String title, String content) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setContentText(content);
+        alert.setHeaderText(null); // ساده‌تر کردن رابط گرافیکی آلرت
+        alert.showAndWait();
     }
 
 
