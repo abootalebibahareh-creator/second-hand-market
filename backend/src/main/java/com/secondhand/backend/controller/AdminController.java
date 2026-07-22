@@ -1,9 +1,12 @@
 package com.secondhand.backend.controller;
 
+import com.secondhand.backend.dto.request.AddCategoryRequest;
 import com.secondhand.backend.dto.request.RejectProductRequest;
 import com.secondhand.backend.dto.response.*;
+import com.secondhand.backend.service.CategoryService;
 import com.secondhand.backend.service.ProductForAdminService;
 import com.secondhand.backend.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,11 +18,13 @@ public class AdminController {
 
     private final UserService userService;
     private final ProductForAdminService productForAdminService;
+    private final CategoryService categoryService;
 
     //constructor
-    public AdminController(UserService userService ,ProductForAdminService productForAdminService) {
+    public AdminController(UserService userService ,ProductForAdminService productForAdminService , CategoryService categoryService) {
         this.userService = userService;
         this.productForAdminService = productForAdminService;
+        this.categoryService = categoryService;
     }
 
     @GetMapping("/users")
@@ -68,6 +73,19 @@ public class AdminController {
     public ResponseEntity<ProductDetailsForAdminResponse> getProductDetails(@PathVariable Long id) {
 
         return ResponseEntity.ok(productForAdminService.getProductDetails(id));
+    }
+
+    @GetMapping("/categories")
+    public ResponseEntity<List<CategoryResponse>> getAllCategories() {
+
+        return ResponseEntity.ok(categoryService.getAllCategories());
+    }
+
+    @PostMapping("/categories")
+    public ResponseEntity<CategoryResponse> addCategory(@Valid @RequestBody AddCategoryRequest request) {
+
+        return ResponseEntity.ok(categoryService.addCategory(request));
+
     }
 
 }

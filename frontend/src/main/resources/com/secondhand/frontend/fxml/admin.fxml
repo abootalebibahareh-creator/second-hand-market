@@ -21,13 +21,14 @@
           </AnchorPane>
       <AnchorPane layoutX="795.0" layoutY="88.0" prefHeight="586.0" prefWidth="427.0">
          <children>
-            <Button fx:id="usersButton" layoutX="117.0" layoutY="77.0" mnemonicParsing="false" onAction="#handleUsers" prefHeight="89.0" prefWidth="238.0" styleClass="admin-button" text="Users" textFill="#7e5800cf" />
-            <Button fx:id="advertisementButton" layoutX="117.0" layoutY="210.0" mnemonicParsing="false" onAction="#handleAdvertisement" prefHeight="90.0" prefWidth="238.0" styleClass="admin-button" text="Advertisement">
+            <Button fx:id="usersButton" layoutX="92.0" layoutY="42.0" mnemonicParsing="false" onAction="#handleUsers" prefHeight="90.0" prefWidth="262.0" styleClass="admin-button" text="Users" textFill="#817a00cf" />
+            <Button fx:id="advertisementButton" layoutX="92.0" layoutY="154.0" mnemonicParsing="false" onAction="#handleAdvertisement" prefHeight="90.0" prefWidth="262.0" styleClass="admin-button" text="Pending Advertisement">
                <font>
                   <Font size="36.0" />
                </font>
             </Button>
-            <Button fx:id="logOut" layoutX="117.0" layoutY="332.0" mnemonicParsing="false" onAction="#handleLogOut" prefHeight="90.0" prefWidth="238.0" styleClass="logOut-button" text="Log Out" textFill="#bc1600" />
+            <Button fx:id="logOut" layoutX="92.0" layoutY="386.0" mnemonicParsing="false" onAction="#handleLogOut" prefHeight="90.0" prefWidth="262.0" styleClass="admin-button" text="Log Out" textFill="#bc1600" />
+            <Button fx:id="categoryButton" layoutX="92.0" layoutY="268.0" mnemonicParsing="false" onAction="#handleCategoryButton" prefHeight="90.0" prefWidth="262.0" styleClass="admin-button" text="Category" textFill="#7e5800cf" />
          </children>
       </AnchorPane>
     </children>

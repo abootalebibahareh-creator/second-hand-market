@@ -22,6 +22,7 @@ import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.List;
 
 public class AdvertisementCardController {
 
@@ -73,7 +74,9 @@ public class AdvertisementCardController {
 
     @FXML
     public void initialize(){
-        labelErrorFavorite.setVisible(false);
+        if (labelErrorFavorite != null) {
+            labelErrorFavorite.setVisible(false);
+        }
     }
 
     public void setProduct(PendingProductResponse response){
@@ -148,6 +151,8 @@ public class AdvertisementCardController {
             sellerRatingCountLabel.setText("0");
         }
 
+        loadFavoriteStatus();
+
 
 
         // بارگذاری تصویر پیش‌فرض
@@ -212,6 +217,7 @@ public class AdvertisementCardController {
 
             favoriteButton.setSelected(!favoriteButton.isSelected());
         }
+
     }
 
     @FXML
@@ -242,6 +248,30 @@ public class AdvertisementCardController {
             System.err.println("خطا در باز کردن صفحه امتیازدهی");
             e.printStackTrace();
 
+        }
+    }
+
+    private void loadFavoriteStatus() {
+
+        if (currentProduct == null) {
+            return;
+        }
+
+        List<ProductResponse> favorites = favoriteService.getMyFavorites();
+        boolean isFavorite = false;
+
+        for (ProductResponse favorite : favorites) {
+            if (favorite.getId().equals(currentProduct.getId())) {
+                isFavorite = true;
+                break;
+            }
+        }
+
+        favoriteButton.setSelected(isFavorite);
+        if (isFavorite) {
+            favoriteButton.setText("♥");
+        } else {
+            favoriteButton.setText("♡");
         }
     }
 }
