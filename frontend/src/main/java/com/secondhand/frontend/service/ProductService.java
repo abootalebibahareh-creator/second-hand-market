@@ -3,13 +3,13 @@ package com.secondhand.frontend.service;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.secondhand.frontend.dto.request.CreateProductRequest;
+import com.secondhand.frontend.dto.request.DeleteImageRequest;
 import com.secondhand.frontend.dto.request.UpdateProductRequest;
-import com.secondhand.frontend.dto.response.CategoryOptionResponse;
-import com.secondhand.frontend.dto.response.CityOptionResponse;
-import com.secondhand.frontend.dto.response.ProductResponse;
+import com.secondhand.frontend.dto.response.*;
 import com.secondhand.frontend.enums.ProductStatus;
 import com.secondhand.frontend.session.SessionManager;
 
+import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.net.URI;
@@ -18,6 +18,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.List;
 
 public class ProductService {
@@ -265,6 +266,94 @@ public class ProductService {
         }
 
         return productResponse;
+    }
+
+    public boolean uploadImage(Long productId, File imageFile) {
+
+        try {
+
+            String boundary = "----Boundary" + System.currentTimeMillis();
+
+            byte[] fileBytes = Files.readAllBytes(imageFile.toPath());
+
+            String fileName = imageFile.getName();
+
+            //تشخیص نوع فایل
+            String mimeType = Files.probeContentType(imageFile.toPath());
+
+            if (mimeType == null) {
+                //اگر نوع فایل پیدا نشد یک فایل باینری معمولی می ذاریم
+                mimeType = "application/octet-stream";
+            }
+
+            String partHeader = "--" + boundary + "\r\n" + "Content-Disposition: form-data; name=\"files\"; filename=\"" + fileName + "\"\r\n" + "Content-Type: " + mimeType + "\r\n\r\n";
+            //پایان muitiple file
+            String closing = "\r\n--" + boundary + "--\r\n";
+
+            byte[] headerBytes = partHeader.getBytes();
+            byte[] closingBytes = closing.getBytes();
+
+            byte[] body = new byte[headerBytes.length + fileBytes.length + closingBytes.length];
+
+            System.arraycopy(headerBytes, 0, body, 0, headerBytes.length);
+
+            System.arraycopy(fileBytes, 0, body, headerBytes.length, fileBytes.length);
+
+            System.arraycopy(closingBytes, 0, body, headerBytes.length + fileBytes.length, closingBytes.length);
+
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(BASE_URL + "/api/products/" + productId + "/images"))
+                    .header("Authorization", "Bearer " + SessionManager.getToken())
+                    .header("Content-Type", "multipart/form-data; boundary=" + boundary)
+                    .POST(HttpRequest.BodyPublishers.ofByteArray(body))
+                    .build();
+
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+            System.out.println("Image upload status: " + response.statusCode());
+            System.out.println("Image upload response: " + response.body());
+
+            return response.statusCode() == 200 || response.statusCode() == 201;
+
+        } catch (IOException | InterruptedException e) {
+
+            e.printStackTrace();
+
+            return false;
+        }
+    }
+
+    public DeleteImageResponse deleteImage(Long productId, String imageUrl) {
+
+        try {
+            String json = gson.toJson(new DeleteImageRequest(imageUrl));
+
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(BASE_URL + "/api/products/" + productId + "/images"))
+                    .header("Authorization", "Bearer " + SessionManager.getToken())
+                    .header("Content-Type", "application/json")
+                    .method("DELETE", HttpRequest.BodyPublishers.ofString(json))
+                    .build();
+
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+            DeleteImageResponse deleteImageResponse = gson.fromJson(response.body() , DeleteImageResponse.class);
+
+            if(response.statusCode() == 200 || response.statusCode() ==201){
+                deleteImageResponse.setStatus(200);
+                deleteImageResponse.setMessage("Successful");
+                return deleteImageResponse;
+            }else {
+                return deleteImageResponse;
+            }
+
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            DeleteImageResponse deleteImageResponse = new DeleteImageResponse();
+            deleteImageResponse.setMessage("Error in connection");
+            deleteImageResponse.setStatus(403);
+            return deleteImageResponse;
+
+        }
     }
 
 

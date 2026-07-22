@@ -3,9 +3,12 @@ package com.secondhand.backend.service;
 
 import com.secondhand.backend.dto.request.CreateProductRequest;
 import com.secondhand.backend.dto.request.UpdateProductRequest;
+import com.secondhand.backend.dto.response.DeleteImageResponse;
 import com.secondhand.backend.dto.response.ProductResponse;
 import com.secondhand.backend.enums.ProductStatus;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 
 public interface ProductService {
@@ -28,5 +31,7 @@ public interface ProductService {
     void soldProduct(Long productId, String username);
     ProductResponse updateProduct(Long productId, String username, UpdateProductRequest request);
     ProductResponse getProductForEdit(Long productId, String username);
+    List<String> uploadImages(Long productId, String username, List<MultipartFile> files) throws IOException;
+    DeleteImageResponse deleteImage(Long productId, String username, String imageUrl);
 
 }

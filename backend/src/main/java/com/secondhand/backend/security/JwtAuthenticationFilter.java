@@ -36,6 +36,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
      */
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException  {
 
+        System.out.println("REQUEST URI = " + request.getRequestURI());
+        System.out.println("AUTH HEADER = " + request.getHeader("Authorization"));
+
+        if (request.getRequestURI().startsWith("/uploads/")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         try {
 
             String authHeader = request.getHeader("Authorization");// وقتی فرانت اند درخواست می فرستد دو بخش دارد یک بادی ویکی هدر که داحل هدر اطلاعات خود پیام است

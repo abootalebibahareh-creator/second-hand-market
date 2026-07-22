@@ -9,8 +9,12 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.Objects;
 
@@ -22,11 +26,20 @@ public class EditAdController {
     @FXML private ComboBox<ProductCondition> conditionComboBox;
     @FXML private ComboBox<CategoryOptionResponse> categoryComboBox;
     @FXML private ComboBox<CityOptionResponse> cityComboBox;
+    @FXML private ImageView productImageView;
+    @FXML private Button deleteImageButton;
+    @FXML private Button chooseImageButton;
+    private File selectedImage;
+    private String currentImageUrl;
+
 
     private final ProductService productService = new ProductService();
     private ProductResponse originalProduct;
 
     public void initialize() {
+
+        deleteImageButton.setDisable(true);
+        chooseImageButton.setDisable(false);
         // پر کردن کامبو باکس‌ها
         conditionComboBox.getItems().setAll(ProductCondition.values());
         categoryComboBox.getItems().addAll(productService.getCategories());
@@ -55,6 +68,28 @@ public class EditAdController {
                 .filter(c -> Objects.equals(c.getId(), product.getCityId()))
                 .findFirst()
                 .ifPresent(cityComboBox::setValue);
+
+        // نمایش تصویر فعلی آگهی
+        if (product.getImageUrls() != null && !product.getImageUrls().isEmpty()) {
+            currentImageUrl = product.getImageUrls().get(0);
+            String fullImageUrl = "http://localhost:8080" + currentImageUrl;
+            Image image = new Image(fullImageUrl, true);
+            productImageView.setImage(image);
+            // عکس وجود دارد، پس:
+            // حذف فعال
+            // انتخاب عکس جدید غیرفعال
+            deleteImageButton.setDisable(false);
+            chooseImageButton.setDisable(true);
+        } else {
+
+            currentImageUrl = null;
+            productImageView.setImage(null);
+            // عکس وجود ندارد، پس:
+            // حذف غیرفعال
+            // انتخاب عکس جدید فعال
+            deleteImageButton.setDisable(true);
+            chooseImageButton.setDisable(false);
+        }
     }
 
     @FXML
@@ -100,8 +135,20 @@ public class EditAdController {
             // فراخوانی سرویس بک‌اند
             ProductResponse response = productService.updateProduct(originalProduct.getId(), request);
 
-            showAlert(Alert.AlertType.INFORMATION, "موفقیت", "آگهی با موفقیت ویرایش شد و در انتظار تأیید است.");
-            handleBackToMyAds(); // بازگشت به لیست آگهی‌های من
+            if (response.getHttpStatus() == 200) {
+                if (selectedImage != null) {
+                    boolean imageUploaded = productService.uploadImage(originalProduct.getId(), selectedImage);
+
+                    if (!imageUploaded) {
+                        showAlert(Alert.AlertType.WARNING, "هشدار", "اطلاعات آگهی ذخیره شد اما آپلود تصویر با مشکل مواجه شد.");
+                        return;
+                    }
+                }
+
+                showAlert(Alert.AlertType.INFORMATION, "موفقیت", "آگهی با موفقیت ویرایش شد.");
+
+                handleBackToMyAds();
+            }
 
         } catch (Exception e) {
             showAlert(Alert.AlertType.ERROR, "خطا", "خطا در ثبت تغییرات: " + e.getMessage());
@@ -126,7 +173,10 @@ public class EditAdController {
         boolean categoryChanged = currentCategory == null || !Objects.equals(currentCategory.getId(), originalProduct.getCategoryId());
         boolean cityChanged = currentCity == null || !Objects.equals(currentCity.getId(), originalProduct.getCityId());
 
-        return textChanged || conditionChanged || categoryChanged || cityChanged;
+        // تغییرات مربوط به تصویر
+        boolean imageChanged = selectedImage != null || currentImageUrl == null;
+
+        return textChanged || conditionChanged || categoryChanged || cityChanged || imageChanged;
     }
 
     // متد کمکی قدیمی بدون نیاز به ورودی برای بررسی‌های ثانویه در صورت لزوم
@@ -213,5 +263,75 @@ public class EditAdController {
         alert.setContentText(content);
         alert.setHeaderText(null); // ساده‌تر کردن رابط گرافیکی آلرت
         alert.showAndWait();
+    }
+
+    @FXML
+    private void handleChooseImage() {
+        if (currentImageUrl != null) {
+            showAlert(Alert.AlertType.WARNING, "امکان انتخاب تصویر نیست", "ابتدا باید تصویر فعلی را حذف کنید.");
+            return;
+        }
+
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("انتخاب تصویر آگهی");
+
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg"));
+
+        Stage stage = (Stage) productImageView.getScene().getWindow();
+
+        File selectedFile = fileChooser.showOpenDialog(stage);
+
+        if (selectedFile != null) {
+            selectedImage = selectedFile;
+            Image image = new Image(selectedFile.toURI().toString());
+            productImageView.setImage(image);
+            deleteImageButton.setDisable(false);
+            System.out.println("Selected image: " + selectedFile.getAbsolutePath());
+        }
+    }
+
+    @FXML
+    private void handleDeleteImage() {
+
+        // حالت اول:
+        // کاربر یک عکس جدید انتخاب کرده ولی هنوز آپلود نشده
+        if (selectedImage != null) {
+            selectedImage = null;
+            productImageView.setImage(null);
+            deleteImageButton.setDisable(true);
+            chooseImageButton.setDisable(false);
+
+            showAlert(Alert.AlertType.INFORMATION, "حذف تصویر", "تصویر انتخاب‌شده حذف شد.");
+
+            return;
+        }
+
+        // حالت دوم:
+        // عکس از قبل در بک‌اند وجود دارد
+        if (currentImageUrl != null && originalProduct != null) {
+            Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
+            confirmation.setTitle("حذف تصویر");
+            confirmation.setHeaderText(null);
+            confirmation.setContentText("آیا مطمئن هستید که می‌خواهید این تصویر را حذف کنید؟");
+            ButtonType result = confirmation.showAndWait().orElse(ButtonType.CANCEL);
+
+            if (result != ButtonType.OK) {
+                return;
+            }
+
+
+            DeleteImageResponse response = productService.deleteImage(originalProduct.getId(), currentImageUrl);
+            if (response.getStatus() == 200) {
+                currentImageUrl = null;
+                productImageView.setImage(null);
+                deleteImageButton.setDisable(true);
+                //حالا اجازه ی انتخاب عکس جدید داده میشه اگر وقت شد این بخش رو چند تصویره می کنیم
+                chooseImageButton.setDisable(false);
+                showAlert(Alert.AlertType.INFORMATION, "موفقیت", "تصویر با موفقیت حذف شد.");
+
+            } else {
+                showAlert(Alert.AlertType.ERROR, "خطا", response.getMessage());
+            }
+        }
     }
 }

@@ -193,6 +193,24 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
 
+    @ExceptionHandler(CannotAccessThisAdException.class)
+    public ResponseEntity<ErrorResponse> handleCannotAccessThisAdException(CannotAccessThisAdException ex){
+        ErrorResponse error = new ErrorResponse(ex.getMessage() ,HttpStatus.NOT_FOUND.value());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    @ExceptionHandler(ImageNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleImageNotFoundException(ImageNotFoundException ex){
+        ErrorResponse error = new ErrorResponse(ex.getMessage() ,HttpStatus.NOT_FOUND.value());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    @ExceptionHandler(CannotRemoveFileException.class)
+    public ResponseEntity<ErrorResponse> handleCannotRemoveFileException(CannotRemoveFileException ex){
+        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.NOT_FOUND.value());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
 
 
 

@@ -40,10 +40,17 @@ public class SecurityConfig {
 
                 //تعیین دسترسی URLها
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/login", "/auth/register").permitAll()
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .anyRequest().authenticated()
+                        // فایل‌های آپلود شده بدون لاگین قابل دسترسی هستند
+                        .requestMatchers("/uploads/**").permitAll()
 
+                        // ثبت‌نام و ورود بدون لاگین
+                        .requestMatchers("/auth/login", "/auth/register").permitAll()
+
+                        // فقط ادمین
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+
+                        // بقیه درخواست‌ها نیاز به لاگین دارند
+                        .anyRequest().authenticated()
                 )
 
                 .exceptionHandling(exception -> exception
