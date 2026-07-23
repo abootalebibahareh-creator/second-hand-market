@@ -1,5 +1,3 @@
-حتماً. ترجمه‌ی دقیق همان نسخه‌ی ویرایش‌شده، با حفظ ساختار و جزئیات:
-
 # Minimall Project
 
 ## Team Members
@@ -291,6 +289,7 @@ Users can create a new account through the **Register** feature after running th
 * Implemented the Backend for the Conversation section
 * Implemented seller rating functionality
 * Implemented the functionality to add and remove listings from the favorites list
+* Implement report for admin
 
 ---
 
