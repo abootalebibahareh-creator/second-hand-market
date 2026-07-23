@@ -118,7 +118,7 @@ public class ProductService {
     public List<ProductResponse> getProductsByCondition(ProductCondition condition) {
         try {
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(BASE_URL + "/api/products/condition?status=" + condition.name()))
+                    .uri(URI.create(BASE_URL + "/api/products/condition?condition=" + condition.name()))
                     .header("Authorization", "Bearer " + SessionManager.getToken())
                     .header("Content-Type", "application/json")
                     .GET()
