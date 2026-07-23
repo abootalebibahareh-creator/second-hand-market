@@ -8,6 +8,7 @@ import com.secondhand.frontend.dto.response.CategoryOptionResponse;
 import com.secondhand.frontend.dto.response.CityOptionResponse;
 import com.secondhand.frontend.dto.response.ProductResponse;
 import com.secondhand.frontend.enums.ProductCondition;
+import com.secondhand.frontend.service.OptionService;
 import com.secondhand.frontend.service.ProductService;
 import com.secondhand.frontend.session.SessionManager;
 import javafx.fxml.FXML;
@@ -41,7 +42,7 @@ public class ProductController {
         conditionComboBox.getItems().setAll(ProductCondition.values());
 
 
-        List<CategoryOptionResponse> categories = productService.getCategories();
+        List<CategoryOptionResponse> categories = OptionService.getCategories();
         categoryComboBox.getItems().addAll(categories);
 
         categoryComboBox.setCellFactory(param -> new ListCell<>() {
@@ -62,7 +63,7 @@ public class ProductController {
         });
 
 
-        List<CityOptionResponse> cities = productService.getCities();
+        List<CityOptionResponse> cities = OptionService.getCities();
         cityComboBox.getItems().addAll(cities);
 
         cityComboBox.setCellFactory(param -> new ListCell<>() {

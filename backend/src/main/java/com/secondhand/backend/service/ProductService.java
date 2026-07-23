@@ -5,6 +5,7 @@ import com.secondhand.backend.dto.request.CreateProductRequest;
 import com.secondhand.backend.dto.request.UpdateProductRequest;
 import com.secondhand.backend.dto.response.DeleteImageResponse;
 import com.secondhand.backend.dto.response.ProductResponse;
+import com.secondhand.backend.enums.ProductCondition;
 import com.secondhand.backend.enums.ProductStatus;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -22,7 +23,10 @@ public interface ProductService {
     ProductResponse createProduct(String username, CreateProductRequest request);
 
     List<ProductResponse> getProductsByStatus(ProductStatus status);
+    List<ProductResponse> getProductsByCondition(ProductCondition condition);
     List<ProductResponse> getProductsByTitleOrDescription(String text);
+    List<ProductResponse> getProductsByCategory(Long id);
+    List<ProductResponse> getProductsByCity(Long id);
 
 
     List<ProductResponse> getMyAds(String username);

@@ -8,7 +8,7 @@ import com.secondhand.frontend.service.AdminService;
 import com.secondhand.frontend.service.FavoriteService;
 import com.secondhand.frontend.service.SellerRatingService;
 import com.secondhand.frontend.ui.ImageLoader;
-import com.secondhand.frontend.ui.ProductCell;
+import com.secondhand.frontend.util.Translation;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -129,7 +129,7 @@ public class AdvertisementCardController {
         priceLabel.setText(String.format("%,.0f تومان", product.getPrice()));
         cityLabel.setText(product.getCityName() != null ? product.getCityName() : "نامشخص");
         descriptionTextArea.setText(product.getDescription() != null ? product.getDescription() : "توضیحی ثبت نشده است.");
-        conditionLabel.setText(ProductCell.getConditionLabel(product.getCondition()));
+        conditionLabel.setText(Translation.getConditionLabel(product.getCondition()));
 
         // پر کردن اطلاعات فروشنده (بر اساس DTO یا مقادیر پیش‌فرض در صورت خالی بودن)
         // اگر در ProductResponse فیلد نام فروشنده را داری، از آن استفاده کن.

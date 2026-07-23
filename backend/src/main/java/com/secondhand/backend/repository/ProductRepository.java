@@ -2,6 +2,7 @@ package com.secondhand.backend.repository;
 
 import com.secondhand.backend.entity.Product;
 import com.secondhand.backend.entity.User;
+import com.secondhand.backend.enums.ProductCondition;
 import com.secondhand.backend.enums.ProductStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -28,5 +29,35 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     List<Product> findByOwnerUsernameAndStatus(String username, ProductStatus status);
     Optional<Product> findByIdAndOwnerUsername(Long id, String username);
-    
+
+    @Query("""
+       SELECT p
+       FROM Product p
+       WHERE p.status = com.secondhand.backend.enums.ProductStatus.ACTIVE
+         AND p.condition = :condition
+       """)
+    List<Product> findActiveProductsByCondition(
+            @Param("condition") ProductCondition condition
+    );
+
+    @Query("""
+       SELECT p
+       FROM Product p
+       WHERE p.status = com.secondhand.backend.enums.ProductStatus.ACTIVE
+         AND p.category.id = :categoryId
+       """)
+    List<Product> findActiveProductsByCategoryId(
+            @Param("categoryId") Long categoryId
+    );
+
+    @Query("""
+       SELECT p
+       FROM Product p
+       WHERE p.status = com.secondhand.backend.enums.ProductStatus.ACTIVE
+         AND p.city.id = :cityId
+       """)
+    List<Product> findActiveProductsByCityId(
+            @Param("cityId") Long cityId
+    );
+
 }

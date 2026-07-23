@@ -3,6 +3,7 @@ package com.secondhand.frontend.controller;
 import com.secondhand.frontend.dto.request.UpdateProductRequest;
 import com.secondhand.frontend.dto.response.*;
 import com.secondhand.frontend.enums.ProductCondition;
+import com.secondhand.frontend.service.OptionService;
 import com.secondhand.frontend.service.ProductService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -42,8 +43,8 @@ public class EditAdController {
         chooseImageButton.setDisable(false);
         // پر کردن کامبو باکس‌ها
         conditionComboBox.getItems().setAll(ProductCondition.values());
-        categoryComboBox.getItems().addAll(productService.getCategories());
-        cityComboBox.getItems().addAll(productService.getCities());
+        categoryComboBox.getItems().addAll(OptionService.getCategories());
+        cityComboBox.getItems().addAll(OptionService.getCities());
 
         // تنظیم CellFactory برای نمایش صحیح نام گزینه‌ها
         setupCellFactories();
