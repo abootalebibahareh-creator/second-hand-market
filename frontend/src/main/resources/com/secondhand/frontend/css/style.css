@@ -746,6 +746,393 @@ user card
     -fx-font-weight: bold;
     -fx-text-fill: #1f2937;
 }
+/* =========================================================
+   HOME FINAL THEME - Dark Header / Soft Sidebar / Selected City & Category
+   Append this at the END of style.css
+   ========================================================= */
+
+/* -------------------------
+   Page background
+   ------------------------- */
+.home-root {
+    -fx-background-color: linear-gradient(to bottom right, #eef5fb, #f8fbff);
+}
+
+/* -------------------------
+   Dark header
+   ------------------------- */
+.home-header-wrapper {
+    -fx-background-color: linear-gradient(to right, #1f2937, #111827);
+    -fx-background-radius: 22;
+    -fx-border-radius: 22;
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.18), 18, 0, 0, 6);
+}
+
+.home-header {
+    -fx-background-color: transparent;
+    -fx-padding: 10 14 10 14;
+}
+
+.home-title {
+    -fx-text-fill: #f8fafc;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 6, 0.2, 0, 1);
+}
+
+/* header buttons */
+.home-header .button,
+.home-header-wrapper .button {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(255, 255, 255, 0.12);
+    -fx-border-width: 1;
+    -fx-padding: 7 14 7 14;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: null;
+}
+
+.home-header .button:hover,
+.home-header-wrapper .button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+}
+
+.home-header .button:pressed,
+.home-header-wrapper .button:pressed {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* -------------------------
+   Filters row
+   ------------------------- */
+.home-filters {
+    -fx-background-color: transparent;
+    -fx-padding: 4 0 0 0;
+}
+
+/* روشن‌تر از قبل، اما نه سفید */
+.filter-label {
+    -fx-text-fill: #64748b;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+/* -------------------------
+   Main panels
+   ------------------------- */
+.home-center,
+.category-sidebar {
+    -fx-background-color: rgb(44 62 80);
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: rgba(148, 163, 184, 0.16);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.06), 16, 0, 0, 4);
+}
+
+/* پس‌زمینه دسته‌بندی ملایم و رنگی */
+.category-sidebar {
+    -fx-background-color: linear-gradient(to bottom right, rgba(245, 249, 255, 0.98), rgba(236, 244, 255, 0.96));
+}
+
+.section-title {
+    -fx-text-fill: #1f2937;
+    -fx-font-weight: bold;
+}
+
+/* -------------------------
+   فاصله بیشتر بین کادرها
+   ------------------------- */
+.home-header-wrapper {
+    -fx-margin: 0 0 14 0;
+}
+
+.category-sidebar {
+    -fx-margin: 0 14 0 0;
+}
+
+.home-center {
+    -fx-margin: 0 0 0 14;
+}
+
+/* -------------------------
+   ListViews
+   ------------------------- */
+.products-list,
+.categories-list,
+.city-list,
+.modal-list {
+    -fx-background-color: transparent;
+    -fx-control-inner-background: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.products-list .list-cell,
+.categories-list .list-cell,
+.city-list .list-cell,
+.modal-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 5 0 5 0;
+}
+
+.products-list .list-cell:filled:hover,
+.categories-list .list-cell:filled:hover,
+.city-list .list-cell:filled:hover,
+.modal-list .list-cell:filled:hover {
+    -fx-background-color: transparent;
+}
+
+/* kill default blue selection block of ListView */
+.products-list .list-cell:filled:selected,
+.products-list .list-cell:filled:selected:focused,
+.categories-list .list-cell:filled:selected,
+.categories-list .list-cell:filled:selected:focused,
+.city-list .list-cell:filled:selected,
+.city-list .list-cell:filled:selected:focused,
+.modal-list .list-cell:filled:selected,
+.modal-list .list-cell:filled:selected:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: null;
+}
+
+/* -------------------------
+   Category cell
+   IMPORTANT: .category-cell is on internal graphic root
+   ------------------------- */
+.category-cell {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-padding: 10 14 10 14;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.05), 8, 0, 0, 2);
+}
+
+.category-cell:hover {
+    -fx-background-color: #f4f8ff;
+    -fx-border-color: #d7e6ff;
+}
+
+.categories-list .list-cell:filled:selected .category-cell,
+.categories-list .list-cell:filled:selected:focused .category-cell {
+    -fx-background-color: linear-gradient(to right, #dcebff, #edf5ff);
+    -fx-border-color: #4ea1ff;
+    -fx-effect: dropshadow(three-pass-box, rgba(78, 161, 255, 0.20), 10, 0, 0, 2);
+}
+
+.categories-list .list-cell:filled:selected .category-cell-label,
+.categories-list .list-cell:filled:selected:focused .category-cell-label {
+    -fx-text-fill: #0f172a;
+}
+
+.category-cell-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2937;
+}
+
+/* -------------------------
+   City cell
+   same behavior as category: selected stays colored
+   ------------------------- */
+.city-cell {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-padding: 10 12 10 12;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.05), 8, 0, 0, 2);
+}
+
+.city-cell:hover {
+    -fx-background-color: #f4f9ff;
+    -fx-border-color: #cfe3ff;
+}
+
+.city-list .list-cell:filled:selected .city-cell,
+.city-list .list-cell:filled:selected:focused .city-cell {
+    -fx-background-color: linear-gradient(to right, #dcebff, #edf5ff);
+    -fx-border-color: #4ea1ff;
+    -fx-effect: dropshadow(three-pass-box, rgba(78, 161, 255, 0.20), 10, 0, 0, 2);
+}
+
+.city-list .list-cell:filled:selected .city-cell-label,
+.city-list .list-cell:filled:selected:focused .city-cell-label {
+    -fx-text-fill: #0f172a;
+}
+
+.city-cell-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2937;
+}
+
+/* -------------------------
+   Combobox beauty
+   ------------------------- */
+.combo-box {
+    -fx-background-color: rgba(255,255,255,0.92);
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: #d7e3f4;
+    -fx-border-width: 1;
+    -fx-padding: 2 8 2 8;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.06), 8, 0, 0, 2);
+}
+
+.combo-box:hover {
+    -fx-background-color: white;
+    -fx-border-color: #aac9ef;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0f172a;
+    -fx-padding: 5 10 5 10;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #64748b;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: #dbe7f5;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.10), 14, 0, 0, 4);
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: white;
+    -fx-text-fill: #0f172a;
+    -fx-padding: 10 12 10 12;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #edf5ff;
+}
+
+.combo-box-popup .list-cell:filled:selected,
+.combo-box-popup .list-cell:filled:selected:hover {
+    -fx-background-color: #dcebff;
+    -fx-text-fill: #0f172a;
+}
+
+/* -------------------------
+   Modal / city dialog
+   ------------------------- */
+.modal-backdrop {
+    -fx-background-color: rgba(15, 23, 42, 0.42);
+}
+
+.modal-card {
+    -fx-background-color: rgba(255,255,255,0.97);
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-border-color: rgba(148, 163, 184, 0.18);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.20), 24, 0, 0, 8);
+    -fx-padding: 18;
+    -fx-min-width: 420;
+}
+
+.modal-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.modal-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 4 0 4 0;
+}
+
+/* -------------------------
+   General inputs
+   ------------------------- */
+.text-field {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+}
+
+.button {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+}
+
+/* -------------------------
+   Product cards
+   ------------------------- */
+.product-card-container {
+    -fx-padding: 8px;
+    -fx-spacing: 10px;
+}
+/* =========================================================
+   PRODUCTS LIST SELECTION FIX
+   makes ads stay highlighted when clicked
+   ========================================================= */
+
+.products-list {
+    -fx-background-color: transparent;
+    -fx-control-inner-background: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.products-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 4 0 4 0;
+}
+
+.products-list .list-cell:filled:hover {
+    -fx-background-color: transparent;
+}
+
+/* remove JavaFX default blue selection block */
+.products-list .list-cell:filled:selected,
+.products-list .list-cell:filled:selected:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: null;
+}
+
+/* selected ad card */
+.products-list .list-cell:filled:selected .product-card-container,
+.products-list .list-cell:filled:selected:focused .product-card-container {
+    -fx-background-color: linear-gradient(to right, #dcebff, #edf5ff);
+    -fx-border-color: #4ea1ff;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(three-pass-box, rgba(78, 161, 255, 0.20), 10, 0, 0, 2);
+}
+
+/* optional: darker text when selected */
+.products-list .list-cell:filled:selected .product-card-title,
+.products-list .list-cell:filled:selected:focused .product-card-title,
+.products-list .list-cell:filled:selected .product-card-price,
+.products-list .list-cell:filled:selected:focused .product-card-price,
+.products-list .list-cell:filled:selected .product-card-details,
+.products-list .list-cell:filled:selected:focused .product-card-details {
+    -fx-text-fill: #0f172a;
+}
 
 
 
