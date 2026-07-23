@@ -1,8 +1,11 @@
 package com.secondhand.frontend.controller;
 
+import com.secondhand.frontend.dto.response.CategoryOptionResponse;
 import com.secondhand.frontend.dto.response.ProductResponse;
 import com.secondhand.frontend.enums.ProductStatus;
+import com.secondhand.frontend.service.OptionService;
 import com.secondhand.frontend.service.ProductService;
+import com.secondhand.frontend.ui.CategoryCell;
 import com.secondhand.frontend.ui.ProductCell;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -27,6 +30,9 @@ public class HomeController {
     private ListView<ProductResponse> productsListView;
 
     @FXML
+    private ListView<CategoryOptionResponse> categoriesListView;
+
+    @FXML
     private TextField searchField;
 
     @FXML
@@ -35,30 +41,36 @@ public class HomeController {
     @FXML
     private Button searchButton;
 
-    private List<ProductResponse> allActiveProducts = new ArrayList<>();
-
     private final ProductService productService = new ProductService();
 
     @FXML
     public void initialize() {
         productsListView.setCellFactory(listView -> new ProductCell());
+        categoriesListView.setCellFactory(listView -> new CategoryCell());
 
 
-        // ۲. گوش‌به‌زنگ شدن برای کلیک روی آیتم‌های لیست
         productsListView.setOnMouseClicked(event -> {
-            // چک می‌کنیم که اولاً روی یک آیتم معتبر کلیک شده باشد (نه فضای خالی لیست)
             ProductResponse selectedProduct = productsListView.getSelectionModel().getSelectedItem();
 
             if (selectedProduct != null) {
-                // برای تجربه کاربری بهتر، می‌توانیم تعیین کنیم با "دابل کلیک" وارد صفحه آگهی شود
                 if (event.getClickCount() == 2) {
                     openProductDetails(selectedProduct);
+                }
+            }
+        });
+        categoriesListView.setOnMouseClicked(event -> {
+            CategoryOptionResponse selectedCategory = categoriesListView.getSelectionModel().getSelectedItem();
+
+            if (selectedCategory != null) {
+                if (event.getClickCount() == 2) {
+                    filterResultsByCategory(selectedCategory);
                 }
             }
         });
 
         // دریافت آگهی‌ها از سرور و نمایش
         loadActiveProducts();
+        loadCategories();
 
     }
     @FXML
@@ -76,12 +88,20 @@ public class HomeController {
 
     }
 
+    private void loadCategories() {
+        List<CategoryOptionResponse> categories = OptionService.getCategories();
+        categoriesListView.setItems(FXCollections.observableArrayList(categories));
+    }
+    private void filterResultsByCategory(CategoryOptionResponse category){
+        String text = searchField.getText().trim();
+        List<ProductResponse> products = productService.getProductsByCategory(category.getId());
+        productsListView.setItems(FXCollections.observableArrayList(products));
+    }
     private void loadActiveProducts() {
         List<ProductResponse> products = productService.getProductsByStatus(ProductStatus.ACTIVE);
         productsListView.setItems(FXCollections.observableArrayList(products));
     }
     private void loadSearchedProducts() {
-
         String text = searchField.getText().trim();
         List<ProductResponse> products = productService.getProductsByTitleOrDescription(text);
         productsListView.setItems(FXCollections.observableArrayList(products));
