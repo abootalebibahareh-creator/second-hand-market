@@ -5,6 +5,7 @@ import com.secondhand.backend.dto.request.UpdateProductRequest;
 import com.secondhand.backend.dto.response.DeleteImageResponse;
 import com.secondhand.backend.dto.response.ProductResponse;
 import com.secondhand.backend.entity.*;
+import com.secondhand.backend.enums.ProductCondition;
 import com.secondhand.backend.enums.ProductStatus;
 import com.secondhand.backend.exception.*;
 import com.secondhand.backend.repository.*;
@@ -90,6 +91,16 @@ public class ProductServiceImpl implements ProductService {
                 .map(this::mapToResponse)
                 .toList();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getProductsByCondition(ProductCondition condition) {
+        List<Product> products = productRepository.findByCondition(condition);
+        return products.stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
     @Override
     @Transactional(readOnly = true)
     public List<ProductResponse> getProductsByTitleOrDescription(String text) {
@@ -99,11 +110,29 @@ public class ProductServiceImpl implements ProductService {
                 .toList();
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getProductsByCategory(Long id) {
+        List<Product> products = productRepository.findActiveProductsByCategory_Id(id);
+        return products.stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getProductsByCity(Long id) {
+        List<Product> products = productRepository.findActiveProductsByCity_Id(id);
+        return products.stream()
+                .map(this::mapToResponse)
+                .toList();
+    }
+
     // متد جدید برای دریافت آگهی‌های کاربر جاری با استفاده از مپر دقیق
     @Override
     @Transactional(readOnly = true)
     public List<ProductResponse> getMyAds(String username) {
-        List<Product> products = productRepository.findByOwnerUsernameAndStatus(username,ProductStatus.ACTIVE);
+        List<Product> products = productRepository.findByOwnerUsernameAndStatus(username, ProductStatus.ACTIVE);
 
         return products.stream()
                 .map(this::mapToResponse)
@@ -125,6 +154,7 @@ public class ProductServiceImpl implements ProductService {
         product.setStatus(ProductStatus.DELETED);
         productRepository.save(product);
     }
+
     @Override
     @Transactional
     public void soldProduct(Long productId, String username) {
@@ -233,27 +263,27 @@ public class ProductServiceImpl implements ProductService {
     public DeleteImageResponse deleteImage(Long productId, String username, String imageUrl) {
 
         Optional<Product> optionalProduct = productRepository.findById(productId);
-        if(optionalProduct.isEmpty()){
+        if (optionalProduct.isEmpty()) {
             throw new ProductNotFoundException("Product not found");
         }
 
         Product product = optionalProduct.get();
 
         Optional<User> optionalUser = userRepository.findByUsername(username);
-        if(optionalProduct.isEmpty()){
+        if (optionalProduct.isEmpty()) {
             throw new UsernameNotFoundException("Username not found");
         }
 
         User user = optionalUser.get();
 
-        if(!product.getOwner().getId().equals(user.getId())){
+        if (!product.getOwner().getId().equals(user.getId())) {
             throw new CannotAccessThisAdException("You can not access this Ad");
         }
 
         String fileName = imageUrl.substring(imageUrl.lastIndexOf("/") + 1);
 
         Optional<Image> optionalImage = imageRepository.findByFileName(fileName);
-        if(optionalImage.isEmpty()){
+        if (optionalImage.isEmpty()) {
             throw new ImageNotFoundException("Image not found");
         }
 
