@@ -148,13 +148,13 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(CannotRateYourOwnProductException.class)
     public ResponseEntity<ErrorResponse> handleCannotRateYourOwnProductException(CannotRateYourOwnProductException ex){
-        ErrorResponse error = new ErrorResponse(ex.getMessage(), HttpStatus.NOT_FOUND.value());
+        ErrorResponse error = new ErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST.value());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
 
     @ExceptionHandler(DuplicateSellerRatingException.class)
     public ResponseEntity<ErrorResponse> handleDuplicateSellerRatingException(DuplicateSellerRatingException ex){
-        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.NOT_FOUND.value());
+        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.BAD_REQUEST.value());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
     @ExceptionHandler(DuplicateProductException.class)
@@ -165,20 +165,20 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ProductIsNotPendingException.class)
     public ResponseEntity<ErrorResponse> handleProductIsAlreadyActiveException(ProductIsNotPendingException ex){
-        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.NOT_FOUND.value());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.BAD_REQUEST.value());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 
     @ExceptionHandler(OnlyActiveProductCanBeAddToFavoriteException.class)
     public ResponseEntity<ErrorResponse> handleOnlyActiveProductCanBeAddToFavoriteException(OnlyActiveProductCanBeAddToFavoriteException ex){
-        ErrorResponse error = new ErrorResponse(ex.getMessage() ,HttpStatus.NOT_FOUND.value());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+        ErrorResponse error = new ErrorResponse(ex.getMessage() ,HttpStatus.BAD_REQUEST.value());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 
     @ExceptionHandler(UnauthorizedChatAccessException.class)
     public ResponseEntity<ErrorResponse> handleUnauthorizedChatAccessException(UnauthorizedChatAccessException ex){
-        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.NOT_FOUND.value());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.BAD_REQUEST.value());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 
     @ExceptionHandler(ConversationNotFoundException.class)
@@ -189,14 +189,14 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DuplicateCategoryException.class)
     public ResponseEntity<ErrorResponse> handleDuplicateCategoryException(DuplicateCategoryException ex){
-        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.NOT_FOUND.value());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.BAD_REQUEST.value());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 
     @ExceptionHandler(CannotAccessThisAdException.class)
     public ResponseEntity<ErrorResponse> handleCannotAccessThisAdException(CannotAccessThisAdException ex){
-        ErrorResponse error = new ErrorResponse(ex.getMessage() ,HttpStatus.NOT_FOUND.value());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+        ErrorResponse error = new ErrorResponse(ex.getMessage() ,HttpStatus.BAD_REQUEST.value());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 
     @ExceptionHandler(ImageNotFoundException.class)
@@ -207,8 +207,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(CannotRemoveFileException.class)
     public ResponseEntity<ErrorResponse> handleCannotRemoveFileException(CannotRemoveFileException ex){
-        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.NOT_FOUND.value());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+        ErrorResponse error = new ErrorResponse(ex.getMessage() , HttpStatus.BAD_REQUEST.value());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 
 
