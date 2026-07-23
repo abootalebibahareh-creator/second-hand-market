@@ -95,7 +95,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(readOnly = true)
     public List<ProductResponse> getProductsByCondition(ProductCondition condition) {
-        List<Product> products = productRepository.findByCondition(condition);
+        List<Product> products = productRepository.findActiveProductsByCondition(condition);
         return products.stream()
                 .map(this::mapToResponse)
                 .toList();

@@ -30,7 +30,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findByOwnerUsernameAndStatus(String username, ProductStatus status);
     Optional<Product> findByIdAndOwnerUsername(Long id, String username);
 
-    List<Product> findByCondition(ProductCondition condition);
+    List<Product> findActiveProductsByCondition(ProductCondition condition);
 
 
     List<Product> findActiveProductsByCategory_Id(Long categoryId);
