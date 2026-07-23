@@ -30,9 +30,34 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findByOwnerUsernameAndStatus(String username, ProductStatus status);
     Optional<Product> findByIdAndOwnerUsername(Long id, String username);
 
-    List<Product> findActiveProductsByCondition(ProductCondition condition);
+    @Query("""
+       SELECT p
+       FROM Product p
+       WHERE p.status = com.secondhand.backend.enums.ProductStatus.ACTIVE
+         AND p.condition = :condition
+       """)
+    List<Product> findActiveProductsByCondition(
+            @Param("condition") ProductCondition condition
+    );
 
+    @Q@Query("""
+       SELECT p
+       FROM Product p
+       WHERE p.status = com.secondhand.backend.enums.ProductStatus.ACTIVE
+         AND p.category.id = :categoryId
+       """)
+    List<Product> findActiveProductsByCategoryId(
+            @Param("categoryId") Long categoryId
+    );
 
-    List<Product> findActiveProductsByCategory_Id(Long categoryId);
-    List<Product> findActiveProductsByCity_Id(Long cityId);
+    @Query("""
+       SELECT p
+       FROM Product p
+       WHERE p.status = com.secondhand.backend.enums.ProductStatus.ACTIVE
+         AND p.city.id = :cityId
+       """)
+    List<Product> findActiveProductsByCityId(
+            @Param("cityId") Long cityId
+    );
+
 }

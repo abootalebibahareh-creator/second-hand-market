@@ -113,7 +113,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(readOnly = true)
     public List<ProductResponse> getProductsByCategory(Long id) {
-        List<Product> products = productRepository.findActiveProductsByCategory_Id(id);
+        List<Product> products = productRepository.findActiveProductsByCategoryId(id);
         return products.stream()
                 .map(this::mapToResponse)
                 .toList();
@@ -122,7 +122,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(readOnly = true)
     public List<ProductResponse> getProductsByCity(Long id) {
-        List<Product> products = productRepository.findActiveProductsByCity_Id(id);
+        List<Product> products = productRepository.findActiveProductsByCityId(id);
         return products.stream()
                 .map(this::mapToResponse)
                 .toList();
