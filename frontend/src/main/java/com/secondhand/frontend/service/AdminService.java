@@ -240,4 +240,35 @@ public class AdminService {
 
 
     }
+
+    public ReportResponse reportForAdmin(){
+
+        HttpRequest httpRequest = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:8080/admin/report"))
+                .header("Authorization", "Bearer " + SessionManager.getToken())
+                .GET()
+                .build();
+
+        ReportResponse reportResponse = null;
+
+        try {
+            HttpResponse<String> response = httpClient.send(httpRequest ,HttpResponse.BodyHandlers.ofString());
+            reportResponse = gson.fromJson(response.body(), ReportResponse.class);
+
+            if(response.statusCode() == 200 || response.statusCode() ==201){
+                reportResponse.setMessage("Success");
+                reportResponse.setStatus(200);
+                return reportResponse;
+            }else {
+                return reportResponse;
+            }
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            reportResponse = new ReportResponse();
+            reportResponse.setMessage("Error in connection");
+            reportResponse.setStatus(403);
+            return reportResponse;
+
+        }
+    }
 }

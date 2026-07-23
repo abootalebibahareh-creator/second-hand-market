@@ -5,6 +5,7 @@ import com.secondhand.backend.dto.request.RejectProductRequest;
 import com.secondhand.backend.dto.response.*;
 import com.secondhand.backend.service.CategoryService;
 import com.secondhand.backend.service.ProductForAdminService;
+import com.secondhand.backend.service.ReportService;
 import com.secondhand.backend.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -19,12 +20,14 @@ public class AdminController {
     private final UserService userService;
     private final ProductForAdminService productForAdminService;
     private final CategoryService categoryService;
+    private final ReportService reportService;
 
     //constructor
-    public AdminController(UserService userService ,ProductForAdminService productForAdminService , CategoryService categoryService) {
+    public AdminController(UserService userService ,ProductForAdminService productForAdminService , CategoryService categoryService ,ReportService reportService) {
         this.userService = userService;
         this.productForAdminService = productForAdminService;
         this.categoryService = categoryService;
+        this.reportService =reportService;
     }
 
     @GetMapping("/users")
@@ -86,6 +89,11 @@ public class AdminController {
 
         return ResponseEntity.ok(categoryService.addCategory(request));
 
+    }
+
+    @GetMapping("/report")
+    public ResponseEntity<ReportResponse> report(){
+        return ResponseEntity.ok(reportService.reportForAdmin());
     }
 
 }
