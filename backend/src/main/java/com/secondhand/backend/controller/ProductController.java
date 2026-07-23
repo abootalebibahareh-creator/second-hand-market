@@ -6,6 +6,7 @@ import com.secondhand.backend.dto.request.UpdateProductRequest;
 import com.secondhand.backend.dto.response.DeleteImageResponse;
 import com.secondhand.backend.dto.response.ProductResponse;
 import com.secondhand.backend.dto.response.UploadImagesResponse;
+import com.secondhand.backend.enums.ProductCondition;
 import com.secondhand.backend.enums.ProductStatus;
 import com.secondhand.backend.security.CustomUserDetails;
 import com.secondhand.backend.service.ProductService;
@@ -45,15 +46,28 @@ public class ProductController {
     }
 
 
-    @GetMapping
-    public ResponseEntity<List<ProductResponse>> getProductsByStatus(@RequestParam ProductStatus status) {
+    @GetMapping("/status")
+    public ResponseEntity<List<ProductResponse>> getProductsByStatus( @RequestParam ProductStatus status) {
         return ResponseEntity.ok(productService.getProductsByStatus(status));
+    }
+    @GetMapping("/condition")
+    public ResponseEntity<List<ProductResponse>> getProductsByCondition ( @RequestParam ProductCondition condition) {
+        return ResponseEntity.ok(productService.getProductsByCondition(condition));
     }
 
     @GetMapping("/search")
     public ResponseEntity<List<ProductResponse>> getProductsByTitleOrDescription(
             @RequestParam String text) {
         return ResponseEntity.ok(productService.getProductsByTitleOrDescription(text));
+    }
+
+    @GetMapping("/category/{id}")
+    public ResponseEntity<List<ProductResponse>> getProductsByCategory(@PathVariable Long id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        return ResponseEntity.ok(productService.getProductsByCategory(id));
+    }
+    @GetMapping("/city/{id}")
+    public ResponseEntity<List<ProductResponse>> getProductsByCity(@PathVariable Long id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        return ResponseEntity.ok(productService.getProductsByCity(id));
     }
 
 
