@@ -40,7 +40,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             @Param("condition") ProductCondition condition
     );
 
-    @Q@Query("""
+    @Query("""
        SELECT p
        FROM Product p
        WHERE p.status = com.secondhand.backend.enums.ProductStatus.ACTIVE
